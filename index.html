@@ -6,110 +6,141 @@
 <title>Execução é Seara · Rotas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f3f4f6,#0f1115);--card:light-dark(#fff,#181b21);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5d6470,#9aa2ad);
---line:light-dark(#e3e5e9,#2a2e36);--rail:#15171c;--red:#d7141e;--red2:light-dark(#fde8e9,#3a1518);
---ok:#16a34a;--okbg:light-dark(#e7f7ec,#12301c);--mid:#d97706;--midbg:light-dark(#fff4e0,#33260f);--low:#dc2626;--lowbg:light-dark(#fdecec,#361416)}
+:root{color-scheme:light;
+--bg:#fbf8f5;--card:#fff;--ink:#2a2522;--mute:#7c726b;--line:#efe6df;--soft:#fff3ea;--soft2:#fdf6f1;
+--o1:#e3400c;--o2:#f7761f;--grad:linear-gradient(100deg,#e23d0c 0%,#f26a17 60%,#f98a2c 100%);
+--ok:#1f9d5b;--okbg:#e8f7ee;--mid:#e09a07;--midbg:#fff6df;--low:#d9342b;--lowbg:#fdecea;--shadow:0 6px 18px rgba(227,64,12,.10)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0}
-h1{font-size:clamp(28px,3.4vw,40px);text-wrap:balance}h2{font-size:21px}h3{font-size:17px}
-button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.btn{background:var(--red);color:#fff}.btn:hover{filter:brightness(1.08)}
-.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.ghost.danger{color:var(--low);border-color:currentColor}
-.link{background:none;border:0;color:var(--red);padding:0;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15.5px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}h1{font-size:clamp(26px,3vw,34px)}h2{font-size:20px}h3{font-size:16px}
+button,input,select,textarea{font:inherit;font-size:15.5px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f9a66b;outline-offset:2px}
+.btn{background:var(--grad);color:#fff;box-shadow:var(--shadow)}.btn:hover{filter:brightness(1.05)}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.ghost:hover{border-color:#f4b48b;background:var(--soft2)}
+.ghost.danger{color:var(--low)}.ghost.danger:hover{border-color:#f0a8a3;background:var(--lowbg)}
+.link{background:none;border:0;color:var(--o1);padding:0;min-height:30px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
-input,select{min-height:44px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 12px}
-label{display:block;font-size:14px;color:var(--mute);font-weight:500}label>input,label>select{margin-top:4px}
+input,select,textarea{min-height:42px;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 12px}
+textarea{padding:10px 12px;min-height:80px}
+label{display:block;font-size:13.5px;color:var(--mute);font-weight:700}label>input,label>select,label>textarea{margin-top:5px;font-weight:600;color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
 /* login */
-.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card)}
-.auth .side{background:var(--rail);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.auth .side h1{font-size:clamp(34px,4.4vw,56px);max-width:12ch}.auth .side p{color:#b9bec7;max-width:40ch;font-size:17px}
-.auth .side svg{position:absolute;right:-60px;bottom:-40px;width:min(520px,80%);opacity:.9}
-.auth .form-wrap{display:grid;place-items:center;padding:clamp(24px,5vw,64px)}
-.auth form{width:100%;max-width:400px;display:grid;gap:14px}
-.auth form h2{font-size:28px}.auth .hint{font-size:14px;color:var(--mute);margin:0}
-.pw{position:relative;display:block;margin-top:4px}.pw input{padding-right:84px}.pw button{position:absolute;right:4px;top:0;background:none;color:var(--mute);font-size:14px;min-height:44px}
-.msg{border-radius:10px;padding:10px 12px;font-size:15px;display:none}.msg.on{display:block}
-.msg.err{background:var(--lowbg);color:light-dark(#991b1b,#fca5a5)}.msg.ok{background:var(--okbg);color:light-dark(#14532d,#86efac)}
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff}
+.auth .side{background:var(--grad);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth .side h1{font-size:clamp(34px,4.2vw,54px);max-width:12ch;line-height:1.05}.auth .side p{opacity:.92;max-width:40ch;font-size:17px}
+.auth .side svg{position:absolute;right:-50px;bottom:-30px;width:min(480px,78%);opacity:.35}
+.auth .wrap{display:grid;place-items:center;padding:clamp(24px,5vw,64px)}
+.auth form{width:100%;max-width:400px;display:grid;gap:14px}.auth form h2{font-size:28px}.auth .hint{font-size:14px;color:var(--mute);margin:0}
+.pw{position:relative;display:block;margin-top:5px}.pw input{padding-right:84px}.pw button{position:absolute;right:4px;top:0;background:none;color:var(--mute);font-size:13.5px;min-height:42px}
+.msg{border-radius:12px;padding:10px 12px;font-size:14.5px;display:none}.msg.on{display:block}.msg.err{background:var(--lowbg);color:#9b1c16}.msg.ok{background:var(--okbg);color:#14532d}
 .rules{font-size:13px;color:var(--mute);margin:0;padding-left:18px}.rules li.ok{color:var(--ok)}
-/* app */
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-.rail{background:var(--rail);color:#e7e9ee;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:18px 12px}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 22px}
-.mark{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font:700 12px "Barlow Semi Condensed";flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.brand b{display:block;font:700 17px/1.05 "Barlow Semi Condensed"}.brand small{color:#9aa2ad;font-size:13px}
-.nav a{display:flex;align-items:center;gap:10px;color:#cfd3da;text-decoration:none;padding:11px 12px;border-radius:10px;font-weight:600;margin-bottom:4px}
-.nav a:hover{background:#22252c}.nav a.on{background:var(--red);color:#fff}.nav svg{width:20px;height:20px;flex:none}
-.who{margin-top:auto;border-top:1px solid #2a2e36;padding:14px 8px 0;font-size:14px;color:#9aa2ad}.who b{color:#fff;display:block;font-size:15px;overflow-wrap:anywhere}
-.who button{margin-top:10px;width:100%;background:transparent;border:1px solid #3a3f48;color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(3vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .t{font:700 20px "Barlow Semi Condensed"}.top .hi{color:var(--mute);font-size:15px}
-main{padding:clamp(16px,3vw,36px) max(3vw,16px) 96px;max-width:1320px;width:100%}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.grid.top{align-items:start}
-.kpi .l{font-size:13px;color:var(--mute);font-weight:600}.kpi .num{font-size:30px;margin-top:6px}.kpi.alert .num{color:var(--low)}
+.brandrow{display:flex;gap:12px;align-items:center}.brandrow img{height:42px}
+.mark{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none;box-shadow:var(--shadow)}
+.mark svg{width:22px;height:22px}
+/* shell */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.rail{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:20px 14px;overflow:auto}
+.rail .brand{padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.rail .brand b{display:block;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:12px}.rail .brand strong{font-size:17px}
+.sec{font-size:11.5px;color:#a3958b;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:14px 10px 6px}
+.nav a{display:flex;align-items:center;gap:12px;color:#4a413b;text-decoration:none;padding:11px 12px;border-radius:14px;font-weight:700;margin-bottom:3px}
+.nav a:hover{background:var(--soft2)}.nav a.on{background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+.nav svg{width:19px;height:19px;flex:none}
+.who{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;font-size:13px;color:var(--mute)}.who b{color:var(--ink);display:block;font-size:14.5px;overflow-wrap:anywhere}
+.who button{margin-top:10px;width:100%}
+.top{background:var(--grad);color:#fff;padding:16px max(3vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(227,64,12,.18)}
+.top .t{font-weight:800;font-size:18px}.top .s{font-size:13px;opacity:.92}
+.top .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;white-space:nowrap}
+main{padding:clamp(16px,2.6vw,32px) max(3vw,18px) 96px;max-width:1360px;width:100%}
+.hello{background:var(--grad);color:#fff;border-radius:20px;padding:24px 28px;margin-bottom:16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.hello h2{font-size:24px}.hello p{margin:6px 0 0;opacity:.95}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 16px}.head p{margin:4px 0 0;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.top{align-items:start}
+.kpi .l{font-size:13px;color:var(--mute);font-weight:700}.kpi .n{font-size:30px;font-weight:800;margin-top:4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12.5px;color:var(--mute);margin-top:2px}.kpi.alert .n{color:var(--low)}.kpi.good .n{color:var(--ok)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:12px}
-.gauge{width:180px;height:180px;position:relative}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gauge .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.gauge .num{font-size:44px}.gauge small{display:block;color:var(--mute);font:500 13px Barlow}
-.hero h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}.hero p{margin:0;color:var(--mute);max-width:60ch}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.bars{max-height:420px;overflow:auto;padding-right:4px;margin-top:12px}
-.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.gauge{width:170px;height:170px;position:relative}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.gauge .n{font-size:40px;font-weight:800}.gauge small{display:block;color:var(--mute);font-size:12.5px}
+.hero h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}.hero p{margin:0;color:var(--mute);max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.three{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}
+.bars{max-height:420px;overflow:auto;padding-right:4px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
 .bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{height:12px;background:light-dark(#eceef1,#262a31);border-radius:6px;overflow:hidden}.fill{height:100%;border-radius:6px;display:block}
-.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:10px;background:#f6ede6;border-radius:6px;overflow:hidden}.fill{height:100%;border-radius:6px;display:block}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .ok{color:var(--ok)}.mid{color:var(--mid)}.low{color:var(--low)}
-.fill.ok,.dot.ok{background:var(--ok)}.fill.mid,.dot.mid{background:var(--mid)}.fill.low,.dot.low{background:var(--low)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-ol.rank{list-style:none;margin:10px 0 0;padding:0}ol.rank li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.mine{border:2px solid var(--ok);background:var(--okbg);border-radius:14px;padding:18px;margin-bottom:16px}.mine.none{border-color:var(--line);background:var(--card)}
+.fill.ok,.dot.ok{background:var(--ok)}.fill.mid,.dot.mid{background:var(--mid)}.fill.low,.dot.low{background:var(--low)}.fill.or{background:var(--grad)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+ol.rank{list-style:none;margin:8px 0 0;padding:0}ol.rank li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ol.rank li:last-child{border-bottom:0}
+.mine{border:1px solid #bfe6cf;background:var(--okbg);border-radius:18px;padding:18px;margin-bottom:14px}.mine.none{border-color:var(--line);background:#fff}
 .mine .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.mine .act{display:flex;gap:8px;flex-wrap:wrap}
 .filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
-.chk{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink)}.chk input{width:20px;min-height:20px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.chk{display:flex;gap:8px;align-items:center;min-height:42px;color:var(--ink)}.chk input{width:18px;min-height:18px;accent-color:var(--o1)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:800;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--soft2)}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:#fffaf6}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.me td{background:var(--okbg)}td button.btn{white-space:nowrap;padding:0 12px}
-.lnk{background:none;border:0;color:inherit;padding:0;min-height:0;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-.pill.ok{background:var(--okbg)}.pill.low{background:var(--lowbg)}.pill.mid{background:var(--midbg)}
+tr.me td{background:var(--okbg)}tr.sel td{background:var(--soft)}
+td button.btn,td button.ghost{white-space:nowrap;padding:0 12px;min-height:36px;font-size:14px}
+td input[type=checkbox],th input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--o1)}
+.lnk{background:none;border:0;color:inherit;padding:0;min-height:0;font-weight:800;text-align:left;text-decoration:underline;text-decoration-color:#f3c9ad;text-underline-offset:3px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;background:var(--soft2);border:1px solid var(--line)}
+.pill.ok{background:var(--okbg);border-color:#bfe6cf;color:#17673d}.pill.low{background:var(--lowbg);border-color:#f3c1bd;color:#a5241c}.pill.mid{background:var(--midbg);border-color:#f3dda0;color:#8a5d00}.pill.or{background:var(--soft);border-color:#f8cfb2;color:#b2410f}
 .mini{display:flex;align-items:center;gap:8px;justify-content:flex-end}.mini .track{width:56px;height:8px}
-.small{font-size:13px;color:var(--mute)}
-.note{background:var(--red2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
-.empty{text-align:center;padding:48px 16px;color:var(--mute)}
-.modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:none;place-items:center;padding:16px;z-index:20}
-.modal.on{display:grid}.box{background:var(--card);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}
+.note{background:var(--soft);border:1px solid #f8d5bd;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14.5px}
+.empty{text-align:center;padding:44px 16px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(42,37,34,.45);display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}.box{background:#fff;border-radius:20px;max-width:800px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
 .x{position:absolute;right:10px;top:10px;background:transparent;color:var(--mute);font-size:22px;padding:0 12px}
-.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.contacts .card{padding:12px}.contacts b{display:block;font-size:16px}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.contacts .card{padding:12px;border-radius:14px}.contacts b{display:block;font-size:15px}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
-.form{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.form .full{grid-column:1/-1}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center}.drop.hov{border-color:var(--red);background:var(--red2)}
-.progress{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--red);width:0}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--rail);color:#fff;padding:12px 18px;border-radius:12px;z-index:30;display:none;max-width:92vw}.toast.on{display:block}
-.scroll{overflow-x:auto}code{background:light-dark(#eef0f3,#23262d);padding:1px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
-.acts{display:flex;gap:6px;flex-wrap:wrap}.acts button{min-height:38px;padding:0 10px;font-size:14px}
-@media(min-width:601px){table.wide{min-width:1060px}}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:820px){
- .auth{grid-template-columns:minmax(0,1fr)}.auth .side{min-height:220px}.auth .side svg{width:300px;right:-40px;bottom:-60px;opacity:.5}
+.filters.f4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:860px){.filters.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}.form{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.form .full{grid-column:1/-1}.form.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.drop{border:2px dashed #f2cdb4;border-radius:16px;padding:22px;text-align:center;background:var(--soft2)}.drop.hov{border-color:var(--o1);background:var(--soft)}
+.progress{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--grad);width:0}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#2a2522;color:#fff;padding:12px 18px;border-radius:12px;z-index:30;display:none;max-width:92vw;font-weight:600}.toast.on{display:block}
+.scroll{overflow-x:auto}code{background:var(--soft2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;flex-wrap:nowrap}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{background:none;border-radius:12px 12px 0 0;color:var(--mute);border-bottom:3px solid transparent;padding:0 14px}
+.tabs button.on{color:var(--o1);border-bottom-color:var(--o1)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.selbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--soft);border:1px solid #f8d5bd;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.feed{list-style:none;margin:8px 0 0;padding:0;max-height:380px;overflow:auto}.feed li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px}
+.feed .in{background:var(--okbg);color:var(--ok)}.feed .out{background:var(--lowbg);color:var(--low)}.feed .mv{background:var(--soft);color:var(--o1)}
+.fig{position:relative;height:230px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:170px;margin-top:14px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12.5px;color:var(--mute);text-align:center}
+.cols b{display:block;width:100%;border-radius:10px 10px 4px 4px;min-height:4px}.cols span{font-weight:800;color:var(--ink);font-size:14px}
+details.grp{border-bottom:1px solid var(--line)}details.grp summary{cursor:pointer;list-style:none;padding:10px 4px}details.grp summary::-webkit-details-marker{display:none}
+.grow{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,.8fr)) minmax(0,1.4fr);gap:8px;align-items:center;font-size:14px}
+.grow.h{font-size:12px;color:var(--mute);font-weight:800;padding:8px 4px;background:var(--soft2);border-radius:10px}
+.grow .n{text-align:right;font-variant-numeric:tabular-nums}
+details.grp .sub{padding:0 4px 10px 18px}details.grp .sub .grow{padding:6px 0;border-top:1px dashed var(--line);color:#4a413b}
+@media(min-width:601px){table.wide{min-width:1060px}table.wide2{min-width:1320px}}td.nw{white-space:nowrap}td .nm{min-width:220px;display:block}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+ .auth{grid-template-columns:minmax(0,1fr)}.auth .side{min-height:220px}
  .app{grid-template-columns:minmax(0,1fr)}
- .rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:10}
- .brand,.who{display:none}.nav{display:flex;width:100%;justify-content:space-around}
- .nav a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;margin:0}
- .two,.contacts{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
- .meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.filters,.form{grid-template-columns:minmax(0,1fr)}.top .hi{display:none}
+ .rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:10;border-right:0;border-top:1px solid var(--line)}
+ .rail .brand,.who,.sec{display:none}.nav{display:flex;width:100%;justify-content:space-around;overflow-x:auto}
+ .nav a{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 8px;margin:0;border-radius:12px}
+ .two,.contacts,.grid.g3{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.grow{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.grow .hm{display:none}}
+@media(max-width:600px){.filters,.form,.form.f3{grid-template-columns:minmax(0,1fr)}.top .chip{display:none}
  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
- .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px;font-weight:700}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px;font-weight:800}
  .stack td:empty{display:none}.stack td.n{text-align:start}.mini{justify-content:flex-start}}
 @media(prefers-reduced-motion:no-preference){.gauge circle.v{transition:stroke-dashoffset .8s ease}.fill{transition:width .5s ease}}
 </style>
@@ -125,61 +156,68 @@ tr.me td{background:var(--okbg)}td button.btn{white-space:nowrap;padding:0 12px}
 <script>
 {
 const CFG=window.APP_CONFIG||{};const DOMAIN=(CFG.EMAIL_DOMAIN||'seara.com.br').toLowerCase();const DEF=String(CFG.DEFAULT_PASSWORD||'123456');const MINPW=CFG.MIN_PASSWORD||8;
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fold=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const norm=s=>fold(String(s??'').replace(/^﻿/,'')).trim().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
+const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const norm=s=>fold(String(s??'').replace(/^\ufeff/,'')).trim().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
 const pct=(a,b)=>b?Math.round(a/b*100):0;const tone=p=>p>=80?'ok':p>=60?'mid':'low';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));const fmtN=n=>(+n||0).toLocaleString('pt-BR');
 const fmtD=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`};
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const numCode=c=>{const n=parseFloat(String(c).replace(/[^\d.]/g,''));return isNaN(n)?1e9:n};
+const digits=s=>{const d=String(s??'').replace(/\D/g,'');return d.replace(/0/g,'')?d:''};
 const routeLabel=r=>(r.code?r.code+' · ':'')+(r.name||'Rota');
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),'pt'));
+const GENERIC=new Set(['REDE','SUPER','SUPERMERCADO','SUPERMERCADOS','GRUPO','CASA','COMERCIAL','I','DIA','SUPERMARKET']);
+const networkOf=n=>{const w=String(n||'').toUpperCase().replace(/\//g,' ').split(/\s+/).filter(Boolean);return !w.length?'':GENERIC.has(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4200)};
 const modal=html=>{$('#mbody').innerHTML=html;$('#modal').classList.add('on')};
-const close=()=>$('#modal').classList.remove('on');
+const close=()=>{$('#modal').classList.remove('on')};
 $('#mx').onclick=close;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const ERR={ROTA_LOTADA:'Essa rota acabou de lotar. Escolha outra.',TROQUE_A_SENHA:'Crie sua nova senha antes de continuar.',ROTA_INEXISTENTE:'Essa rota não existe mais.',SEM_PERMISSAO:'Só a gestão pode fazer isso.',NAO_AUTENTICADO:'Sua sessão expirou. Entre de novo.',NAO_PODE_REMOVER_A_SI_MESMO:'Você não pode tirar seu próprio acesso de gestor.'};
+const ERR={ROTA_LOTADA:'Essa rota acabou de lotar. Escolha outra.',TROQUE_A_SENHA:'Crie sua nova senha antes de continuar.',ROTA_INEXISTENTE:'Essa rota não existe mais.',SEM_PERMISSAO:'Só a gestão pode fazer isso.',NAO_AUTENTICADO:'Sua sessão expirou. Entre de novo.',NAO_PODE_REMOVER_A_SI_MESMO:'Você não pode tirar seu próprio acesso de gestor.','duplicate key':'Já existe um registro com esse código.'};
 const errMsg=e=>{const m=String(e?.message||e||'');for(const k in ERR)if(m.includes(k))return ERR[k];if(/fetch|network/i.test(m))return'Sem conexão. Verifique a internet e tente de novo.';return'Não foi possível concluir: '+m.slice(0,140)};
+const ICO=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const PIN='<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+const markHTML=`<div class="mark">${ICO(PIN)}</div>`;
+const logoHTML=`<span class="brandrow"><img src="logo.png" alt="" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__mark))"></span>`;window.__mark=markHTML;
 
-const S={sb:null,user:null,me:null,admin:false,routes:[],occ:new Map(),sum:{},config:{},people:[],loaded:false,
+const S={sb:null,user:null,me:null,admin:false,routes:[],stores:[],occ:new Map(),sum:{},config:{},people:[],events:[],loaded:false,
  auth:{mode:'login',email:'',msg:'',kind:''},recovery:false,
- f:{q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'},pf:{q:'',st:''},dreg:'',imp:null,impC:null,busy:false,more:250};
+ f:{q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'},pf:{q:'',st:''},dreg:'',imp:null,impC:null,busy:false,more:250,
+ base:{tab:'lojas',q:'',coord:'',uf:'',city:'',route:'',prob:'',page:0,sel:new Set(),rq:'',rcoord:'',rsel:new Set(),rpage:0},
+ ac:{coord:'',sup:'',uf:'',days:14}};
 
-/* ---------------- autenticação ---------------- */
+/* ================= autenticação ================= */
 const pwField=(id,label,ac)=>`<label>${label}<span class="pw"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" data-eye="${id}">Mostrar</button></span></label>`;
-const side=`<div class="side"><div style="display:flex;gap:12px;align-items:center"><div class="mark">SEARA</div><b style="font:700 18px 'Barlow Semi Condensed'">Execução é Seara</b></div>
+const side=`<div class="side"><div class="brandrow">${logoHTML}<b style="font-size:18px">Execução é Seara</b></div>
  <div style="position:relative;z-index:1"><h1>Escolha sua rota de visitas</h1><p>Veja as rotas com vaga, entre na sua e acompanhe quem vai com você.</p></div>
- <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M30 250 C120 250 110 150 200 150 S290 60 370 60" fill="none" stroke="#d7141e" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/><g fill="#d7141e"><circle cx="30" cy="250" r="16"/><circle cx="200" cy="150" r="16"/><circle cx="370" cy="60" r="22"/></g><g fill="#15171c"><circle cx="30" cy="250" r="6"/><circle cx="200" cy="150" r="6"/><circle cx="370" cy="60" r="8"/></g></svg></div>`;
+ <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M30 250 C120 250 110 150 200 150 S290 60 370 60" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/><g fill="#fff"><circle cx="30" cy="250" r="16"/><circle cx="200" cy="150" r="16"/><circle cx="370" cy="60" r="22"/></g></svg></div>`;
 function authView(){
  const A=S.auth,m=A.mode;let body='';
  if(m==='login')body=`<h2>Entrar</h2><p class="hint">Use seu e-mail corporativo <b>@${esc(DOMAIN)}</b>. No primeiro acesso, a senha é <b>${esc(DEF)}</b> e você cria uma nova em seguida.</p>
   <label>E-mail corporativo<input id="ae" type="email" inputmode="email" autocomplete="username" value="${esc(A.email)}" placeholder="nome.sobrenome@${esc(DOMAIN)}" required></label>
   ${pwField('ap','Senha','current-password')}<div class="msg" id="am"></div>
   <button class="btn" type="submit" id="ago">Entrar</button><button type="button" class="link" data-mode="forgot" style="justify-self:start">Esqueci a senha</button>`;
- if(m==='change')body=`<h2>Crie sua nova senha</h2><p class="hint">${S.recovery?'Defina a nova senha da sua conta.':'Por segurança, troque a senha padrão antes de usar o app.'} Conta: <b>${esc(S.user?.email)}</b></p>
+ if(m==='change')body=`<h2>Crie sua nova senha</h2><p class="hint">Por segurança, troque a senha padrão antes de usar o app. Conta: <b>${esc(S.user?.email)}</b></p>
   ${pwField('n1','Nova senha','new-password')}${pwField('n2','Repita a nova senha','new-password')}
   <ul class="rules" id="rules"><li data-r="len">Pelo menos ${MINPW} caracteres</li><li data-r="def">Diferente da senha padrão</li><li data-r="eq">As duas iguais</li></ul><div class="msg" id="am"></div>
   <button class="btn" type="submit" id="ago">Salvar e entrar</button><button type="button" class="link" id="aout" style="justify-self:start">Sair</button>`;
  if(m==='forgot')body=`<h2>Esqueci a senha</h2><p class="hint">Informe seu e-mail corporativo. A senha volta a ser <b>${esc(DEF)}</b>; depois é só entrar com ela e criar uma nova.</p>
   <label>E-mail corporativo<input id="ae" type="email" inputmode="email" autocomplete="username" value="${esc(A.email)}" required></label><div class="msg" id="am"></div>
   <button class="btn" type="submit" id="ago">Resetar senha</button><button type="button" class="link" data-mode="login" style="justify-self:start">Voltar para o login</button>`;
- if(m==='code')body=`<h2>Digite o código</h2><p class="hint">Se <b>${esc(A.email)}</b> tem cadastro, chegou um e-mail com um código. Ele vale por 1 hora. Veja também a caixa de spam ou lixo eletrônico.</p>
-  <label>Código recebido<input id="ac" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
-  ${pwField('n1','Nova senha','new-password')}${pwField('n2','Repita a nova senha','new-password')}
-  <ul class="rules" id="rules"><li data-r="len">Pelo menos ${MINPW} caracteres</li><li data-r="def">Diferente da senha padrão</li><li data-r="eq">As duas iguais</li></ul><div class="msg" id="am"></div>
-  <button class="btn" type="submit" id="ago">Salvar nova senha</button><button type="button" class="link" id="resend" style="justify-self:start">Reenviar código</button><button type="button" class="link" data-mode="login" style="justify-self:start">Voltar para o login</button>`;
- $('#root').innerHTML=`<div class="auth">${side}<div class="form-wrap"><form id="af" novalidate>${body}</form></div></div>`;
+ $('#root').innerHTML=`<div class="auth">${side}<div class="wrap"><form id="af" novalidate>${body}</form></div></div>`;
  if(A.msg)say(A.msg,A.kind);A.msg='';
- document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Mostrar':'Ocultar'});
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.auth.email=$('#ae')?.value.trim()||S.auth.email;S.auth.mode=b.dataset.mode;authView()});
- const rules=()=>{const a=$('#n1')?.value||'',b=$('#n2')?.value||'';const ok={len:a.length>=MINPW,def:a&&a!==DEF,eq:a&&a===b};document.querySelectorAll('#rules li').forEach(li=>li.classList.toggle('ok',!!ok[li.dataset.r]));return ok.len&&ok.def&&ok.eq};
+ $$('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Mostrar':'Ocultar'});
+ $$('[data-mode]').forEach(b=>b.onclick=()=>{S.auth.email=$('#ae')?.value.trim()||S.auth.email;S.auth.mode=b.dataset.mode;authView()});
+ const rules=()=>{const a=$('#n1')?.value||'',b=$('#n2')?.value||'';const ok={len:a.length>=MINPW,def:a&&a!==DEF,eq:a&&a===b};$$('#rules li').forEach(li=>li.classList.toggle('ok',!!ok[li.dataset.r]));return ok.len&&ok.def&&ok.eq};
  ['#n1','#n2'].forEach(s=>{const e=$(s);if(e)e.oninput=rules});
  $('#aout')&&($('#aout').onclick=logout);
  $('#af').onsubmit=async e=>{e.preventDefault();const go=$('#ago');go.disabled=true;
-  try{if(m==='login')await doLogin();else if(m==='forgot')await sendReset($('#ae').value);else if(m==='change'){if(!rules())return say('Confira as regras da senha.');await setPassword($('#n1').value)}else if(m==='code'){if(!rules())return say('Confira as regras da senha.');await verifyCode()}}
+  try{if(m==='login')await doLogin();else if(m==='forgot')await doReset($('#ae').value);else if(m==='change'){if(!rules())return say('Confira as regras da senha.');await setPassword($('#n1').value)}}
   finally{const g=$('#ago');if(g)g.disabled=false}};
- ($('#ae')&&!$('#ae').value?$('#ae'):$('#ap')||$('#n1')||$('#ac'))?.focus();
+ ($('#ae')&&!$('#ae').value?$('#ae'):$('#ap')||$('#n1'))?.focus();
 }
 function say(t,k='err'){const m=$('#am');if(!m)return;m.textContent=t;m.className='msg on '+k}
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
@@ -189,159 +227,151 @@ async function doLogin(){
  say('Entrando…','ok');
  const {error}=await S.sb.auth.signInWithPassword({email,password:pw});
  if(!error)return;
- if(/confirm/i.test(error.message))return say('Seu e-mail ainda não foi confirmado. Abra o e-mail de confirmação que enviamos.');
+ if(/confirm/i.test(error.message))return say('Seu e-mail ainda não foi confirmado.');
  if(!/invalid/i.test(error.message))return say(errMsg(error));
  if(pw!==DEF)return say(`E-mail ou senha incorretos. Primeiro acesso? Use a senha ${DEF}. Se esqueceu a sua, toque em “Esqueci a senha”.`);
- // senha padrão: pode ser o primeiro acesso, então cria a conta
  const {data:ok,error:ce}=await S.sb.rpc('check_email_allowed',{p_email:email});
  if(ce)return say(errMsg(ce));
  if(ok==='dominio')return say(`Use seu e-mail corporativo @${DOMAIN}.`);
  if(ok==='nao_cadastrado')return say('Seu e-mail não está na lista de participantes. Fale com sua supervisão.');
  const {data,error:se}=await S.sb.auth.signUp({email,password:pw});
- if(se)return say(/already|registered/i.test(se.message)?'Senha incorreta. Se esqueceu a sua, toque em “Esqueci a senha”.':errMsg(se));
+ if(se)return say(errMsg(se));
  if(data?.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return say('Esta conta já existe e a senha não é mais a padrão. Use sua senha ou toque em “Esqueci a senha”.');
- if(!data?.session)return say('Enviamos um e-mail de confirmação. Abra o link e depois entre de novo com a senha '+DEF+'.','ok');
+ if(!data?.session)return say('Conta criada. Entre de novo com a senha '+DEF+'.','ok');
 }
-async function sendReset(raw){
+async function doReset(raw){
  const email=String(raw||'').trim().toLowerCase();if(!validEmail(email))return say('Digite um e-mail válido.');
  S.auth.email=email;say('Resetando…','ok');
  const {error}=await S.sb.rpc('self_reset_password',{p_email:email});
  if(error)return say(errMsg(error));
  S.auth.mode='login';S.auth.msg=`Pronto! Sua senha voltou a ser ${DEF}. Entre com ela e crie uma nova.`;S.auth.kind='ok';authView();
 }
-async function verifyCode(){
- const token=$('#ac').value.replace(/\D/g,''),pw=$('#n1').value;if(token.length<6)return say('Digite o código que chegou no e-mail.');
- say('Verificando…','ok');S.recovery=true;
- const {error}=await S.sb.auth.verifyOtp({email:S.auth.email,token,type:'recovery'});
- if(error){S.recovery=false;return say(/expired|invalid/i.test(error.message)?'Código inválido ou vencido. Peça outro em “Reenviar código”.':errMsg(error))}
- await setPassword(pw);
-}
 async function setPassword(pw){
  say('Salvando…','ok');
  const {error}=await S.sb.auth.updateUser({password:pw});
  if(error)return say(/different/i.test(error.message)?'A nova senha precisa ser diferente da atual.':/weak|short|least/i.test(error.message)?'Senha fraca. Use mais caracteres, misturando letras e números.':errMsg(error));
- S.recovery=false;if(location.hash.includes('type=recovery'))history.replaceState(null,'',location.pathname);
- toast('Senha salva. Bem-vindo!');await loadMe();S.auth.mode='login';$('#root').innerHTML='';render();refresh(true);
+ S.recovery=false;toast('Senha salva. Bem-vindo!');await loadMe();S.auth.mode='login';$('#root').innerHTML='';render();refresh(true);
 }
 async function logout(){await S.sb.auth.signOut();S.user=null;S.me=null;S.admin=false;S.loaded=false;S.auth={mode:'login',email:'',msg:'',kind:''};clearInterval(S.poll);authView()}
 
-/* ---------------- dados ---------------- */
+/* ================= dados ================= */
 async function fetchAll(q){const out=[];for(let i=0;;i+=1000){const {data,error}=await q().range(i,i+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
 async function loadMe(){const {data,error}=await S.sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();if(error)throw error;S.me=data;S.admin=data?.role==='admin'}
-async function loadRoutes(){S.routes=await fetchAll(()=>S.sb.from('routes').select('*').order('id'))}
+async function loadBase(){[S.routes,S.stores]=await Promise.all([fetchAll(()=>S.sb.from('routes').select('*').order('id')),fetchAll(()=>S.sb.from('stores').select('*').order('route_id').order('position'))]);S.lastFull=Date.now()}
 async function loadLive(){
  const [o,s,c]=await Promise.all([S.sb.rpc('get_occupancy'),S.sb.rpc('get_summary'),S.sb.from('app_config').select('expected,low,email_domain').eq('id',1).maybeSingle()]);
  if(o.error)throw o.error;S.occ=new Map((o.data||[]).map(r=>[r.route_id,r.n]));S.sum=s.data||{};S.config=c.data||{};
- if(S.admin)S.people=await fetchAll(()=>S.sb.from('profiles').select('*').order('nome'));
+ if(S.admin){const [p,e]=await Promise.all([fetchAll(()=>S.sb.from('profiles').select('*').order('nome')),fetchAll(()=>S.sb.from('route_events').select('*').order('at',{ascending:false}))]);S.people=p;S.events=e}
 }
-async function refresh(full){try{if(full)await loadRoutes();await Promise.all([loadMe(),loadLive()]);S.loaded=true;S.err='';safeRender()}catch(e){S.err=errMsg(e);safeRender()}}
-function safeRender(){const a=document.activeElement;if(a&&a.matches('#view input,#view select')||$('#modal').classList.contains('on')){clearTimeout(safeRender.t);safeRender.t=setTimeout(safeRender,1500);return}render()}
+async function refresh(full){try{if(full||!S.routes.length)await loadBase();await Promise.all([loadMe(),loadLive()]);S.loaded=true;S.err='';safeRender()}catch(e){S.err=errMsg(e);safeRender()}}
+function safeRender(){const a=document.activeElement;if(a&&a.matches('#view input,#view select,#view textarea')||$('#modal').classList.contains('on')){clearTimeout(safeRender.t);safeRender.t=setTimeout(safeRender,1500);return}render()}
 function model(){
- const rs=S.routes.map(r=>{const cap=Math.max(0,+r.cap||0),n=S.occ.get(r.id)||0;return{...r,sup:r.sup||{},coord:r.coord||{},pad:r.pad||{},stores:r.stores||[],cap,n,free:Math.max(0,cap-n),p:pct(n,cap),net:r.network||r.stores?.[0]?.network||r.stores?.[0]?.name||''}});
- const ids=new Set(rs.map(r=>r.id));const me=S.me;return{rs,me,ids,myRoute:me?.route_id&&ids.has(me.route_id)?rs.find(r=>r.id===me.route_id):null};
+ const byR=new Map();for(const s of S.stores){if(!byR.has(s.route_id))byR.set(s.route_id,[]);byR.get(s.route_id).push(s)}
+ const rs=S.routes.map(r=>{const cap=Math.max(0,+r.cap||0),n=S.occ.get(r.id)||0,st=(byR.get(r.id)||[]).sort((a,b)=>a.position-b.position);
+  return{...r,sup:r.sup||{},coord:r.coord||{},pad:r.pad||{},stores:st,cap,n,free:Math.max(0,cap-n),p:pct(n,cap),net:r.network||st[0]?.network||networkOf(st[0]?.name)||''}});
+ const ids=new Set(rs.map(r=>r.id)),rmap=new Map(rs.map(r=>[r.id,r]));const me=S.me;
+ return{rs,me,ids,rmap,byR,myRoute:me?.route_id&&ids.has(me.route_id)?rmap.get(me.route_id):null};
 }
 
-/* ---------------- shell ---------------- */
-const ICON={painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rotas:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',participantes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 6"/>',importar:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
-const VIEWS={painel:'Painel',rotas:'Minha Rota',participantes:'Participantes',importar:'Importar',perfil:'Meu perfil'};const ADMIN=['participantes','importar'];
+/* ================= estrutura ================= */
+const IC={painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rotas:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',acomp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',base:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',participantes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 6"/>',importar:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+const VIEWS={painel:['Painel','Visão geral da ocupação das rotas'],rotas:['Minha Rota','Escolha e acompanhe sua rota de visitas'],acomp:['Acompanhamento','Painel avançado da adesão às rotas'],base:['Base de lojas','Pesquise, ajuste, inclua e exclua lojas e rotas'],participantes:['Participantes','Quem acessou e em qual rota está'],importar:['Importar','Carga de planilhas de rotas, lojas e colaboradores'],perfil:['Meu perfil','Seus dados e senha']};
+const ADMIN=['acomp','base','participantes','importar'];const SHORT={painel:'Painel',rotas:'Minha Rota',acomp:'Acompanhar',base:'Lojas',participantes:'Pessoas',importar:'Importar',perfil:'Perfil'};
 const view=()=>{const h=location.hash.slice(1);return VIEWS[h]&&(S.admin||!ADMIN.includes(h))?h:'rotas'};
-window.addEventListener('hashchange',()=>{if(S.user&&!S.me?.must_change_password&&!S.recovery&&!location.hash.includes('access_token')){close();render()}});
+window.addEventListener('hashchange',()=>{if(S.user&&!S.me?.must_change_password&&!S.recovery){close();render();window.scrollTo(0,0)}});
 function shell(){
  if($('#view'))return;
- $('#root').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><div class="mark">SEARA</div><div><b>Execução é Seara</b><small>Rotas de visita</small></div></div><nav class="nav" id="nav"></nav><div class="who" id="who"></div></aside>
- <div><header class="top"><span class="t" id="ttl"></span><span class="hi" id="hi"></span></header><main id="view"></main></div></div>`;
+ $('#root').innerHTML=`<div class="app"><aside class="rail"><div class="brand">${logoHTML}<b>Merchandising · Rotas</b><strong>Execução é Seara</strong></div><nav class="nav" id="nav"></nav><div class="who" id="who"></div></aside>
+ <div><header class="top"><div><div class="t" id="ttl"></div><div class="s" id="sub"></div></div><span class="chip" id="chip"></span></header><main id="view"></main></div></div>`;
 }
 function nav(){
- const cur=view(),keys=['painel','rotas',...(S.admin?ADMIN:[]),'perfil'];
- $('#nav').innerHTML=keys.map(k=>`<a href="#${k}" class="${k===cur?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${k==='perfil'?'Perfil':VIEWS[k]}</a>`).join('');
- $('#who').innerHTML=`<span>${S.admin?'Gestor':'Participante'}</span><b>${esc(S.me?.nome||S.user?.email)}</b><button id="out">Sair</button>`;$('#out').onclick=logout;
- $('#hi').innerHTML=`Bem-vindo, <b>${esc((S.me?.nome||'').split(' ')[0]||S.user?.email)}</b>`;$('#ttl').textContent=VIEWS[cur];
+ const cur=view();const link=k=>`<a href="#${k}" class="${k===cur?'on':''}">${ICO(IC[k])}<span>${window.innerWidth<860?SHORT[k]:VIEWS[k][0]}</span></a>`;
+ $('#nav').innerHTML=`<div class="sec">Rotas</div>${link('painel')}${link('rotas')}${S.admin?`<div class="sec">Gestão</div>${ADMIN.map(link).join('')}`:''}<div class="sec">Conta</div>${link('perfil')}`;
+ $('#who').innerHTML=`<span>${S.admin?'Gestor':'Participante'}</span><b>${esc(S.me?.nome||S.user?.email)}</b><button class="ghost" id="out">Sair</button>`;$('#out').onclick=logout;
+ $('#ttl').textContent=VIEWS[cur][0];$('#sub').textContent=VIEWS[cur][1];
+ $('#chip').textContent=`${S.routes.length} rotas · ${S.stores.length} lojas`;
 }
 function render(){
  if(!S.user)return authView();
  if(S.recovery||S.me?.must_change_password){S.auth.mode='change';return authView()}
  shell();nav();const v=view();
  const pre=S.err?`<div class="note">${esc(S.err)} <button class="link" id="retry">Tentar de novo</button></div>`:'';
- $('#view').innerHTML=pre+(S.loaded?({painel,rotas,participantes,importar,perfil}[v])():'<div class="empty">Carregando dados…</div>');
- $('#retry')&&($('#retry').onclick=()=>refresh(true));bind[v]?.();
+ $('#view').innerHTML=pre+(S.loaded?({painel,rotas,acomp,base,participantes,importar,perfil}[v])():'<div class="empty">Carregando dados…</div>');
+ $('#retry')&&($('#retry').onclick=()=>refresh(true));bind[v]?.();common();
 }
+const head=(t,s,x='')=>`<div class="head"><div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div>${x}</div>`;
+const emptyRoutes=()=>`<div class="card empty"><h2>Nenhuma rota cadastrada ainda</h2><p>${S.admin?'Importe a planilha de rotas e lojas para começar.':'Assim que a gestão cadastrar as rotas, elas aparecem aqui.'}</p>${S.admin?'<a class="btn" href="#importar" style="display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:12px;text-decoration:none">Importar rotas</a>':''}</div>`;
+const bar=(l,p,v,t,cls)=>`<div class="bar" title="${esc(t||l)}"><span>${esc(l)}</span><div class="track"><div class="fill ${cls||tone(p)}" style="width:${Math.min(p,100)}%"></div></div><span class="v">${esc(v)}</span></div>`;
+const rank=(i,r)=>`<li><span>${i+1}. <button class="lnk" data-det="${esc(r.id)}">${esc(routeLabel(r))}</button> <span class="small">${esc(r.city||'')}</span></span><span><span class="dot ${tone(r.p)}"></span><b>${r.p}%</b></span></li>`;
+const kpi=(l,v,d,cls='')=>`<div class="card kpi ${cls}"><div class="l">${l}</div><div class="n">${typeof v==='number'?fmtN(v):esc(v)}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+const gauge=(p,lbl)=>{const C=2*Math.PI*72,off=C*(1-Math.min(p,100)/100);return`<div class="gauge"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#f6ede6" stroke-width="15"/><circle class="v" cx="85" cy="85" r="72" fill="none" stroke="url(#gg)" stroke-width="15" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#e23d0c"/><stop offset="1" stop-color="#f98a2c"/></linearGradient></defs></svg><div class="c"><div><span class="n">${p}%</span><small>${lbl}</small></div></div></div>`};
+const greet=()=>{const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
 
-/* ---------------- Painel ---------------- */
-const head=(t,s,x='')=>`<div class="head"><div><h1>${t}</h1><p>${s}</p></div>${x}</div>`;
-const emptyRoutes=()=>`<div class="card empty"><h2>Nenhuma rota cadastrada ainda</h2><p>${S.admin?'Importe a planilha de rotas e lojas para começar.':'Assim que a gestão cadastrar as rotas, elas aparecem aqui.'}</p>${S.admin?'<a class="btn" href="#importar" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none">Importar rotas</a>':''}</div>`;
-const bar=(l,p,v,t)=>`<div class="bar" title="${esc(t||l)}"><span>${esc(l)}</span><div class="track"><div class="fill ${tone(p)}" style="width:${Math.min(p,100)}%"></div></div><span class="v">${esc(v)}</span></div>`;
-const rank=(i,r)=>`<li><span>${i+1}. ${esc(routeLabel(r))} <span class="small">${esc(r.city||'')}</span></span><span><span class="dot ${tone(r.p)}"></span><b>${r.p}%</b></span></li>`;
+/* ================= Painel ================= */
 function painel(){
- const {rs}=model();if(!rs.length)return head('Painel de rotas','Ocupação das rotas.')+emptyRoutes();
- const regs=[...new Set(rs.map(r=>r.regional).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
- const list=S.dreg?rs.filter(r=>r.regional===S.dreg):rs;
+ const {rs,myRoute}=model();const first=(S.me?.nome||'').split(' ')[0]||'';
+ const hello=`<section class="hello"><div><h2>${greet()}${first?', '+esc(first):''}!</h2><p>${myRoute?`Você está na ${esc(routeLabel(myRoute))}. Confira a ocupação geral das rotas.`:'Você ainda não escolheu sua rota. Veja onde ainda há vagas.'}</p></div><a href="#rotas" class="ghost" style="display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:800;border:0">${myRoute?'Ver minha rota':'Escolher rota'}</a></section>`;
+ if(!rs.length)return hello+emptyRoutes();
+ const coords=uniq(rs.map(r=>r.regional));const list=S.dreg?rs.filter(r=>r.regional===S.dreg):rs;
  const cap=list.reduce((a,r)=>a+r.cap,0),n=list.reduce((a,r)=>a+r.n,0),p=pct(n,cap),low=+S.config.low||70;
  const efetivo=+S.config.expected||+S.sum.colaboradores||0;
  const semRota=S.dreg?'—':efetivo?Math.max(0,efetivo-(+S.sum.alocados||0)):Math.max(0,(+S.sum.perfis||0)-(+S.sum.alocados||0));
- const k=[['Total de rotas',list.length],['Rotas sem responsável',list.filter(r=>!r.sup?.name).length,1],['Rotas lotadas',list.filter(r=>r.cap&&r.n>=r.cap).length],[`Baixa adesão (<${low}%)`,list.filter(r=>r.p<low).length,1],
-  ['Participantes sem rota',semRota,1],['Participantes alocados',n],['Total de vagas',cap],['Vagas restantes',Math.max(0,cap-n)]];
- const C=2*Math.PI*78,off=C*(1-Math.min(p,100)/100);
  const sorted=[...list].sort((a,b)=>b.p-a.p||b.n-a.n);
- const regAgg=(S.dreg?[S.dreg]:regs).map(g=>{const rr=rs.filter(r=>r.regional===g);const c=rr.reduce((a,r)=>a+r.cap,0),m=rr.reduce((a,r)=>a+r.n,0);return{g,c,m,p:pct(m,c),k:rr.length}}).sort((a,b)=>b.p-a.p);
- return head('Painel de rotas','Ocupação das rotas, atualizada a cada 30 segundos.',regs.length?`<label style="min-width:240px">Regional<select id="dreg"><option value="">Todas as regionais</option>${regs.map(g=>`<option ${g===S.dreg?'selected':''}>${esc(g)}</option>`).join('')}</select></label>`:'')+
- `<section class="card hero"><div class="gauge"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="var(--line)" stroke-width="16"/><circle class="v" cx="90" cy="90" r="78" fill="none" stroke="var(--${tone(p)})" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div class="c"><div><span class="num ${tone(p)}">${p}%</span><small>ocupação geral</small></div></div></div>
- <div><h2>${n} de ${cap} vagas preenchidas em ${list.length} rotas</h2><p>${p>=80?'Adesão saudável. Acompanhe as rotas que ainda têm vagas.':p>=60?'Adesão em andamento. Direcione a equipe para as rotas com menor ocupação.':'Adesão baixa. Divulgue o app e use a lista de rotas menos preenchidas abaixo para priorizar.'}</p></div></section>
- <section class="grid">${k.map(([l,v,a])=>`<div class="card kpi ${a&&v>0?'alert':''}"><div class="l">${l}</div><div class="num">${typeof v==='number'?v.toLocaleString('pt-BR'):v}</div></div>`).join('')}</section>
+ const agg=(S.dreg?[S.dreg]:coords).map(g=>{const rr=rs.filter(r=>r.regional===g);const c=rr.reduce((a,r)=>a+r.cap,0),m=rr.reduce((a,r)=>a+r.n,0);return{g,c,m,p:pct(m,c),k:rr.length}}).sort((a,b)=>b.p-a.p);
+ return hello+head('Painel de rotas','Ocupação atualizada a cada 30 segundos.',coords.length?`<label style="min-width:260px">Coordenador<select id="dreg"><option value="">Todos os coordenadores</option>${coords.map(g=>`<option ${g===S.dreg?'selected':''}>${esc(g)}</option>`).join('')}</select></label>`:'')+
+ `<section class="card hero">${gauge(p,'ocupação geral')}<div><h2>${fmtN(n)} de ${fmtN(cap)} vagas preenchidas em ${list.length} rotas</h2><p>${p>=80?'Adesão saudável. Acompanhe as rotas que ainda têm vagas.':p>=60?'Adesão em andamento. Direcione a equipe para as rotas com menor ocupação.':'Adesão baixa. Divulgue o app e use a lista de rotas menos preenchidas para priorizar.'}</p></div></section>
+ <section class="grid">${kpi('Total de rotas',list.length)}${kpi('Rotas sem supervisor',list.filter(r=>!r.sup?.name).length,'',list.some(r=>!r.sup?.name)?'alert':'')}${kpi('Rotas lotadas',list.filter(r=>r.cap&&r.n>=r.cap).length,'','good')}${kpi(`Baixa adesão (<${low}%)`,list.filter(r=>r.p<low).length,'','alert')}
+ ${kpi('Participantes sem rota',semRota)}${kpi('Participantes alocados',n)}${kpi('Total de vagas',cap)}${kpi('Vagas restantes',Math.max(0,cap-n))}</section>
  <section class="two"><div class="card"><h3>Ocupação por rota</h3><div class="bars">${sorted.map(r=>bar(routeLabel(r),r.p,`${r.n}/${r.cap}`)).join('')}</div></div>
- <div class="card"><h3>Ocupação por regional</h3><div class="bars">${regAgg.map(x=>bar(x.g,x.p,x.p+'%',`${x.m}/${x.c} vagas · ${x.k} rotas`)).join('')||'<p class="small">Sem regional na base.</p>'}</div></div></section>
+ <div class="card"><h3>Ocupação por coordenador</h3><div class="bars">${agg.map(x=>bar(x.g,x.p,x.p+'%',`${x.m}/${x.c} vagas · ${x.k} rotas`)).join('')}</div></div></section>
  <section class="two"><div class="card"><h3>Rotas mais preenchidas</h3><ol class="rank">${sorted.slice(0,5).map((r,i)=>rank(i,r)).join('')}</ol></div>
  <div class="card"><h3>Rotas menos preenchidas</h3><ol class="rank">${[...list].sort((a,b)=>a.p-b.p||b.free-a.free).slice(0,5).map((r,i)=>rank(i,r)).join('')}</ol></div></section>`;
 }
 
-/* ---------------- Minha Rota ---------------- */
+/* ================= Minha Rota ================= */
 const storesTable=r=>r.stores?.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Código</th><th>Loja</th><th>Endereço</th><th>Bairro</th><th>Cidade</th><th>UF</th></tr></thead><tbody>${r.stores.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.address)}</td><td>${esc(s.bairro)}</td><td>${esc(s.city)}</td><td>${esc(s.state)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small">Nenhuma loja vinculada.</p>';
 function rotas(){
- const {rs,me,myRoute}=model();if(!rs.length)return head('Minha Rota','Escolha a rota que você vai visitar.')+emptyRoutes();
- const f=S.f,q=fold(f.q);const opts=k=>[...new Set(rs.map(k).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
- let list=rs.filter(r=>(!q||fold(r.code+' '+r.name+' '+r.net+' '+(r.sup?.name||'')).includes(q))&&(!f.rede||fold(r.net).includes(fold(f.rede)))&&(!f.cidade||r.city===f.cidade)&&(!f.bairro||fold(r.bairro).includes(fold(f.bairro)))&&(!f.reg||r.regional===f.reg)&&(!f.vagas||r.free>0||r.id===me?.route_id));
+ const {rs,me,myRoute}=model();if(!rs.length)return emptyRoutes();
+ const f=S.f,q=fold(f.q);const opts=k=>uniq(rs.map(k));
+ let list=rs.filter(r=>r.status!=='inactive'&&(!q||fold(r.code+' '+r.name+' '+r.net+' '+(r.sup?.name||'')+' '+r.stores.map(s=>s.name).join(' ')).includes(q))&&(!f.rede||fold(r.net+' '+r.stores.map(s=>s.network).join(' ')).includes(fold(f.rede)))&&(!f.cidade||r.city===f.cidade)&&(!f.bairro||fold(r.bairro).includes(fold(f.bairro)))&&(!f.reg||r.regional===f.reg)&&(!f.vagas||r.free>0||r.id===me?.route_id));
  list.sort(f.sort==='free'?(a,b)=>b.free-a.free||a.p-b.p:f.sort==='occ'?(a,b)=>b.p-a.p:f.sort==='city'?(a,b)=>String(a.city).localeCompare(b.city,'pt')||numCode(a.code)-numCode(b.code):(a,b)=>numCode(a.code)-numCode(b.code)||String(a.name).localeCompare(b.name,'pt'));
  const shown=list.slice(0,S.more);
- const banner=myRoute?`<section class="mine"><div class="row"><div><span class="small ok" style="font-weight:700">Você está participando da rota</span><h2 style="margin-top:4px">${esc(routeLabel(myRoute))}</h2><span class="small">${esc([myRoute.city,myRoute.bairro].filter(Boolean).join(' · '))} · ${myRoute.n}/${myRoute.cap} pessoas</span></div>
+ const banner=myRoute?`<section class="mine"><div class="row"><div><span class="small ok" style="font-weight:800">Você está participando da rota</span><h2 style="margin-top:4px">${esc(routeLabel(myRoute))}</h2><span class="small">${esc([myRoute.city,myRoute.bairro].filter(Boolean).join(' · '))} · ${myRoute.n}/${myRoute.cap} pessoas</span></div>
   <div class="act"><button class="ghost" data-det="${esc(myRoute.id)}">Ver detalhes</button><button class="btn" id="leave">Sair da rota</button></div></div>
-  <h3 style="margin:16px 0 4px">Lojas desta rota <span class="small">(${myRoute.stores.length})</span></h3>${storesTable(myRoute)}</section>`
+  <h3 style="margin:16px 0 6px">Lojas desta rota <span class="small">(${myRoute.stores.length})</span></h3>${storesTable(myRoute)}</section>`
   :`<section class="mine none"><h2>Você ainda não escolheu uma rota</h2><p class="small" style="margin:6px 0 0">Encontre uma rota com vaga e toque em “Escolher rota”. Você participa de uma rota por vez.</p></section>`;
- return head('Minha Rota','Rotas com ocupação atual. Cada rota tem um limite de pessoas.',`<span class="pill" style="background:var(--card);border:1px solid var(--line)">${list.length} de ${rs.length} rotas</span>`)+banner+
+ return head('Minha Rota','Rotas com ocupação atual. Cada rota tem um limite de pessoas.',`<span class="pill or">${list.length} de ${rs.length} rotas</span>`)+banner+
  `<section class="card"><div class="filters">
- <label>Buscar<input id="fq" value="${esc(f.q)}" placeholder="Código, nome ou supervisor"></label>
+ <label>Buscar<input id="fq" value="${esc(f.q)}" placeholder="Código, loja ou supervisor"></label>
  <label>Rede<input id="fr" value="${esc(f.rede)}" placeholder="Ex.: Assaí"></label>
  <label>Cidade<select id="fc"><option value="">Todas</option>${opts(r=>r.city).map(c=>`<option ${c===f.cidade?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
  <label>Bairro<input id="fb" value="${esc(f.bairro)}" placeholder="Ex.: Centro"></label>
- <label>Ordenar<select id="fs"><option value="code">Código</option><option value="free">Mais vagas</option><option value="occ">Mais ocupadas</option><option value="city">Cidade</option></select></label>
- <label class="chk"><input type="checkbox" id="fv" ${f.vagas?'checked':''}>Só com vagas</label></div>
- ${opts(r=>r.regional).length>1?`<label style="max-width:320px;margin-bottom:12px">Regional<select id="fg"><option value="">Todas</option>${opts(r=>r.regional).map(c=>`<option ${c===f.reg?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
- <button class="ghost" id="fx" style="margin-bottom:8px">Limpar filtros</button>
- ${list.length?`<div class="scroll"><table class="stack wide"><thead><tr><th>Código</th><th>Rota</th><th>Rede</th><th>Cidade</th><th>Bairro</th><th>Supervisor</th><th class="n">Cap.</th><th class="n">Aloc.</th><th class="n">Vagas</th><th class="n">% Ocup.</th><th>Ação</th></tr></thead><tbody>
- ${shown.map(r=>{const mine=r.id===me?.route_id,full=r.cap&&r.n>=r.cap;return`<tr class="${mine?'me':''}"><td>${esc(r.code||'—')}</td><td><button class="lnk" data-det="${esc(r.id)}">${esc(r.name||'Rota')}</button></td><td>${esc(r.net)}</td><td>${esc(r.city)}</td><td>${esc(r.bairro)}</td><td>${esc(r.sup?.name)}</td><td class="n">${r.cap}</td><td class="n">${r.n}</td><td class="n">${r.free}</td><td class="n"><span class="mini"><span class="track"><span class="fill ${tone(r.p)}" style="width:${Math.min(r.p,100)}%"></span></span><b class="${tone(r.p)}">${r.p}%</b></span></td>
+ <label>Coordenador<select id="fg"><option value="">Todos</option>${opts(r=>r.regional).map(c=>`<option ${c===f.reg?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Ordenar<select id="fs"><option value="code">Código</option><option value="free">Mais vagas</option><option value="occ">Mais ocupadas</option><option value="city">Cidade</option></select></label></div>
+ <div class="toolbar"><label class="chk"><input type="checkbox" id="fv" ${f.vagas?'checked':''}>Só com vagas</label><button class="ghost" id="fx">Limpar filtros</button></div>
+ ${list.length?`<div class="scroll"><table class="stack wide"><thead><tr><th>Código</th><th>Rota</th><th>Rede</th><th>Cidade</th><th>Bairro</th><th>Supervisor</th><th class="n">Lojas</th><th class="n">Cap.</th><th class="n">Aloc.</th><th class="n">Vagas</th><th class="n">% Ocup.</th><th>Ação</th></tr></thead><tbody>
+ ${shown.map(r=>{const mine=r.id===me?.route_id,full=r.cap&&r.n>=r.cap;return`<tr class="${mine?'me':''}"><td>${esc(r.code||'—')}</td><td><button class="lnk" data-det="${esc(r.id)}">${esc(r.name||'Rota')}</button></td><td>${esc(r.net)}</td><td>${esc(r.city)}</td><td>${esc(r.bairro)}</td><td>${esc(r.sup?.name)}</td><td class="n">${r.stores.length}</td><td class="n">${r.cap}</td><td class="n">${r.n}</td><td class="n">${r.free}</td><td class="n"><span class="mini"><span class="track"><span class="fill ${tone(r.p)}" style="width:${Math.min(r.p,100)}%"></span></span><b class="${tone(r.p)}">${r.p}%</b></span></td>
  <td>${mine?'<span class="pill ok">Você está nesta rota</span>':full?'<span class="pill low">Lotada</span>':`<button class="btn" data-join="${esc(r.id)}">${me?.route_id?'Trocar':'Escolher rota'}</button>`}</td></tr>`}).join('')}
  </tbody></table></div>${list.length>shown.length?`<button class="ghost" id="more" style="margin-top:12px">Mostrar mais ${Math.min(250,list.length-shown.length)} rotas</button>`:''}`:'<div class="empty">Nenhuma rota com esses filtros.</div>'}</section>`;
 }
 async function detail(id){
  const {rs,me}=model();const r=rs.find(x=>x.id===id);if(!r)return;
- const ct=(t,c)=>`<div class="card"><div class="small" style="font-weight:700">${t}</div><b>${esc(c?.name||'—')}</b>${c?.phone?`<div class="small">Tel. ${esc(c.phone)}</div>`:''}${c?.email?`<div class="small">${esc(c.email)}</div>`:''}</div>`;
- const mine=r.id===me?.route_id,full=r.cap&&r.n>=r.cap;
- const ppl=S.admin?S.people.filter(p=>p.route_id===r.id):null;
+ const ct=(t,c)=>`<div class="card"><div class="small" style="font-weight:800">${t}</div><b>${esc(c?.name||'—')}</b>${c?.phone?`<div class="small">Tel. ${esc(c.phone)}</div>`:''}${c?.email?`<div class="small">${esc(c.email)}</div>`:''}</div>`;
+ const mine=r.id===me?.route_id,full=r.cap&&r.n>=r.cap;const ppl=S.admin?S.people.filter(p=>p.route_id===r.id):null;
  modal(`<h2>${esc(routeLabel(r))}</h2>
  <div class="meta"><div><div class="small">Rede</div><b>${esc(r.net||'—')}</b></div><div><div class="small">Cidade</div><b>${esc(r.city||'—')}${r.state?' / '+esc(r.state):''}</b></div><div><div class="small">Bairro</div><b>${esc(r.bairro||'—')}</b></div><div><div class="small">Ocupação</div><b class="${tone(r.p)}">${r.n}/${r.cap} · ${r.p}%</b></div></div>
  <h3>Contatos da rota</h3><div class="contacts">${ct('Coordenador',r.coord)}${ct('Supervisor',r.sup)}${ct('Padrinho',r.pad)}</div>
  <h3>Lojas <span class="small">(${r.stores.length})</span></h3>${storesTable(r)}
  <h3 style="margin-top:16px">Participantes <span class="small">(${r.n})</span></h3><div id="mem"><p class="small">Carregando…</p></div>
- ${S.admin?`<div class="card" style="margin-top:16px;display:flex;gap:10px;align-items:end;flex-wrap:wrap"><label style="max-width:180px">Capacidade (pessoas)<input type="number" min="0" id="capv" value="${r.cap}"></label><button class="ghost" id="capsave">Salvar capacidade</button><button class="ghost danger" id="delr">Excluir rota</button></div>`:''}
- <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">${mine?'<button class="btn" id="mleave">Sair da rota</button>':full?'<span class="pill low">Lotada</span>':`<button class="btn" data-join="${esc(r.id)}">${me?.route_id?'Trocar para esta rota':'Escolher esta rota'}</button>`}</div>`);
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap">${S.admin?`<button class="ghost" id="redit">Editar rota</button>`:''}${mine?'<button class="btn" id="mleave">Sair da rota</button>':full?'<span class="pill low">Lotada</span>':`<button class="btn" data-mjoin="${esc(r.id)}">${me?.route_id?'Trocar para esta rota':'Escolher esta rota'}</button>`}</div>`);
  const mb=$('#mbody');
- mb.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join));
- $('#mleave')&&($('#mleave').onclick=leave);
+ mb.querySelectorAll('[data-mjoin]').forEach(b=>b.onclick=()=>join(b.dataset.mjoin));
+ $('#mleave')&&($('#mleave').onclick=leave);$('#redit')&&($('#redit').onclick=()=>routeForm(r.id));
  if(ppl){$('#mem').innerHTML=ppl.length?`<ol class="rank">${ppl.map(p=>`<li><span>${esc(p.nome||p.email)} <span class="small">${esc(p.funcao)}${p.telefone?' · '+esc(p.telefone):''}</span></span><button class="ghost danger" data-kick="${esc(p.id)}">Remover</button></li>`).join('')}</ol>`:'<p class="small">Ninguém nesta rota ainda.</p>';
   mb.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await S.sb.rpc('admin_set_route',{p_user:b.dataset.kick,p_route:null});if(error){toast(errMsg(error));b.disabled=false;return}toast('Participante removido da rota');await refresh();detail(id)})}
  else{const {data}=await S.sb.rpc('route_members',{p_route:r.id});const m=$('#mem');if(m)m.innerHTML=data?.length?`<ol class="rank">${data.map(p=>`<li><span>${esc(p.nome||'Participante')} <span class="small">${esc(p.funcao)}</span></span></li>`).join('')}</ol>`:'<p class="small">Ninguém nesta rota ainda.</p>'}
- if($('#capsave'))$('#capsave').onclick=async()=>{const v=Math.max(0,parseInt($('#capv').value,10)||0);if(v<r.n)return toast(`A rota já tem ${r.n} pessoas. Remova alguém antes de reduzir para ${v}.`);const {error}=await S.sb.from('routes').update({cap:v,updated_at:new Date().toISOString()}).eq('id',r.id);if(error)return toast(errMsg(error));toast('Capacidade atualizada');close();refresh(true)};
- if($('#delr'))$('#delr').onclick=()=>confirmBox(`Excluir a rota ${esc(routeLabel(r))}?`,`${r.n?`As ${r.n} pessoas alocadas ficam sem rota. `:''}Essa ação não pode ser desfeita.`,'Excluir rota',async()=>{const {error}=await S.sb.from('routes').delete().eq('id',r.id);if(error)return toast(errMsg(error));close();toast('Rota excluída');refresh(true)});
 }
-function confirmBox(t,s,ok,fn){modal(`<h2>${t}</h2><p>${s}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="cok">${ok}</button></div>`);$('#cno').onclick=close;$('#cok').onclick=async()=>{$('#cok').disabled=true;await fn()}}
+function confirmBox(t,s,ok,fn,danger){modal(`<h2>${t}</h2><p>${s}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" id="cno">Cancelar</button><button class="${danger?'btn':'btn'}" id="cok">${ok}</button></div>`);$('#cno').onclick=close;$('#cok').onclick=async()=>{$('#cok').disabled=true;await fn()}}
 async function join(rid,ok){
  const {rs,me}=model();const r=rs.find(x=>x.id===rid);if(!r)return;
  if(!me?.nome?.trim())return profileForm(()=>join(rid,ok));
@@ -352,28 +382,235 @@ async function join(rid,ok){
 }
 function leave(){const {myRoute}=model();if(!myRoute)return;confirmBox('Sair da rota?',`Sua vaga em ${esc(routeLabel(myRoute))} fica livre para outra pessoa.`,'Sair da rota',async()=>{const {error}=await S.sb.rpc('leave_route');if(error)return toast(errMsg(error));close();toast('Você saiu da rota');refresh()})}
 
-/* ---------------- Perfil ---------------- */
+/* ================= Acompanhamento (painel avançado) ================= */
+function acomp(){
+ const {rs,rmap}=model();if(!rs.length)return emptyRoutes();const A=S.ac;
+ const coords=uniq(rs.map(r=>r.regional)),sups=uniq(rs.filter(r=>!A.coord||r.regional===A.coord).map(r=>r.sup?.name)),ufs=uniq(rs.map(r=>r.state));
+ const list=rs.filter(r=>(!A.coord||r.regional===A.coord)&&(!A.sup||r.sup?.name===A.sup)&&(!A.uf||r.state===A.uf));
+ const ids=new Set(list.map(r=>r.id));
+ const cap=list.reduce((a,r)=>a+r.cap,0),n=list.reduce((a,r)=>a+r.n,0),p=pct(n,cap);
+ const lojas=list.reduce((a,r)=>a+r.stores.length,0),cob=list.filter(r=>r.n>0).reduce((a,r)=>a+r.stores.length,0);
+ const zer=list.filter(r=>r.n===0).length,lot=list.filter(r=>r.cap&&r.n>=r.cap).length;
+ const filtered=!!(A.coord||A.sup||A.uf);
+ const ppl=S.people;const semRota=ppl.filter(x=>!x.route_id).length,padrao=ppl.filter(x=>x.must_change_password).length;
+ // eventos no período
+ const since=Date.now()-A.days*864e5;const ev=S.events.filter(e=>new Date(e.at)>=since&&(!filtered||ids.has(e.to_route)||ids.has(e.from_route)));
+ const today=dayKey(new Date());const evToday=ev.filter(e=>dayKey(e.at)===today);
+ const inToday=evToday.filter(e=>e.to_route&&ids.has(e.to_route)).length,outToday=evToday.filter(e=>e.from_route&&ids.has(e.from_route)&&!e.to_route).length;
+ // série diária
+ const days=[];for(let i=A.days-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(dayKey(d))}
+ const ins=Object.fromEntries(days.map(d=>[d,0])),outs=Object.fromEntries(days.map(d=>[d,0]));
+ for(const e of ev){const k=dayKey(e.at);if(!(k in ins))continue;if(e.to_route&&ids.has(e.to_route))ins[k]++;if(e.from_route&&ids.has(e.from_route))outs[k]++}
+ let acc=n;const cum={};for(let i=days.length-1;i>=0;i--){cum[days[i]]=acc;acc-=ins[days[i]]-outs[days[i]]}
+ // distribuição
+ const buckets=[['0%',r=>r.n===0],['1–49%',r=>r.n>0&&r.p<50],['50–79%',r=>r.p>=50&&r.p<80],['80–99%',r=>r.p>=80&&r.p<100],['100%',r=>r.cap&&r.n>=r.cap]].map(([l,f])=>[l,list.filter(f).length]);
+ const bmax=Math.max(1,...buckets.map(b=>b[1]));const bcol=['#d9342b','#ef7d2a','#e09a07','#7cc48f','#1f9d5b'];
+ // por coordenador -> supervisor
+ const grp=coords.filter(c=>list.some(r=>r.regional===c)).map(c=>{const rr=list.filter(r=>r.regional===c);const sp=uniq(rr.map(r=>r.sup?.name||'Sem supervisor')).map(s=>{const x=rr.filter(r=>(r.sup?.name||'Sem supervisor')===s);return agg(s,x)});return{...agg(c,rr),sp}}).sort((a,b)=>b.p-a.p);
+ function agg(name,x){const c=x.reduce((a,r)=>a+r.cap,0),m=x.reduce((a,r)=>a+r.n,0);return{name,rotas:x.length,lojas:x.reduce((a,r)=>a+r.stores.length,0),c,m,p:pct(m,c),z:x.filter(r=>r.n===0).length,l:x.filter(r=>r.cap&&r.n>=r.cap).length}}
+ const growRow=(g,sub)=>`<div class="grow"><span>${sub?'':'<b>'}${esc(g.name)}${sub?'':'</b>'}</span><span class="n">${g.rotas}</span><span class="n hm">${g.lojas}</span><span class="n">${g.m}/${g.c}</span><span class="n hm">${g.z}</span><span class="n hm">${g.l}</span><span class="mini"><span class="track" style="width:100%"><span class="fill ${tone(g.p)}" style="width:${Math.min(g.p,100)}%"></span></span><b class="${tone(g.p)}" style="min-width:3em;text-align:right">${g.p}%</b></span></div>`;
+ // UF e redes
+ const ufAgg=ufs.map(u=>{const x=list.filter(r=>r.state===u);return agg(u||'—',x)}).filter(x=>x.rotas).sort((a,b)=>b.c-a.c);
+ const netMap=new Map();for(const r of list)for(const s of r.stores){const k=s.network||networkOf(s.name)||'—';const v=netMap.get(k)||{t:0,c:0};v.t++;if(r.n>0)v.c++;netMap.set(k,v)}
+ const nets=[...netMap.entries()].map(([k,v])=>({k,...v,p:pct(v.c,v.t)})).sort((a,b)=>b.t-a.t).slice(0,12);
+ // atividade
+ const pmap=new Map(ppl.map(x=>[x.id,x]));
+ const feed=ev.slice(0,25).map(e=>{const who=esc(pmap.get(e.user_id)?.nome||pmap.get(e.user_id)?.email||'Alguém');const to=rmap.get(e.to_route),fr=rmap.get(e.from_route);
+  const [ic,cls,txt]=e.to_route&&e.from_route?['⇄','mv',`${who} trocou de ${esc(fr?routeLabel(fr):e.from_route)} para ${esc(to?routeLabel(to):e.to_route)}`]:e.to_route?['+','in',`${who} entrou na ${esc(to?routeLabel(to):e.to_route)}`]:['−','out',`${who} saiu da ${esc(fr?routeLabel(fr):e.from_route)}`];
+  return`<li><span class="ic ${cls}">${ic}</span><span>${txt}${e.by_admin?' <span class="pill">pela gestão</span>':''}<br><span class="small">${ago(e.at)} · ${fmtD(e.at)}</span></span></li>`}).join('');
+ const atencao=list.filter(r=>r.n===0).sort((a,b)=>b.stores.length-a.stores.length).slice(0,8);
+ return head('Acompanhamento','Como está a adesão às rotas, com histórico de entradas e saídas.',`<span class="pill or">Atualizado ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>`)+
+ `<section class="card" style="margin-bottom:12px"><div class="filters f4" style="margin:0">
+ <label>Coordenador<select id="ac-coord"><option value="">Todos</option>${coords.map(c=>`<option ${c===A.coord?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Supervisor<select id="ac-sup"><option value="">Todos</option>${sups.map(c=>`<option ${c===A.sup?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>UF<select id="ac-uf"><option value="">Todas</option>${ufs.map(c=>`<option ${c===A.uf?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Período<select id="ac-days">${[7,14,30,60].map(d=>`<option value="${d}" ${d===A.days?'selected':''}>Últimos ${d} dias</option>`).join('')}</select></label></div></section>
+ <section class="card hero">${gauge(p,'ocupação')}<div><h2>${fmtN(n)} pessoas em ${fmtN(cap)} vagas · ${list.length} rotas</h2><p>Hoje: <b class="ok">+${inToday}</b> entradas e <b class="low">−${outToday}</b> saídas. ${zer} rotas ainda sem ninguém; ${lot} já lotadas.</p></div></section>
+ <section class="grid">${kpi('Vagas livres',Math.max(0,cap-n),`${pct(cap-n,cap)}% do total`)}${kpi('Rotas zeradas',zer,`${pct(zer,list.length)}% das rotas`,zer?'alert':'')}${kpi('Rotas lotadas',lot,`${pct(lot,list.length)}% das rotas`,'good')}${kpi('Lojas cobertas',`${pct(cob,lojas)}%`,`${fmtN(cob)} de ${fmtN(lojas)} lojas com alguém na rota`)}
+ ${filtered?'':kpi('Acessaram o app',ppl.length,`${fmtN(+S.sum.colaboradores||0)} na lista de colaboradores`)}${filtered?'':kpi('Sem rota',semRota,'acessaram e não escolheram',semRota?'alert':'')}${filtered?'':kpi('Com senha padrão',padrao,'ainda não trocaram',padrao?'alert':'')}${kpi('Movimentos no período',ev.length,`${A.days} dias`)}</section>
+ <section class="three"><div class="card"><h3>Evolução diária</h3><div class="fig" id="evo"></div><div class="legend"><span><i style="background:#1f9d5b"></i>Entradas</span><span><i style="background:#d9342b"></i>Saídas</span><span><i style="background:#f26a17"></i>Pessoas alocadas (acumulado)</span></div></div>
+ <div class="card"><h3>Distribuição da ocupação</h3><p class="small" style="margin:4px 0 0">Quantidade de rotas por faixa</p><div class="cols">${buckets.map(([l,v],i)=>`<div><span>${v}</span><b style="height:${Math.max(3,v/bmax*120)}px;background:${bcol[i]}"></b>${l}</div>`).join('')}</div></div></section>
+ <section class="card" style="margin-top:12px"><h3>Por coordenador e supervisor</h3><p class="small" style="margin:4px 0 10px">Toque no coordenador para ver os supervisores.</p>
+ <div class="grow h"><span>Coordenador</span><span class="n">Rotas</span><span class="n hm">Lojas</span><span class="n">Aloc./Vagas</span><span class="n hm">Zeradas</span><span class="n hm">Lotadas</span><span>Ocupação</span></div>
+ ${grp.map(g=>`<details class="grp"><summary>${growRow(g)}</summary><div class="sub">${g.sp.sort((a,b)=>b.p-a.p).map(s=>growRow(s,1)).join('')}</div></details>`).join('')}</section>
+ <section class="two"><div class="card"><h3>Por UF</h3><div class="bars">${ufAgg.map(x=>bar(x.name,x.p,`${x.m}/${x.c}`,`${x.rotas} rotas · ${x.lojas} lojas`)).join('')}</div></div>
+ <div class="card"><h3>Cobertura por rede</h3><p class="small" style="margin:4px 0 0">Lojas da rede em rotas que já têm alguém</p><div class="bars">${nets.map(x=>bar(x.k,x.p,`${x.c}/${x.t}`,`${x.t} lojas`)).join('')}</div></div></section>
+ <section class="two"><div class="card"><h3>Atividade recente</h3>${feed?`<ul class="feed">${feed}</ul>`:'<p class="small">Nenhuma entrada ou saída no período.</p>'}</div>
+ <div class="card"><h3>Rotas zeradas com mais lojas</h3><p class="small" style="margin:4px 0 0">Priorize a divulgação nestas rotas</p><ol class="rank">${atencao.map(r=>`<li><span><button class="lnk" data-det="${esc(r.id)}">${esc(routeLabel(r))}</button> <span class="small">${esc(r.city)} · ${esc(r.sup?.name||'sem supervisor')}</span></span><span class="pill">${r.stores.length} lojas</span></li>`).join('')||'<li class="small">Nenhuma rota zerada.</li>'}</ol></div></section>`
+ +`<script type="application/json" id="evo-data">${JSON.stringify({days,ins:days.map(d=>ins[d]),outs:days.map(d=>outs[d]),cum:days.map(d=>Math.max(0,cum[d]))}).replace(/</g,'\\u003c')}<\/script>`;
+}
+function drawEvo(){
+ const el=$('#evo'),dj=$('#evo-data');if(!el||!dj)return;const D=JSON.parse(dj.textContent);
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const pl=34,pr=10,pt=10,pb=26,w=W-pl-pr,h=H-pt-pb,n=D.days.length;
+  const mx=Math.max(1,...D.ins,...D.outs),mc=Math.max(1,...D.cum);const bw=Math.max(2,w/n*0.32);
+  const x=i=>pl+(i+0.5)*w/n,yb=v=>pt+h-v/mx*h,yc=v=>pt+h-v/mc*h;
+  let s=`<line x1="${pl}" x2="${W-pr}" y1="${pt+h}" y2="${pt+h}" stroke="#efe6df"/>`;
+  for(let k=0;k<=3;k++){const v=Math.round(mc*k/3),y=yc(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#f6eee8" stroke-dasharray="3 4"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#9a8f87">${v}</text>`}
+  D.days.forEach((d,i)=>{s+=`<rect x="${x(i)-bw-1}" y="${yb(D.ins[i])}" width="${bw}" height="${pt+h-yb(D.ins[i])}" rx="2" fill="#1f9d5b"><title>${d}: ${D.ins[i]} entradas</title></rect><rect x="${x(i)+1}" y="${yb(D.outs[i])}" width="${bw}" height="${pt+h-yb(D.outs[i])}" rx="2" fill="#d9342b"><title>${d}: ${D.outs[i]} saídas</title></rect>`;
+   const step=W<520?Math.ceil(n/5):Math.ceil(n/10);if(i%step===0||i===n-1)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#9a8f87">${d.slice(8)}/${d.slice(5,7)}</text>`});
+  s+=`<polyline fill="none" stroke="#f26a17" stroke-width="2.5" points="${D.cum.map((v,i)=>x(i)+','+yc(v)).join(' ')}"/>`+D.cum.map((v,i)=>`<circle cx="${x(i)}" cy="${yc(v)}" r="2.5" fill="#f26a17"><title>${D.days[i]}: ${v} alocados</title></circle>`).join('');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução diária de entradas, saídas e pessoas alocadas">${s}</svg>`};
+ draw();if(drawEvo.ro)drawEvo.ro.disconnect();drawEvo.ro=new ResizeObserver(draw);drawEvo.ro.observe(el);
+}
+
+/* ================= Base de lojas ================= */
+const PAGE=50;
+function storeIssues(m){
+ const keyR=new Map();for(const s of S.stores){if(!s.code_key)continue;if(!keyR.has(s.code_key))keyR.set(s.code_key,new Set());keyR.get(s.code_key).add(s.route_id||'')}
+ const dup=new Set([...keyR.entries()].filter(([k,v])=>v.size>1).map(([k])=>k));
+ return{dup,semRota:S.stores.filter(s=>!s.route_id||!m.ids.has(s.route_id)),semCod:S.stores.filter(s=>!s.code_key),rotSemLoja:m.rs.filter(r=>!r.stores.length),rotSemSup:m.rs.filter(r=>!r.sup?.name)};
+}
+function base(){
+ const m=model(),B=S.base,iss=storeIssues(m);
+ const tabs=`<div class="tabs">${[['lojas',`Lojas (${S.stores.length})`],['rotas',`Rotas (${S.routes.length})`],['pend',`Pendências (${iss.dup.size+iss.semRota.length+iss.rotSemLoja.length+iss.rotSemSup.length})`]].map(([k,l])=>`<button data-tab="${k}" class="${B.tab===k?'on':''}">${l}</button>`).join('')}</div>`;
+ return head('Base de lojas','Pesquise, ajuste manualmente, inclua e exclua lojas e rotas, uma a uma ou em massa.')+tabs+(B.tab==='rotas'?baseRotas(m):B.tab==='pend'?basePend(m,iss):baseLojas(m,iss));
+}
+function filteredStores(m,iss){
+ const B=S.base,q=fold(B.q);
+ return S.stores.filter(s=>{const r=m.rmap.get(s.route_id);
+  if(q&&!fold([s.code,s.name,s.network,s.address,s.bairro,s.city,s.state,r?.code,r?.name,r?.sup?.name,r?.regional].join(' ')).includes(q))return false;
+  if(B.coord&&r?.regional!==B.coord)return false;if(B.uf&&s.state!==B.uf)return false;if(B.city&&s.city!==B.city)return false;
+  if(B.route==='__none'&&r)return false;if(B.route&&B.route!=='__none'&&s.route_id!==B.route)return false;
+  if(B.prob==='dup'&&!iss.dup.has(s.code_key))return false;if(B.prob==='nocode'&&s.code_key)return false;return true})
+  .sort((a,b)=>numCode(a.route_id)-numCode(b.route_id)||String(a.route_id).localeCompare(String(b.route_id))||a.position-b.position);
+}
+function baseLojas(m,iss){
+ const B=S.base,list=filteredStores(m,iss);const pages=Math.max(1,Math.ceil(list.length/PAGE));B.page=Math.min(B.page,pages-1);
+ const pg=list.slice(B.page*PAGE,(B.page+1)*PAGE);const routesSorted=[...m.rs].sort((a,b)=>numCode(a.code)-numCode(b.code));
+ const allSel=list.length&&list.every(s=>B.sel.has(s.id));
+ return`<section class="card"><div class="filters">
+ <label style="grid-column:span 2">Pesquisar loja<input id="bq" value="${esc(B.q)}" placeholder="Código, nome, endereço, bairro, cidade, rota ou supervisor"></label>
+ <label>Coordenador<select id="bcoord"><option value="">Todos</option>${uniq(m.rs.map(r=>r.regional)).map(c=>`<option ${c===B.coord?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>UF<select id="buf"><option value="">Todas</option>${uniq(S.stores.map(s=>s.state)).map(c=>`<option ${c===B.uf?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Cidade<select id="bcity"><option value="">Todas</option>${uniq(S.stores.filter(s=>!B.uf||s.state===B.uf).map(s=>s.city)).map(c=>`<option ${c===B.city?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Rota<select id="broute"><option value="">Todas</option><option value="__none" ${B.route==='__none'?'selected':''}>Sem rota</option>${routesSorted.map(r=>`<option value="${esc(r.id)}" ${r.id===B.route?'selected':''}>${esc(routeLabel(r))}</option>`).join('')}</select></label></div>
+ <div class="toolbar"><label class="chk" style="min-width:220px"><select id="bprob" style="width:auto"><option value="">Sem filtro de problema</option><option value="dup" ${B.prob==='dup'?'selected':''}>Loja em mais de uma rota</option><option value="nocode" ${B.prob==='nocode'?'selected':''}>Sem código de loja</option></select></label>
+ <button class="ghost" id="bclear">Limpar filtros</button><span style="flex:1"></span><button class="ghost" id="bexp">Exportar Excel</button><a class="ghost" href="#importar" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:#fff">Incluir em massa</a><button class="btn" id="bnew">+ Nova loja</button></div>
+ ${B.sel.size?`<div class="selbar"><b>${B.sel.size} loja(s) selecionada(s)</b><button class="ghost" id="bmove">Mover para rota…</button><button class="ghost" id="bedit">Editar campos em massa…</button><button class="ghost danger" id="bdel">Excluir selecionadas</button><button class="link" id="bsel0">Limpar seleção</button></div>`:''}
+ <p class="small" style="margin:0 0 8px">${fmtN(list.length)} loja(s) encontradas${list.length?` · página ${B.page+1} de ${pages}`:''}</p>
+ ${list.length?`<div class="scroll"><table class="stack wide wide2"><thead><tr><th><input type="checkbox" id="ball" ${allSel?'checked':''} aria-label="Selecionar todas as lojas filtradas"></th><th>Código</th><th>Loja</th><th>Rede</th><th>Endereço</th><th>Bairro</th><th>Cidade/UF</th><th>Rota</th><th>Supervisor</th><th>Ações</th></tr></thead><tbody>
+ ${pg.map(s=>{const r=m.rmap.get(s.route_id);return`<tr class="${B.sel.has(s.id)?'sel':''}"><td><input type="checkbox" data-sel="${esc(s.id)}" ${B.sel.has(s.id)?'checked':''} aria-label="Selecionar loja"></td><td>${esc(s.code||'—')}${iss.dup.has(s.code_key)?' <span class="pill mid" title="Esta loja está em mais de uma rota">2+ rotas</span>':''}</td><td><b class="nm">${esc(s.name)}</b></td><td>${esc(s.network)}</td><td>${esc(s.address)}</td><td>${esc(s.bairro)}</td><td>${esc(s.city)}${s.state?'/'+esc(s.state):''}</td><td class="nw">${r?`<button class="lnk" data-det="${esc(r.id)}">Rota ${esc(r.code)}</button>`:'<span class="pill low">Sem rota</span>'}</td><td>${esc(r?.sup?.name||'')}</td>
+ <td><div class="acts"><button class="ghost" data-sedit="${esc(s.id)}">Editar</button><button class="ghost danger" data-sdel="${esc(s.id)}">Excluir</button></div></td></tr>`}).join('')}</tbody></table></div>
+ <div class="pager"><button class="ghost" id="bprev" ${B.page?'':'disabled'}>Anterior</button><span class="small">Página ${B.page+1} de ${pages}</span><button class="ghost" id="bnext" ${B.page<pages-1?'':'disabled'}>Próxima</button></div>`:'<div class="empty">Nenhuma loja com esses filtros.</div>'}</section>`;
+}
+function baseRotas(m){
+ const B=S.base,q=fold(B.rq);
+ const list=m.rs.filter(r=>(!q||fold([r.code,r.name,r.regional,r.sup?.name,r.pad?.name,r.city,r.bairro,r.state].join(' ')).includes(q))&&(!B.rcoord||r.regional===B.rcoord)).sort((a,b)=>numCode(a.code)-numCode(b.code)||String(a.code).localeCompare(String(b.code)));
+ const pages=Math.max(1,Math.ceil(list.length/PAGE));B.rpage=Math.min(B.rpage,pages-1);const pg=list.slice(B.rpage*PAGE,(B.rpage+1)*PAGE);
+ const allSel=list.length&&list.every(r=>B.rsel.has(r.id));
+ return`<section class="card"><div class="filters" style="grid-template-columns:2fr 1fr">
+ <label>Pesquisar rota<input id="rq" value="${esc(B.rq)}" placeholder="Código, nome, coordenador, supervisor, padrinho ou cidade"></label>
+ <label>Coordenador<select id="rcoord"><option value="">Todos</option>${uniq(m.rs.map(r=>r.regional)).map(c=>`<option ${c===B.rcoord?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
+ <div class="toolbar"><span class="small">${fmtN(list.length)} rota(s)</span><span style="flex:1"></span><button class="btn" id="rnew">+ Nova rota</button></div>
+ ${B.rsel.size?`<div class="selbar"><b>${B.rsel.size} rota(s) selecionada(s)</b><button class="ghost" id="rcap">Definir capacidade…</button><button class="ghost" id="rbulk">Editar campos em massa…</button><button class="ghost danger" id="rdel">Excluir selecionadas</button><button class="link" id="rsel0">Limpar seleção</button></div>`:''}
+ ${list.length?`<div class="scroll"><table class="stack wide"><thead><tr><th><input type="checkbox" id="rall" ${allSel?'checked':''} aria-label="Selecionar todas as rotas filtradas"></th><th>Código</th><th>Nome</th><th>Coordenador</th><th>Supervisor</th><th>Cidade/UF</th><th class="n">Lojas</th><th class="n">Cap.</th><th class="n">Aloc.</th><th>Situação</th><th>Ações</th></tr></thead><tbody>
+ ${pg.map(r=>`<tr class="${B.rsel.has(r.id)?'sel':''}"><td><input type="checkbox" data-rsel="${esc(r.id)}" ${B.rsel.has(r.id)?'checked':''} aria-label="Selecionar rota"></td><td>${esc(r.code)}</td><td><button class="lnk" data-det="${esc(r.id)}">${esc(r.name)}</button></td><td>${esc(r.regional)}</td><td>${esc(r.sup?.name)}</td><td>${esc(r.city)}${r.state?'/'+esc(r.state):''}</td><td class="n">${r.stores.length}</td><td class="n">${r.cap}</td><td class="n">${r.n}</td><td>${r.status==='inactive'?'<span class="pill">Inativa</span>':'<span class="pill ok">Ativa</span>'}</td>
+ <td><div class="acts"><button class="ghost" data-redit="${esc(r.id)}">Editar</button><button class="ghost" data-rstores="${esc(r.id)}">Lojas</button><button class="ghost danger" data-rdel="${esc(r.id)}">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>
+ <div class="pager"><button class="ghost" id="rprev" ${B.rpage?'':'disabled'}>Anterior</button><span class="small">Página ${B.rpage+1} de ${pages}</span><button class="ghost" id="rnext" ${B.rpage<pages-1?'':'disabled'}>Próxima</button></div>`:'<div class="empty">Nenhuma rota encontrada.</div>'}</section>`;
+}
+function basePend(m,iss){
+ const dupList=[...iss.dup].map(k=>{const ss=S.stores.filter(s=>s.code_key===k);return{k,name:ss[0]?.name,routes:uniq(ss.map(s=>s.route_id))}});
+ const sec=(t,d,items,act)=>`<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h3>${t} <span class="pill ${items?'mid':'ok'}">${items}</span></h3><p class="small" style="margin:4px 0 0">${d}</p></div>${items&&act?act:''}</div></div>`;
+ return sec('Lojas em mais de uma rota','A mesma loja (mesmo código) aparece em rotas diferentes. Confira se é intencional.',dupList.length,`<button class="ghost" data-goprob="dup">Ver lojas</button>`)+
+ (dupList.length?`<div class="card" style="margin:-6px 0 12px"><ol class="rank">${dupList.map(d=>`<li><span><b>${esc(d.name)}</b> <span class="small">código ${esc(d.k)}</span></span><span>${d.routes.map(r=>`<button class="pill" data-det="${esc(r)}">Rota ${esc(r)}</button>`).join(' ')}</span></li>`).join('')}</ol></div>`:'')+
+ sec('Lojas sem rota','Lojas que ficaram sem rota (por exemplo, após excluir uma rota).',iss.semRota.length,`<button class="ghost" data-goroute="__none">Ver lojas</button>`)+
+ sec('Rotas sem lojas','Rotas cadastradas sem nenhuma loja vinculada.',iss.rotSemLoja.length)+
+ (iss.rotSemLoja.length?`<div class="card" style="margin:-6px 0 12px"><ol class="rank">${iss.rotSemLoja.map(r=>`<li><span><button class="lnk" data-redit="${esc(r.id)}">${esc(routeLabel(r))}</button> <span class="small">${esc(r.regional)} · ${esc(r.notes||'')}</span></span><button class="ghost danger" data-rdel="${esc(r.id)}">Excluir</button></li>`).join('')}</ol></div>`:'')+
+ sec('Rotas sem supervisor','Sem supervisor, a rota aparece sem responsável no painel.',iss.rotSemSup.length)+
+ (iss.rotSemSup.length?`<div class="card" style="margin:-6px 0 12px"><ol class="rank">${iss.rotSemSup.map(r=>`<li><span><button class="lnk" data-redit="${esc(r.id)}">${esc(routeLabel(r))}</button></span><button class="ghost" data-redit="${esc(r.id)}">Editar</button></li>`).join('')}</ol></div>`:'')+
+ sec('Lojas sem código','Lojas sem código de loja (ou com código zerado) dificultam encontrar duplicidades.',iss.semCod.length,`<button class="ghost" data-goprob="nocode">Ver lojas</button>`);
+}
+const routeOptions=(sel,none='Sem rota')=>`<option value="">${none}</option>`+[...model().rs].sort((a,b)=>numCode(a.code)-numCode(b.code)).map(r=>`<option value="${esc(r.id)}" ${r.id===sel?'selected':''}>${esc(routeLabel(r))} — ${esc(r.city||'')}</option>`).join('');
+function storeForm(id,presetRoute){
+ const s=id?S.stores.find(x=>x.id===id):{route_id:presetRoute||'',code:'',name:'',network:'',address:'',bairro:'',city:'',state:'',position:0,notes:''};if(!s)return;
+ modal(`<h2>${id?'Editar loja':'Nova loja'}</h2><div class="form f3" style="margin-top:14px">
+ <label>Código da loja<input id="s-code" value="${esc(s.code)}" placeholder="6057223 - 482"></label><label class="full" style="grid-column:span 2">Nome da loja<input id="s-name" value="${esc(s.name)}"></label>
+ <label>Rede<input id="s-net" value="${esc(s.network)}" placeholder="Ex.: ASSAI"></label><label style="grid-column:span 2">Endereço<input id="s-addr" value="${esc(s.address)}"></label>
+ <label>Bairro<input id="s-bai" value="${esc(s.bairro)}"></label><label>Cidade<input id="s-city" value="${esc(s.city)}"></label><label>UF<input id="s-uf" value="${esc(s.state)}" maxlength="2"></label>
+ <label style="grid-column:span 2">Rota<select id="s-route">${routeOptions(s.route_id)}</select></label><label>Ordem na rota<input id="s-pos" type="number" min="0" value="${+s.position||0}"></label>
+ <label class="full">Observações<textarea id="s-notes">${esc(s.notes)}</textarea></label></div>
+ <div style="display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap">${id?'<button class="ghost danger" id="s-del">Excluir loja</button>':'<span></span>'}<span style="display:flex;gap:8px"><button class="ghost" id="s-cancel">Cancelar</button><button class="btn" id="s-save">${id?'Salvar alterações':'Incluir loja'}</button></span></div>`);
+ $('#s-name').focus();$('#s-cancel').onclick=close;
+ $('#s-name').onchange=()=>{if(!$('#s-net').value.trim())$('#s-net').value=networkOf($('#s-name').value)};
+ $('#s-del')&&($('#s-del').onclick=()=>delStores([id]));
+ $('#s-save').onclick=async()=>{const name=$('#s-name').value.trim();if(!name){toast('Informe o nome da loja.');return $('#s-name').focus()}
+  const route_id=$('#s-route').value||null;let position=parseInt($('#s-pos').value,10)||0;
+  if(!position&&route_id)position=(S.stores.filter(x=>x.route_id===route_id&&x.id!==id).reduce((a,x)=>Math.max(a,x.position),0))+1;
+  const row={code:$('#s-code').value.trim(),code_key:digits($('#s-code').value),name,network:$('#s-net').value.trim().toUpperCase()||networkOf(name),address:$('#s-addr').value.trim(),bairro:$('#s-bai').value.trim(),city:$('#s-city').value.trim(),state:$('#s-uf').value.trim().toUpperCase(),route_id,position,notes:$('#s-notes').value.trim(),updated_at:new Date().toISOString()};
+  if(row.code_key&&S.stores.some(x=>x.id!==id&&x.code_key===row.code_key&&x.route_id===route_id)){toast('Essa loja já está nesta rota.');return}
+  $('#s-save').disabled=true;const {error}=id?await S.sb.from('stores').update(row).eq('id',id):await S.sb.from('stores').insert(row);
+  if(error){$('#s-save').disabled=false;return toast(errMsg(error))}close();toast(id?'Loja atualizada':'Loja incluída');await refresh(true)};
+}
+async function inChunks(ids,fn){for(let i=0;i<ids.length;i+=100){const {error}=await fn(ids.slice(i,i+100));if(error)throw error}}
+function delStores(ids){confirmBox(ids.length>1?`Excluir ${ids.length} lojas?`:'Excluir esta loja?',`${ids.length>1?'As lojas selecionadas saem':'A loja sai'} da base e das rotas. Essa ação não pode ser desfeita.`,ids.length>1?`Excluir ${ids.length} lojas`:'Excluir loja',async()=>{
+ try{await inChunks(ids,ch=>S.sb.from('stores').delete().in('id',ch));ids.forEach(i=>S.base.sel.delete(i));close();toast(`${ids.length} loja(s) excluída(s)`);await refresh(true)}catch(e){toast(errMsg(e));close()}})}
+function moveStores(ids){modal(`<h2>Mover ${ids.length} loja(s)</h2><label style="margin-top:12px">Rota de destino<select id="mv-r">${routeOptions('','Sem rota (desvincular)')}</select></label><p class="small">As lojas entram no fim da lista da rota de destino.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="mv-ok">Mover</button></div>`);
+ $('#cno').onclick=close;$('#mv-ok').onclick=async()=>{const rid=$('#mv-r').value||null;$('#mv-ok').disabled=true;
+  try{let pos=rid?S.stores.filter(x=>x.route_id===rid&&!ids.includes(x.id)).reduce((a,x)=>Math.max(a,x.position),0):0;
+   for(const id of ids){pos++;const {error}=await S.sb.from('stores').update({route_id:rid,position:rid?pos:0,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error}
+   S.base.sel.clear();close();toast(`${ids.length} loja(s) movida(s)`);await refresh(true)}catch(e){toast(errMsg(e));$('#mv-ok').disabled=false}}}
+function bulkStoreFields(ids){modal(`<h2>Editar ${ids.length} loja(s) em massa</h2><p class="small">Preencha só os campos que quer alterar; os vazios ficam como estão.</p><div class="form f3"><label>Rede<input id="be-net"></label><label>Bairro<input id="be-bai"></label><label>Cidade<input id="be-city"></label><label>UF<input id="be-uf" maxlength="2"></label><label class="full">Observações<input id="be-notes"></label></div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="be-ok">Aplicar</button></div>`);
+ $('#cno').onclick=close;$('#be-ok').onclick=async()=>{const p={};const v=(k,id,up)=>{const x=$(id).value.trim();if(x)p[k]=up?x.toUpperCase():x};v('network','#be-net',1);v('bairro','#be-bai');v('city','#be-city');v('state','#be-uf',1);v('notes','#be-notes');
+  if(!Object.keys(p).length)return toast('Preencha pelo menos um campo.');p.updated_at=new Date().toISOString();$('#be-ok').disabled=true;
+  try{await inChunks(ids,ch=>S.sb.from('stores').update(p).in('id',ch));close();toast(`${ids.length} loja(s) atualizada(s)`);await refresh(true)}catch(e){toast(errMsg(e));$('#be-ok').disabled=false}}}
+function routeForm(id){
+ const r=id?model().rmap.get(id):{code:'',name:'',regional:'',city:'',bairro:'',state:'',cap:4,status:'active',sup:{},coord:{},pad:{},notes:''};if(!r)return;
+ const ct=(p,t,c)=>`<label>${t}<input id="${p}-n" value="${esc(c?.name)}"></label><label>Celular<input id="${p}-p" value="${esc(c?.phone)}"></label><label>E-mail<input id="${p}-e" value="${esc(c?.email)}"></label>`;
+ modal(`<h2>${id?'Editar rota':'Nova rota'}</h2><div class="form f3" style="margin-top:14px">
+ <label>Código<input id="r-code" value="${esc(r.code)}" ${id?'':'placeholder="Ex.: 215"'}></label><label>Nome<input id="r-name" value="${esc(r.name)}" placeholder="Rota 215"></label><label>Capacidade (pessoas)<input id="r-cap" type="number" min="0" value="${+r.cap||0}"></label>
+ <label>Cidade<input id="r-city" value="${esc(r.city)}"></label><label>Bairro<input id="r-bai" value="${esc(r.bairro)}"></label><label>UF<input id="r-uf" value="${esc(r.state)}" maxlength="2"></label>
+ ${ct('rc','Coordenador',r.coord)}${ct('rs','Supervisor',r.sup)}${ct('rp','Padrinho',r.pad)}
+ <label>Situação<select id="r-st"><option value="active">Ativa (aparece para a equipe)</option><option value="inactive" ${r.status==='inactive'?'selected':''}>Inativa (oculta)</option></select></label><label class="full" style="grid-column:span 2">Observações<input id="r-notes" value="${esc(r.notes)}"></label></div>
+ ${id&&model().rmap.get(id).n>+r.cap?'<p class="note">Atenção: a rota tem mais pessoas que a capacidade.</p>':''}
+ <div style="display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap">${id?`<span style="display:flex;gap:8px"><button class="ghost danger" id="r-del">Excluir rota</button><button class="ghost" id="r-addst">+ Loja nesta rota</button></span>`:'<span></span>'}<span style="display:flex;gap:8px"><button class="ghost" id="r-cancel">Cancelar</button><button class="btn" id="r-save">${id?'Salvar':'Criar rota'}</button></span></div>`);
+ $('#r-cancel').onclick=close;$('#r-del')&&($('#r-del').onclick=()=>delRoutes([id]));$('#r-addst')&&($('#r-addst').onclick=()=>storeForm(null,id));
+ $('#r-save').onclick=async()=>{const code=$('#r-code').value.trim();if(!code){toast('Informe o código da rota.');return $('#r-code').focus()}
+  const v=k=>$(k).value.trim();const cap=Math.max(0,parseInt(v('#r-cap'),10)||0);
+  if(id&&cap<model().rmap.get(id).n){toast(`A rota já tem ${model().rmap.get(id).n} pessoas. Remova alguém antes de reduzir.`);return}
+  const coord={name:v('#rc-n'),phone:v('#rc-p'),email:v('#rc-e')};
+  const row={code,name:v('#r-name')||'Rota '+code,cap,city:v('#r-city'),bairro:v('#r-bai'),state:v('#r-uf').toUpperCase(),regional:coord.name,coord,sup:{name:v('#rs-n'),phone:v('#rs-p'),email:v('#rs-e')},pad:{name:v('#rp-n'),phone:v('#rp-p'),email:v('#rp-e')},status:v('#r-st'),notes:v('#r-notes'),updated_at:new Date().toISOString()};
+  if(!id&&S.routes.some(x=>x.id===code)){toast('Já existe uma rota com esse código.');return}
+  $('#r-save').disabled=true;const {error}=id?await S.sb.from('routes').update(row).eq('id',id):await S.sb.from('routes').insert({id:code,...row});
+  if(error){$('#r-save').disabled=false;return toast(errMsg(error))}close();toast(id?'Rota atualizada':'Rota criada');await refresh(true)};
+}
+function delRoutes(ids){const m=model();const ppl=ids.reduce((a,i)=>a+(m.rmap.get(i)?.n||0),0),sts=ids.reduce((a,i)=>a+(m.rmap.get(i)?.stores.length||0),0);
+ modal(`<h2>${ids.length>1?`Excluir ${ids.length} rotas?`:'Excluir esta rota?'}</h2><p>${ppl?`${ppl} pessoa(s) alocada(s) ficam sem rota. `:''}Essa ação não pode ser desfeita.</p>${sts?`<label class="chk"><input type="checkbox" id="rd-st">Excluir também as ${sts} loja(s) dessas rotas (senão elas ficam “sem rota”)</label>`:''}
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="cok">Excluir</button></div>`);
+ $('#cno').onclick=close;$('#cok').onclick=async()=>{$('#cok').disabled=true;try{if($('#rd-st')?.checked)await inChunks(ids,ch=>S.sb.from('stores').delete().in('route_id',ch));await inChunks(ids,ch=>S.sb.from('routes').delete().in('id',ch));ids.forEach(i=>S.base.rsel.delete(i));close();toast(`${ids.length} rota(s) excluída(s)`);await refresh(true)}catch(e){toast(errMsg(e));close()}}}
+function bulkRoutes(ids,capOnly){modal(`<h2>${capOnly?'Definir capacidade':'Editar rotas em massa'} (${ids.length})</h2><p class="small">${capOnly?'Quantidade máxima de pessoas por rota.':'Preencha só o que quer alterar; os campos vazios ficam como estão.'}</p><div class="form f3">
+ <label>Capacidade<input id="rb-cap" type="number" min="0"></label>${capOnly?'':`<label>Situação<select id="rb-st"><option value="">Não alterar</option><option value="active">Ativa</option><option value="inactive">Inativa</option></select></label><label>UF<input id="rb-uf" maxlength="2"></label>
+ <label>Coordenador<input id="rb-c"></label><label>Supervisor<input id="rb-s"></label><label>Celular do supervisor<input id="rb-sp"></label><label>Padrinho<input id="rb-p"></label><label>Celular do padrinho<input id="rb-pp"></label>`}</div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="rb-ok">Aplicar</button></div>`);
+ $('#cno').onclick=close;$('#rb-ok').onclick=async()=>{const m=model();const v=k=>$(k)?$(k).value.trim():'';const cap=v('#rb-cap');
+  if(cap!==''){const bad=ids.filter(i=>m.rmap.get(i).n>+cap);if(bad.length)return toast(`${bad.length} rota(s) já têm mais pessoas que ${cap}. Ajuste essas antes.`)}
+  if(capOnly&&cap==='')return toast('Informe a capacidade.');$('#rb-ok').disabled=true;
+  try{for(const id of ids){const r=m.rmap.get(id),p={updated_at:new Date().toISOString()};if(cap!=='')p.cap=Math.max(0,+cap);
+    if(!capOnly){if(v('#rb-st'))p.status=v('#rb-st');if(v('#rb-uf'))p.state=v('#rb-uf').toUpperCase();if(v('#rb-c')){p.coord={...r.coord,name:v('#rb-c')};p.regional=v('#rb-c')}
+     if(v('#rb-s')||v('#rb-sp'))p.sup={...r.sup,...(v('#rb-s')?{name:v('#rb-s')}:{}),...(v('#rb-sp')?{phone:v('#rb-sp')}:{})};if(v('#rb-p')||v('#rb-pp'))p.pad={...r.pad,...(v('#rb-p')?{name:v('#rb-p')}:{}),...(v('#rb-pp')?{phone:v('#rb-pp')}:{})}}
+    const {error}=await S.sb.from('routes').update(p).eq('id',id);if(error)throw error}
+   close();toast(`${ids.length} rota(s) atualizada(s)`);await refresh(true)}catch(e){toast(errMsg(e));$('#rb-ok').disabled=false}}}
+
+/* ================= Participantes ================= */
 const pform=me=>`<div class="form"><label class="full">Nome completo<input id="pn" value="${esc(me?.nome)}" autocomplete="name"></label><label>Matrícula<input id="pm" value="${esc(me?.matricula)}" inputmode="numeric"></label><label>Função<select id="pf">${['Promotor','Supervisor','Coordenador','Gerente','Visitante','Outro'].map(o=>`<option ${o===(me?.funcao||'Promotor')?'selected':''}>${o}</option>`).join('')}</select></label><label>Telefone<input id="pt" value="${esc(me?.telefone)}" inputmode="tel" placeholder="(11) 90000-0000"></label><label>Regional / Área<input id="pr" value="${esc(me?.regional)}"></label></div>`;
 function perfil(){const {me,myRoute}=model();
- return head('Meu perfil','Seus dados aparecem para a gestão das rotas.')+`<section class="card" style="max-width:720px"><p class="small" style="margin-top:0">E-mail: <b>${esc(S.user.email)}</b></p>${pform(me)}<div style="display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap"><button class="btn" id="psave">Salvar perfil</button><span class="small">${myRoute?'Rota atual: '+esc(routeLabel(myRoute)):'Sem rota no momento.'}</span></div></section>
- <section class="card" style="max-width:720px;margin-top:12px"><h2>Alterar senha</h2><div class="form" style="margin-top:12px"><label>Nova senha<input id="q1" type="password" autocomplete="new-password"></label><label>Repita a nova senha<input id="q2" type="password" autocomplete="new-password"></label></div><p class="small">Pelo menos ${MINPW} caracteres, diferente de ${esc(DEF)}.</p><button class="ghost" id="qsave">Alterar senha</button></section>`}
+ return head('Meu perfil','Seus dados aparecem para a gestão das rotas.')+`<section class="card" style="max-width:740px"><p class="small" style="margin-top:0">E-mail: <b>${esc(S.user.email)}</b></p>${pform(me)}<div style="display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap"><button class="btn" id="psave">Salvar perfil</button><span class="small">${myRoute?'Rota atual: '+esc(routeLabel(myRoute)):'Sem rota no momento.'}</span></div></section>
+ <section class="card" style="max-width:740px;margin-top:12px"><h2>Alterar senha</h2><div class="form" style="margin-top:12px"><label>Nova senha<input id="q1" type="password" autocomplete="new-password"></label><label>Repita a nova senha<input id="q2" type="password" autocomplete="new-password"></label></div><p class="small">Pelo menos ${MINPW} caracteres, diferente de ${esc(DEF)}.</p><button class="ghost" id="qsave">Alterar senha</button></section>`}
 async function saveProfile(){
  const nome=$('#pn').value.trim();if(nome.length<3){toast('Informe seu nome completo.');$('#pn').focus();return false}
  const {error}=await S.sb.from('profiles').update({nome,matricula:$('#pm').value.trim(),funcao:$('#pf').value,telefone:$('#pt').value.trim(),regional:$('#pr').value.trim(),updated_at:new Date().toISOString()}).eq('id',S.user.id);
  if(error){toast(errMsg(error));return false}await loadMe();toast('Perfil salvo');return true;
 }
 function profileForm(next){modal(`<h2>Antes de escolher, complete seu cadastro</h2><p class="small">A gestão precisa saber quem está em cada rota.</p>${pform(S.me)}<div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="pgo">Salvar e continuar</button></div>`);$('#pn').focus();$('#pgo').onclick=async()=>{$('#pgo').disabled=true;if(await saveProfile()){close();next()}else $('#pgo').disabled=false}}
-
-/* ---------------- Participantes (gestão) ---------------- */
 function participantes(){
- const {rs,ids}=model();const f=S.pf,q=fold(f.q);const rm=new Map(rs.map(r=>[r.id,r]));
- let list=S.people.map(p=>({...p,r:ids.has(p.route_id)?rm.get(p.route_id):null})).filter(p=>(!q||fold(p.nome+' '+p.email+' '+p.matricula+' '+p.regional+' '+(p.r?routeLabel(p.r):'')).includes(q))&&(!f.st||(f.st==='com'?p.r:f.st==='sem'?!p.r:f.st==='pad'?p.must_change_password:p.role==='admin')));
- const alloc=S.people.filter(p=>p.r||ids.has(p.route_id)).length,col=+S.sum.colaboradores||0;
- return head('Participantes','Quem já acessou o app e em qual rota está. Só a gestão vê esta tela.',`<button class="ghost" id="exp">Exportar Excel</button>`)+
- `<section class="grid top" style="margin-bottom:12px"><div class="card kpi"><div class="l">Já acessaram</div><div class="num">${S.people.length}</div>${col?`<div class="small">de ${col} na lista de colaboradores</div>`:''}</div><div class="card kpi"><div class="l">Com rota</div><div class="num">${alloc}</div></div><div class="card kpi"><div class="l">Ainda com senha padrão</div><div class="num">${S.people.filter(p=>p.must_change_password).length}</div></div>
+ const {rs,ids,rmap}=model();const f=S.pf,q=fold(f.q);
+ let list=S.people.map(p=>({...p,r:ids.has(p.route_id)?rmap.get(p.route_id):null})).filter(p=>(!q||fold(p.nome+' '+p.email+' '+p.matricula+' '+p.regional+' '+(p.r?routeLabel(p.r):'')).includes(q))&&(!f.st||(f.st==='com'?p.r:f.st==='sem'?!p.r:f.st==='pad'?p.must_change_password:p.role==='admin')));
+ const alloc=S.people.filter(p=>ids.has(p.route_id)).length,col=+S.sum.colaboradores||0;
+ return head('Participantes','Quem já acessou o app e em qual rota está.',`<button class="ghost" id="exp">Exportar Excel</button>`)+
+ `<section class="grid top" style="margin-bottom:12px">${kpi('Já acessaram',S.people.length,col?`de ${col} na lista de colaboradores`:'')}${kpi('Com rota',alloc)}${kpi('Com senha padrão',S.people.filter(p=>p.must_change_password).length,'','alert')}
  <div class="card"><label>Efetivo total esperado<input type="number" min="0" id="cexp" value="${+S.config.expected||''}" placeholder="${col?'Usando a lista: '+col:'Ex.: 1089'}"></label><label style="margin-top:8px">Limite de baixa adesão (%)<input type="number" min="1" max="100" id="clow" value="${+S.config.low||70}"></label><button class="ghost" id="csave" style="margin-top:8px;width:100%">Salvar parâmetros</button></div></section>
  <section class="card"><div class="filters" style="grid-template-columns:2fr 1fr"><label>Buscar<input id="pq" value="${esc(f.q)}" placeholder="Nome, e-mail, matrícula ou rota"></label><label>Situação<select id="ps"><option value="">Todos</option><option value="com" ${f.st==='com'?'selected':''}>Com rota</option><option value="sem" ${f.st==='sem'?'selected':''}>Sem rota</option><option value="pad" ${f.st==='pad'?'selected':''}>Com senha padrão</option><option value="adm" ${f.st==='adm'?'selected':''}>Gestores</option></select></label></div>
- ${list.length?`<div class="scroll"><table class="stack wide"><thead><tr><th>Nome</th><th>E-mail</th><th>Matrícula</th><th>Telefone</th><th>Rota</th><th>Desde</th><th>Senha</th><th>Ações</th></tr></thead><tbody>${list.slice(0,600).map(p=>`<tr><td><b>${esc(p.nome||'—')}</b>${p.role==='admin'?' <span class="pill mid">Gestor</span>':''}<div class="small">${esc(p.funcao)}</div></td><td>${esc(p.email)}</td><td>${esc(p.matricula)}</td><td>${esc(p.telefone)}</td><td>${p.r?`<button class="lnk" data-det="${esc(p.r.id)}">${esc(routeLabel(p.r))}</button>`:'<span class="pill low">Sem rota</span>'}</td><td>${p.r?esc(fmtD(p.joined_at)):''}</td><td>${p.must_change_password?'<span class="pill mid">Padrão</span>':'<span class="pill ok">Própria</span>'}</td>
+ ${list.length?`<div class="scroll"><table class="stack wide"><thead><tr><th>Nome</th><th>E-mail</th><th>Matrícula</th><th>Telefone</th><th>Rota</th><th>Desde</th><th>Senha</th><th>Ações</th></tr></thead><tbody>${list.slice(0,600).map(p=>`<tr><td><b>${esc(p.nome||'—')}</b>${p.role==='admin'?' <span class="pill or">Gestor</span>':''}<div class="small">${esc(p.funcao)}</div></td><td>${esc(p.email)}</td><td>${esc(p.matricula)}</td><td>${esc(p.telefone)}</td><td>${p.r?`<button class="lnk" data-det="${esc(p.r.id)}">${esc(routeLabel(p.r))}</button>`:'<span class="pill low">Sem rota</span>'}</td><td>${p.r?esc(fmtD(p.joined_at)):''}</td><td>${p.must_change_password?'<span class="pill mid">Padrão</span>':'<span class="pill ok">Própria</span>'}</td>
  <td><div class="acts"><button class="ghost" data-move="${esc(p.id)}">Alocar</button><button class="ghost" data-reset="${esc(p.id)}">Resetar senha</button>${p.id!==S.user.id?`<button class="ghost" data-role="${esc(p.id)}">${p.role==='admin'?'Tirar gestor':'Tornar gestor'}</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>${list.length>600?`<p class="small">Mostrando 600 de ${list.length}. Use a busca para refinar.</p>`:''}`:'<div class="empty">Ninguém encontrado.</div>'}</section>`;
 }
 function moveBox(pid){
@@ -383,56 +620,69 @@ function moveBox(pid){
  $('#cno').onclick=close;$('#mok').onclick=async()=>{$('#mok').disabled=true;const {error}=await S.sb.rpc('admin_set_route',{p_user:pid,p_route:$('#mv').value||null});if(error){toast(errMsg(error));$('#mok').disabled=false;return}close();toast('Alocação atualizada');refresh()};
 }
 
-/* ---------------- Importar (gestão) ---------------- */
-const COLS={rota:['rota','codigo_rota','cod_rota','id_rota','numero_rota','n_rota'],nome:['nome_rota','descricao_rota'],cl:['cod_loja','codigo_loja','codloja','cod_pdv','codigo_pdv'],loja:['loja','nome_loja','pdv','nome_pdv'],rede:['rede','bandeira'],end:['endereco','logradouro'],bairro:['bairro'],cidade:['cidade','municipio'],uf:['uf','estado'],sup:['supervisor','nome_supervisor'],coord:['coordenador','regional','nome_coordenador'],pad:['padrinho','nome_padrinho'],cap:['capacidade','vagas','qtd_pessoas','capacidade_rota'],
+/* ================= Importar ================= */
+const COLS={rota:['rota','codigo_rota','cod_rota','id_rota','numero_rota','n_rota'],nome:['nome_rota','descricao_rota'],cl:['cod_loja','codigo_loja','codloja','cod_pdv','codigo_pdv'],loja:['loja','nome_loja','pdv','nome_pdv'],rede:['rede','bandeira','loja_v2'],end:['endereco','logradouro'],bairro:['bairro'],cidade:['cidade','municipio'],uf:['uf','estado'],sup:['supervisor','nome_supervisor'],coord:['coordenador','nome_coordenador','regional'],pad:['padrinho','nome_padrinho'],cap:['capacidade','vagas','qtd_pessoas','capacidade_rota'],
  es:['email_supervisor','supervisor_email'],ec:['email_coordenador','coordenador_email'],ep:['email_padrinho','padrinho_email'],ts:['celular_supervisor','telefone_supervisor','supervisor_celular','supervisor_telefone'],tc:['celular_coordenador','telefone_coordenador','coordenador_celular','coordenador_telefone'],tp:['celular_padrinho','telefone_padrinho','padrinho_celular','padrinho_telefone']};
-function parse(rows,defCap){
- const res={routes:[],stores:0,ignored:0,errors:[]};const H=(rows[0]||[]).map(norm),ix={};
- for(const k in COLS)ix[k]=COLS[k].map(a=>H.indexOf(a)).find(i=>i>=0)??-1;
+function findSheet(wb){for(const n of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false,blankrows:false});const i=rows.slice(0,5).findIndex(r=>{const h=r.map(norm);return h.some(x=>COLS.rota.includes(x))});if(i>=0)return rows.slice(i)}return null}
+function parse(rows,defCap,file){
+ const res={routes:new Map(),stores:[],ignored:0,errors:[]};if(!rows){res.errors.push(`${file}: não encontrei uma aba com a coluna “ROTA”.`);return res}
+ const H=(rows[0]||[]).map(norm),ix={};for(const k in COLS)ix[k]=COLS[k].map(a=>H.indexOf(a)).find(i=>i>=0)??-1;
  const adj=(k,t)=>{if(ix[t]>=0||ix[k]<0)return;const n=H[ix[k]+1];if(n&&/celular|telefone|fone/.test(n))ix[t]=ix[k]+1};adj('sup','ts');adj('coord','tc');adj('pad','tp');
- if(ix.rota<0){res.errors.push('Não encontrei a coluna da rota (ex.: “ROTA” ou “CODIGO_ROTA”).');return res}
- if(ix.cl<0&&ix.loja<0)res.errors.push('Sem coluna de loja (“COD_LOJA” ou “LOJA”): as rotas entram sem lojas.');
- const g=new Map();
- for(const row of rows.slice(1)){const v=i=>i>=0?String(row[i]??'').trim():'';const code=v(ix.rota);if(!code){if(row.some(c=>String(c).trim()))res.ignored++;continue}
-  if(!g.has(code))g.set(code,{id:code,code,name:v(ix.nome)||'Rota '+code,network:v(ix.rede),regional:v(ix.coord),city:v(ix.cidade),bairro:v(ix.bairro),state:v(ix.uf).toUpperCase(),cap:ix.cap>=0&&v(ix.cap)?Math.max(0,parseInt(v(ix.cap),10)||defCap):null,
-   sup:{name:v(ix.sup),email:v(ix.es),phone:v(ix.ts)},coord:{name:v(ix.coord),email:v(ix.ec),phone:v(ix.tc)},pad:{name:v(ix.pad),email:v(ix.ep),phone:v(ix.tp)},stores:[],seen:new Set});
-  const R=g.get(code),sc=v(ix.cl),sn=v(ix.loja);if(!sc&&!sn)continue;const key=fold(sc||sn);if(R.seen.has(key))continue;R.seen.add(key);
-  R.stores.push({code:sc,name:sn||sc,network:v(ix.rede),address:v(ix.end),bairro:v(ix.bairro),city:v(ix.cidade),state:v(ix.uf).toUpperCase()});res.stores++}
- res.routes=[...g.values()].map(({seen,...r})=>r);return res;
+ if(ix.cl<0&&ix.loja<0)res.errors.push(`${file}: sem coluna de loja (“COD LOJA” ou “LOJA”).`);
+ const seen=new Set();
+ for(const row of rows.slice(1)){const v=i=>i>=0?String(row[i]??'').trim().replace(/\s+/g,' '):'';const code=v(ix.rota).replace(/\.0$/,'');const sc=v(ix.cl).replace(/\.0$/,''),sn=v(ix.loja);
+  if(!code){if(row.some(c=>String(c).trim()))res.ignored++;continue}
+  if(!res.routes.has(code))res.routes.set(code,{id:code,code,name:v(ix.nome)||'Rota '+code,regional:v(ix.coord),city:v(ix.cidade),bairro:v(ix.bairro),state:v(ix.uf).toUpperCase(),cap:ix.cap>=0&&v(ix.cap)?Math.max(0,parseInt(v(ix.cap),10)||defCap):null,
+   sup:{name:v(ix.sup),email:v(ix.es),phone:v(ix.ts)},coord:{name:v(ix.coord),email:v(ix.ec),phone:v(ix.tc)},pad:{name:v(ix.pad),email:v(ix.ep),phone:v(ix.tp)},notes:'Base: '+file.replace(/\.(xlsx|xls|csv)$/i,'')});
+  if(!sc&&!sn){res.ignored++;continue}const key=digits(sc)||fold(sn);if(seen.has(code+'|'+key))continue;seen.add(code+'|'+key);
+  res.stores.push({route_id:code,code:sc,code_key:digits(sc),name:sn||sc,network:(v(ix.rede)||networkOf(sn)).toUpperCase(),address:v(ix.end),bairro:v(ix.bairro),city:v(ix.cidade),state:v(ix.uf).toUpperCase()})}
+ return res;
 }
 function parseColabs(rows){const H=(rows[0]||[]).map(norm);const i=k=>k.map(a=>H.indexOf(a)).find(x=>x>=0)??-1;
- const ie=i(['email','e_mail','email_corporativo']),inn=i(['nome','nome_completo','colaborador']),im=i(['matricula','re']),ifn=i(['funcao','cargo']),ir=i(['regional','area']);
+ const ie=i(['email','e_mail','email_corporativo']),inn=i(['nome','nome_completo','colaborador','funcionario']),im=i(['matricula','re','chapa']),ifn=i(['funcao','cargo']),ir=i(['regional','area']);
  if(ie<0)return{errors:['Não encontrei a coluna “EMAIL”.'],list:[]};const seen=new Set(),list=[];let bad=0;
  for(const r of rows.slice(1)){const e=String(r[ie]??'').trim().toLowerCase();if(!e)continue;if(!validEmail(e)){bad++;continue}if(seen.has(e))continue;seen.add(e);
   const v=x=>x>=0?String(r[x]??'').trim():'';list.push({email:e,nome:v(inn),matricula:v(im),funcao:v(ifn),regional:v(ir)})}
  return{errors:bad?[`${bad} linhas com e-mail inválido foram ignoradas.`]:[],list,fora:list.filter(x=>!x.email.endsWith('@'+DOMAIN)).length};
 }
-const dropBox=(id,title)=>`<div class="drop" id="d${id}"><h3>${title}</h3><p class="small">Arraste a planilha aqui ou</p><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:#fff;cursor:pointer">Escolher arquivo<input type="file" id="f${id}" accept=".xlsx,.xls,.csv" hidden></label></div>`;
+const dropBox=(id,title,multi)=>`<div class="drop" id="d${id}"><h3>${title}</h3><p class="small">Arraste ${multi?'uma ou mais planilhas':'a planilha'} aqui ou</p><label class="btn" style="display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:12px;color:#fff;cursor:pointer">Escolher arquivo${multi?'s':''}<input type="file" id="f${id}" accept=".xlsx,.xls,.csv" ${multi?'multiple':''} hidden></label></div>`;
 function importar(){
- const I=S.imp,C=S.impC;
- return head('Importar','Carregue as planilhas de rotas e de colaboradores (Excel ou CSV).',`<button class="ghost" id="tpl">Baixar modelos</button>`)+
- `<section class="card"><h2>Rotas e lojas</h2><p class="small">Uma linha por loja; as linhas da mesma rota são agrupadas. Obrigatória: <code>ROTA</code>. Também lê <code>NOME_ROTA</code>, <code>CAPACIDADE</code>, <code>COD_LOJA</code>, <code>LOJA</code>, <code>REDE</code>, <code>ENDERECO</code>, <code>BAIRRO</code>, <code>CIDADE</code>, <code>UF</code>, <code>SUPERVISOR</code>, <code>COORDENADOR</code> (ou REGIONAL), <code>PADRINHO</code>, com <code>EMAIL_…</code> e <code>CELULAR_…</code> de cada um.</p>${dropBox('r','Planilha de rotas')}
- <div class="form" style="margin-top:14px"><label>Capacidade padrão (sem a coluna)<input type="number" min="1" id="dcap" value="${I?.defCap||4}"></label><label>Modo<select id="mode"><option value="merge">Atualizar e acrescentar</option><option value="replace" ${I?.mode==='replace'?'selected':''}>Substituir tudo (remove rotas fora da planilha)</option></select></label></div>
- ${I?`<div style="margin-top:14px">${I.res.errors.map(e=>`<div class="note">${esc(e)}</div>`).join('')}<p><b>${esc(I.file)}</b>: ${I.res.routes.length} rotas, ${I.res.stores} lojas, ${I.res.routes.filter(r=>!S.routes.some(x=>x.id===r.id)).length} novas${I.res.ignored?`, ${I.res.ignored} linhas sem rota ignoradas`:''}.</p>
- ${I.res.routes.length?`<div class="scroll"><table class="stack"><thead><tr><th>Rota</th><th>Nome</th><th>Cidade</th><th>Supervisor</th><th class="n">Lojas</th><th class="n">Cap.</th></tr></thead><tbody>${I.res.routes.slice(0,8).map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${esc(r.city)}</td><td>${esc(r.sup.name)}</td><td class="n">${r.stores.length}</td><td class="n">${r.cap??I.defCap}</td></tr>`).join('')}</tbody></table></div>
- <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center"><button class="btn" id="go" ${I.run||I.done?'disabled':''}>${I.done?'Importado':'Gravar '+I.res.routes.length+' rotas'}</button><button class="ghost" id="cancel">Descartar</button><span class="small" id="pst">${esc(I.msg||'')}</span></div><div class="progress"><div id="pbar" style="width:${I.pc||0}%"></div></div>`:''}</div>`:''}</section>
- <section class="card" style="margin-top:12px"><h2>Lista de colaboradores (opcional)</h2><p class="small">Com a lista carregada, só quem está nela consegue fazer o primeiro acesso, e o nome e a matrícula já vêm preenchidos. Sem lista, qualquer e-mail @${esc(DOMAIN)} entra. Colunas: <code>EMAIL</code> (obrigatória), <code>NOME</code>, <code>MATRICULA</code>, <code>FUNCAO</code>, <code>REGIONAL</code>. Hoje há <b>${+S.sum.colaboradores||0}</b> na lista.</p>${dropBox('c','Planilha de colaboradores')}
+ const I=S.imp,C=S.impC;const nr=I?I.routes.length:0,ns=I?I.stores.length:0,novas=I?I.routes.filter(r=>!S.routes.some(x=>x.id===r.id)).length:0;
+ return head('Importar','Inclua rotas e lojas em massa a partir das planilhas do campo (Excel ou CSV).',`<button class="ghost" id="tpl">Baixar modelos</button>`)+
+ `<section class="card"><h2>Rotas e lojas</h2><p class="small">Mesmo layout das bases do roteirizador: <code>COORDENADOR</code>, <code>CELULAR</code>, <code>SUPERVISOR</code>, <code>CELULAR</code>, <code>PADRINHO</code>, <code>CELULAR</code>, <code>ROTA</code>, <code>COD LOJA</code>, <code>LOJA</code>, <code>ENDEREÇO</code>, <code>BAIRRO</code>, <code>CIDADE</code>, <code>UF</code>. Pode selecionar várias planilhas de uma vez; a aba com a coluna ROTA é encontrada sozinha.</p>${dropBox('r','Planilhas de rotas e lojas',1)}
+ <div class="form" style="margin-top:14px"><label>Capacidade padrão das rotas novas<input type="number" min="1" id="dcap" value="${I?.defCap||4}"></label><label>O que fazer com rotas que já existem<select id="mode"><option value="add">Acrescentar só as lojas novas</option><option value="replace" ${I?.mode==='replace'?'selected':''}>Substituir as lojas dessas rotas pelas da planilha</option></select></label></div>
+ ${I?`<div style="margin-top:14px">${I.errors.map(e=>`<div class="note">${esc(e)}</div>`).join('')}<p><b>${esc(I.files.join(', '))}</b>: ${nr} rotas (${novas} novas), ${ns} lojas${I.ignored?`, ${I.ignored} linhas sem rota ou sem loja ignoradas`:''}.</p>
+ ${nr?`<div class="scroll"><table class="stack"><thead><tr><th>Rota</th><th>Coordenador</th><th>Supervisor</th><th>Cidade</th><th class="n">Lojas</th><th>Situação</th></tr></thead><tbody>${I.routes.slice(0,10).map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.regional)}</td><td>${esc(r.sup.name)}</td><td>${esc(r.city)}</td><td class="n">${I.stores.filter(s=>s.route_id===r.id).length}</td><td>${S.routes.some(x=>x.id===r.id)?'<span class="pill">Já existe</span>':'<span class="pill ok">Nova</span>'}</td></tr>`).join('')}</tbody></table></div>${nr>10?`<p class="small">Prévia das 10 primeiras de ${nr}.</p>`:''}
+ <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center"><button class="btn" id="go" ${I.run||I.done?'disabled':''}>${I.done?'Importado':`Gravar ${nr} rotas e ${ns} lojas`}</button><button class="ghost" id="cancel">Descartar</button><span class="small" id="pst">${esc(I.msg||'')}</span></div><div class="progress"><div id="pbar" style="width:${I.pc||0}%"></div></div>`:''}</div>`:''}</section>
+ <section class="card" style="margin-top:12px"><h2>Lista de colaboradores (opcional)</h2><p class="small">Com a lista carregada, só quem está nela consegue fazer o primeiro acesso, e nome e matrícula já vêm preenchidos. Colunas: <code>EMAIL</code> (obrigatória), <code>NOME</code>, <code>MATRICULA</code>, <code>FUNCAO</code>, <code>REGIONAL</code>. Hoje há <b>${+S.sum.colaboradores||0}</b> na lista.</p>${dropBox('c','Planilha de colaboradores')}
  ${C?`<div style="margin-top:14px">${C.errors.map(e=>`<div class="note">${esc(e)}</div>`).join('')}<p><b>${esc(C.file)}</b>: ${C.list.length} e-mails${C.fora?`, ${C.fora} fora do domínio @${esc(DOMAIN)} (também poderão entrar)`:''}.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="cgo" ${C.run||C.done||!C.list.length?'disabled':''}>${C.done?'Importado':'Gravar lista'}</button><button class="ghost" id="ccancel">Descartar</button><label class="chk"><input type="checkbox" id="crep">Apagar a lista atual antes</label><span class="small" id="cst">${esc(C.msg||'')}</span></div></div>`:''}</section>`;
 }
-async function readSheet(file){const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false,blankrows:false})}
+async function readFiles(files){
+ if(!window.XLSX)return toast('O leitor de planilhas ainda está carregando. Tente em instantes.');
+ const defCap=Math.max(1,parseInt($('#dcap').value,10)||4);const all={routes:new Map(),stores:[],ignored:0,errors:[],files:[]};
+ for(const f of files){try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const res=parse(findSheet(wb),defCap,f.name);all.files.push(f.name);all.ignored+=res.ignored;all.errors.push(...res.errors);
+   for(const [k,r] of res.routes){let key=k;if(all.routes.has(k)&&all.routes.get(k).notes!==r.notes){key=k+'-'+(f.name.match(/([A-ZÀ-Ú]{3,})[^A-ZÀ-Ú]*\.(xlsx|xls|csv)$/i)?.[1]||'B').toUpperCase();all.errors.push(`Rota ${k} aparece em mais de uma planilha; a de ${f.name} entra como “${key}”.`);r.id=r.code=key;res.stores.filter(s=>s.route_id===k&&!s.__m).forEach(s=>{s.route_id=key;s.__m=1})}all.routes.set(key,r)}
+   all.stores.push(...res.stores)}catch{all.errors.push(`${f.name}: não consegui ler o arquivo.`)}}
+ all.stores.forEach(s=>delete s.__m);
+ S.imp={...all,routes:[...all.routes.values()],defCap,mode:$('#mode').value};render();
+}
 async function runImport(){
- const I=S.imp;if(!I||I.run)return;I.run=true;I.defCap=Math.max(1,parseInt($('#dcap').value,10)||4);I.mode=$('#mode').value;I.res=parse(I.rows,I.defCap);
- const ex=new Map(S.routes.map(r=>[r.id,r]));const now=new Date().toISOString();const pick=(a,b)=>a||b||'';const ct=(n,m)=>({name:pick(n.name,m?.name),email:pick(n.email,m?.email),phone:pick(n.phone,m?.phone)});
- const rows=I.res.routes.map(r=>{const o=ex.get(r.id);
-  if(o&&I.mode==='merge'){const sk=new Set((o.stores||[]).map(s=>fold(s.code||s.name)));
-   return{id:r.id,code:r.code,name:pick(r.name,o.name),network:pick(r.network,o.network),regional:pick(r.regional,o.regional),city:pick(r.city,o.city),bairro:pick(r.bairro,o.bairro),state:pick(r.state,o.state),cap:r.cap??o.cap??I.defCap,sup:ct(r.sup,o.sup),coord:ct(r.coord,o.coord),pad:ct(r.pad,o.pad),stores:[...(o.stores||[]),...r.stores.filter(s=>!sk.has(fold(s.code||s.name)))],status:'active',updated_at:now}}
-  return{...r,cap:r.cap??(o?.cap??I.defCap),status:'active',updated_at:now}});
- const keep=new Set(rows.map(r=>r.id));const drop=I.mode==='replace'?S.routes.filter(r=>!keep.has(r.id)).map(r=>r.id):[];
- const prog=(d,t,m)=>{I.pc=Math.round(d/t*100);I.msg=`${m} (${d}/${t})`;const pb=$('#pbar'),ps=$('#pst');if(pb)pb.style.width=I.pc+'%';if(ps)ps.textContent=I.msg};
- try{for(let i=0;i<rows.length;i+=100){const {error}=await S.sb.from('routes').upsert(rows.slice(i,i+100));if(error)throw error;prog(Math.min(i+100,rows.length),rows.length,'Gravando rotas')}
-  for(let i=0;i<drop.length;i+=100){const {error}=await S.sb.from('routes').delete().in('id',drop.slice(i,i+100));if(error)throw error}
-  I.done=true;I.msg=`Concluído: ${rows.length} rotas gravadas${drop.length?`, ${drop.length} removidas`:''}.`;toast(I.msg);await refresh(true);
+ const I=S.imp;if(!I||I.run)return;I.run=true;I.mode=$('#mode').value;const defCap=Math.max(1,parseInt($('#dcap').value,10)||4);
+ const exist=new Map(S.routes.map(r=>[r.id,r]));const now=new Date().toISOString();
+ const routeRows=I.routes.map(r=>{const o=exist.get(r.id);const pick=(a,b)=>a||b||'';const ct=(n,x)=>({name:pick(n.name,x?.name),email:pick(n.email,x?.email),phone:pick(n.phone,x?.phone)});
+  return o?{id:r.id,code:o.code||r.code,name:o.name||r.name,regional:pick(r.regional,o.regional),city:pick(r.city,o.city),bairro:pick(r.bairro,o.bairro),state:pick(r.state,o.state),cap:r.cap??o.cap,sup:ct(r.sup,o.sup),coord:ct(r.coord,o.coord),pad:ct(r.pad,o.pad),status:o.status||'active',notes:o.notes||r.notes,updated_at:now}
+   :{...r,cap:r.cap??defCap,status:'active',updated_at:now}});
+ let storeRows=[];const toDelete=[];
+ for(const r of I.routes){const incoming=I.stores.filter(s=>s.route_id===r.id);const current=S.stores.filter(s=>s.route_id===r.id);
+  if(I.mode==='replace'&&exist.has(r.id)){toDelete.push(...current.map(s=>s.id));incoming.forEach((s,i)=>storeRows.push({...s,position:i+1}))}
+  else{const keys=new Set(current.map(s=>s.code_key||fold(s.name)));let pos=current.reduce((a,s)=>Math.max(a,s.position),0);incoming.filter(s=>!keys.has(s.code_key||fold(s.name))).forEach(s=>storeRows.push({...s,position:++pos}))}}
+ const total=routeRows.length+storeRows.length+toDelete.length||1;let done=0;
+ const prog=(k,m)=>{done+=k;I.pc=Math.round(done/total*100);I.msg=`${m} (${Math.min(done,total)}/${total})`;const pb=$('#pbar'),ps=$('#pst');if(pb)pb.style.width=I.pc+'%';if(ps)ps.textContent=I.msg};
+ try{for(let i=0;i<routeRows.length;i+=100){const ch=routeRows.slice(i,i+100);const {error}=await S.sb.from('routes').upsert(ch);if(error)throw error;prog(ch.length,'Gravando rotas')}
+  await inChunks(toDelete,async ch=>{const r=await S.sb.from('stores').delete().in('id',ch);prog(ch.length,'Limpando lojas antigas');return r});
+  for(let i=0;i<storeRows.length;i+=200){const ch=storeRows.slice(i,i+200);const {error}=await S.sb.from('stores').insert(ch);if(error)throw error;prog(ch.length,'Gravando lojas')}
+  I.done=true;I.msg=`Concluído: ${routeRows.length} rotas e ${storeRows.length} lojas gravadas${toDelete.length?`, ${toDelete.length} lojas antigas substituídas`:''}.`;toast(I.msg);await refresh(true);
  }catch(e){I.msg=errMsg(e);toast(I.msg)}finally{I.run=false;render()}
 }
 async function runColabs(){
@@ -442,62 +692,80 @@ async function runColabs(){
   C.done=true;C.msg=`Concluído: ${C.list.length} colaboradores na lista.`;toast(C.msg);await refresh();
  }catch(e){C.msg=errMsg(e);toast(C.msg)}finally{C.run=false;render()}
 }
+const xlsxSave=(name,sheets)=>{const wb=XLSX.utils.book_new();for(const [n,rows] of sheets)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),n);XLSX.writeFile(wb,name)};
 
-/* ---------------- eventos ---------------- */
-function common(){document.querySelectorAll('#view [data-det]').forEach(b=>b.onclick=()=>detail(b.dataset.det));document.querySelectorAll('#view [data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join))}
+/* ================= eventos ================= */
+function common(){$$('#view [data-det]').forEach(b=>b.onclick=()=>detail(b.dataset.det));$$('#view [data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join))}
+const deb=(id,fn)=>{const e=$(id);if(!e)return;e.oninput=()=>{clearTimeout(e.t);e.t=setTimeout(()=>{const pos=e.selectionStart;fn(e.value);render();const n=$(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}},250)}};
+const sel=(id,fn)=>{const e=$(id);if(e)e.onchange=()=>{fn(e.type==='checkbox'?e.checked:e.value);render()}};
 const bind={
- painel(){const d=$('#dreg');if(d)d.onchange=()=>{S.dreg=d.value;render()}},
- rotas(){
-  const deb=(id,k)=>{const e=$(id);if(!e)return;e.oninput=()=>{clearTimeout(deb.t);deb.t=setTimeout(()=>{S.f[k]=e.value;S.more=250;const pos=e.selectionStart;render();const n=$(id);n.focus();try{n.setSelectionRange(pos,pos)}catch{}},250)}};
-  deb('#fq','q');deb('#fr','rede');deb('#fb','bairro');
-  const sel=(id,k)=>{const e=$(id);if(e)e.onchange=()=>{S.f[k]=e.type==='checkbox'?e.checked:e.value;render()}};
-  sel('#fc','cidade');sel('#fg','reg');sel('#fs','sort');sel('#fv','vagas');$('#fs')&&($('#fs').value=S.f.sort);
+ painel(){sel('#dreg',v=>S.dreg=v)},
+ rotas(){deb('#fq',v=>{S.f.q=v;S.more=250});deb('#fr',v=>S.f.rede=v);deb('#fb',v=>S.f.bairro=v);
+  sel('#fc',v=>S.f.cidade=v);sel('#fg',v=>S.f.reg=v);sel('#fs',v=>S.f.sort=v);sel('#fv',v=>S.f.vagas=v);$('#fs')&&($('#fs').value=S.f.sort);
   $('#fx')&&($('#fx').onclick=()=>{S.f={q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'};render()});
-  $('#leave')&&($('#leave').onclick=leave);$('#more')&&($('#more').onclick=()=>{S.more+=250;render()});common();
+  $('#leave')&&($('#leave').onclick=leave);$('#more')&&($('#more').onclick=()=>{S.more+=250;render()})},
+ acomp(){sel('#ac-coord',v=>{S.ac.coord=v;S.ac.sup=''});sel('#ac-sup',v=>S.ac.sup=v);sel('#ac-uf',v=>S.ac.uf=v);sel('#ac-days',v=>S.ac.days=+v);drawEvo()},
+ base(){const B=S.base;$$('[data-tab]').forEach(b=>b.onclick=()=>{B.tab=b.dataset.tab;render()});
+  const m=model(),iss=storeIssues(m);
+  // lojas
+  deb('#bq',v=>{B.q=v;B.page=0});sel('#bcoord',v=>{B.coord=v;B.page=0});sel('#buf',v=>{B.uf=v;B.city='';B.page=0});sel('#bcity',v=>{B.city=v;B.page=0});sel('#broute',v=>{B.route=v;B.page=0});sel('#bprob',v=>{B.prob=v;B.page=0});
+  $('#bclear')&&($('#bclear').onclick=()=>{Object.assign(B,{q:'',coord:'',uf:'',city:'',route:'',prob:'',page:0});render()});
+  $('#bprev')&&($('#bprev').onclick=()=>{B.page--;render()});$('#bnext')&&($('#bnext').onclick=()=>{B.page++;render()});
+  $$('[data-sel]').forEach(c=>c.onchange=()=>{c.checked?B.sel.add(c.dataset.sel):B.sel.delete(c.dataset.sel);render()});
+  $('#ball')&&($('#ball').onchange=e=>{const l=filteredStores(m,iss);e.target.checked?l.forEach(s=>B.sel.add(s.id)):l.forEach(s=>B.sel.delete(s.id));render()});
+  $('#bsel0')&&($('#bsel0').onclick=()=>{B.sel.clear();render()});
+  $('#bnew')&&($('#bnew').onclick=()=>storeForm(null,B.route&&B.route!=='__none'?B.route:''));
+  $$('[data-sedit]').forEach(b=>b.onclick=()=>storeForm(b.dataset.sedit));$$('[data-sdel]').forEach(b=>b.onclick=()=>delStores([b.dataset.sdel]));
+  $('#bdel')&&($('#bdel').onclick=()=>delStores([...B.sel]));$('#bmove')&&($('#bmove').onclick=()=>moveStores([...B.sel]));$('#bedit')&&($('#bedit').onclick=()=>bulkStoreFields([...B.sel]));
+  $('#bexp')&&($('#bexp').onclick=()=>{const l=filteredStores(m,iss);xlsxSave('lojas-rotas.xlsx',[['Lojas',[['ROTA','COORDENADOR','SUPERVISOR','PADRINHO','COD LOJA','LOJA','REDE','ENDEREÇO','BAIRRO','CIDADE','UF','ORDEM','OBSERVAÇÕES'],...l.map(s=>{const r=m.rmap.get(s.route_id);return[r?.code||'',r?.regional||'',r?.sup?.name||'',r?.pad?.name||'',s.code,s.name,s.network,s.address,s.bairro,s.city,s.state,s.position,s.notes]})]]])});
+  // rotas
+  deb('#rq',v=>{B.rq=v;B.rpage=0});sel('#rcoord',v=>{B.rcoord=v;B.rpage=0});
+  $('#rprev')&&($('#rprev').onclick=()=>{B.rpage--;render()});$('#rnext')&&($('#rnext').onclick=()=>{B.rpage++;render()});
+  $$('[data-rsel]').forEach(c=>c.onchange=()=>{c.checked?B.rsel.add(c.dataset.rsel):B.rsel.delete(c.dataset.rsel);render()});
+  $('#rall')&&($('#rall').onchange=e=>{const q=fold(B.rq);const l=m.rs.filter(r=>(!q||fold([r.code,r.name,r.regional,r.sup?.name,r.pad?.name,r.city,r.bairro,r.state].join(' ')).includes(q))&&(!B.rcoord||r.regional===B.rcoord));e.target.checked?l.forEach(r=>B.rsel.add(r.id)):l.forEach(r=>B.rsel.delete(r.id));render()});
+  $('#rsel0')&&($('#rsel0').onclick=()=>{B.rsel.clear();render()});$('#rnew')&&($('#rnew').onclick=()=>routeForm(null));
+  $$('[data-redit]').forEach(b=>b.onclick=()=>routeForm(b.dataset.redit));$$('[data-rdel]').forEach(b=>b.onclick=()=>delRoutes([b.dataset.rdel]));
+  $$('[data-rstores]').forEach(b=>b.onclick=()=>{Object.assign(B,{tab:'lojas',q:'',coord:'',uf:'',city:'',prob:'',route:b.dataset.rstores,page:0});render()});
+  $('#rdel')&&($('#rdel').onclick=()=>delRoutes([...B.rsel]));$('#rcap')&&($('#rcap').onclick=()=>bulkRoutes([...B.rsel],1));$('#rbulk')&&($('#rbulk').onclick=()=>bulkRoutes([...B.rsel]));
+  // pendências
+  $$('[data-goprob]').forEach(b=>b.onclick=()=>{Object.assign(B,{tab:'lojas',q:'',coord:'',uf:'',city:'',route:'',prob:b.dataset.goprob,page:0});render()});
+  $$('[data-goroute]').forEach(b=>b.onclick=()=>{Object.assign(B,{tab:'lojas',q:'',coord:'',uf:'',city:'',prob:'',route:b.dataset.goroute,page:0});render()});
  },
  perfil(){$('#psave').onclick=saveProfile;$('#qsave').onclick=async()=>{const a=$('#q1').value,b=$('#q2').value;if(a.length<MINPW)return toast(`Use pelo menos ${MINPW} caracteres.`);if(a===DEF)return toast('Use uma senha diferente da padrão.');if(a!==b)return toast('As senhas não conferem.');const {error}=await S.sb.auth.updateUser({password:a});if(error)return toast(/different/i.test(error.message)?'A nova senha precisa ser diferente da atual.':errMsg(error));$('#q1').value=$('#q2').value='';toast('Senha alterada')}},
  participantes(){
-  const q=$('#pq');q.oninput=()=>{clearTimeout(q.t);q.t=setTimeout(()=>{S.pf.q=q.value;render();const n=$('#pq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
-  $('#ps').onchange=e=>{S.pf.st=e.target.value;render()};
-  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>moveBox(b.dataset.move));
-  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.reset);confirmBox('Resetar a senha?',`A senha de ${esc(p?.nome||p?.email)} volta a ser ${esc(DEF)}, e a pessoa terá de criar uma nova ao entrar.`,'Resetar senha',async()=>{const {error}=await S.sb.rpc('admin_reset_password',{p_user:p.id});if(error)return toast(errMsg(error));close();toast('Senha resetada para '+DEF);refresh()})});
-  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.role);const to=p.role==='admin'?'user':'admin';confirmBox(to==='admin'?'Tornar gestor?':'Tirar acesso de gestor?',`${esc(p.nome||p.email)} ${to==='admin'?'passa a ver todos os participantes, importar planilhas e resetar senhas.':'volta a ser participante.'}`,'Confirmar',async()=>{const {error}=await S.sb.rpc('admin_set_role',{p_user:p.id,p_role:to});if(error)return toast(errMsg(error));close();toast('Acesso atualizado');refresh()})});
+  deb('#pq',v=>S.pf.q=v);sel('#ps',v=>S.pf.st=v);
+  $$('[data-move]').forEach(b=>b.onclick=()=>moveBox(b.dataset.move));
+  $$('[data-reset]').forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.reset);confirmBox('Resetar a senha?',`A senha de ${esc(p?.nome||p?.email)} volta a ser ${esc(DEF)}, e a pessoa terá de criar uma nova ao entrar.`,'Resetar senha',async()=>{const {error}=await S.sb.rpc('admin_reset_password',{p_user:p.id});if(error)return toast(errMsg(error));close();toast('Senha resetada para '+DEF);refresh()})});
+  $$('[data-role]').forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.role);const to=p.role==='admin'?'user':'admin';confirmBox(to==='admin'?'Tornar gestor?':'Tirar acesso de gestor?',`${esc(p.nome||p.email)} ${to==='admin'?'passa a ver todos os participantes, editar a base de lojas e resetar senhas.':'volta a ser participante.'}`,'Confirmar',async()=>{const {error}=await S.sb.rpc('admin_set_role',{p_user:p.id,p_role:to});if(error)return toast(errMsg(error));close();toast('Acesso atualizado');refresh()})});
   $('#csave').onclick=async()=>{const {error}=await S.sb.from('app_config').update({expected:Math.max(0,parseInt($('#cexp').value,10)||0),low:Math.min(100,Math.max(1,parseInt($('#clow').value,10)||70)),updated_at:new Date().toISOString()}).eq('id',1);if(error)return toast(errMsg(error));toast('Parâmetros salvos');refresh()};
-  $('#exp').onclick=()=>{const {rs,ids}=model();const rm=new Map(rs.map(r=>[r.id,r]));const wb=XLSX.utils.book_new();
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Rota','Nome da rota','Cidade','Bairro','Supervisor','Participante','E-mail','Matrícula','Função','Telefone','Regional','Desde','Senha'],...S.people.map(p=>{const r=ids.has(p.route_id)?rm.get(p.route_id):null;return[r?.code||'',r?.name||'SEM ROTA',r?.city||'',r?.bairro||'',r?.sup?.name||'',p.nome,p.email,p.matricula,p.funcao,p.telefone,p.regional,r?fmtD(p.joined_at):'',p.must_change_password?'Padrão':'Própria']})]),'Participantes');
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Rota','Nome','Rede','Regional','Cidade','Bairro','UF','Supervisor','Capacidade','Alocados','Vagas','% Ocupação','Lojas'],...rs.map(r=>[r.code,r.name,r.net,r.regional,r.city,r.bairro,r.state,r.sup?.name||'',r.cap,r.n,r.free,r.p,r.stores.length])]),'Rotas');
-   XLSX.writeFile(wb,'alocacoes-rotas.xlsx')};
-  common();
+  $('#exp').onclick=()=>{const {rs,ids}=model();const rm=new Map(rs.map(r=>[r.id,r]));
+   xlsxSave('alocacoes-rotas.xlsx',[['Participantes',[['Rota','Nome da rota','Cidade','Bairro','Supervisor','Participante','E-mail','Matrícula','Função','Telefone','Regional','Desde','Senha'],...S.people.map(p=>{const r=ids.has(p.route_id)?rm.get(p.route_id):null;return[r?.code||'',r?.name||'SEM ROTA',r?.city||'',r?.bairro||'',r?.sup?.name||'',p.nome,p.email,p.matricula,p.funcao,p.telefone,p.regional,r?fmtD(p.joined_at):'',p.must_change_password?'Padrão':'Própria']})]],
+    ['Rotas',[['Rota','Nome','Rede','Coordenador','Cidade','Bairro','UF','Supervisor','Capacidade','Alocados','Vagas','% Ocupação','Lojas'],...rs.map(r=>[r.code,r.name,r.net,r.regional,r.city,r.bairro,r.state,r.sup?.name||'',r.cap,r.n,r.free,r.p,r.stores.length])]]])};
  },
  importar(){
-  const wire=(id,fn)=>{const f=$('#f'+id),d=$('#d'+id);f.onchange=()=>f.files[0]&&fn(f.files[0]);d.ondragover=e=>{e.preventDefault();d.classList.add('hov')};d.ondragleave=()=>d.classList.remove('hov');d.ondrop=e=>{e.preventDefault();d.classList.remove('hov');e.dataTransfer.files[0]&&fn(e.dataTransfer.files[0])}};
-  wire('r',async file=>{try{const rows=await readSheet(file);const defCap=Math.max(1,parseInt($('#dcap').value,10)||4);S.imp={file:file.name,rows,defCap,mode:$('#mode').value,res:parse(rows,defCap)};render()}catch{toast('Não consegui ler esse arquivo. Salve como .xlsx ou .csv.')}});
-  wire('c',async file=>{try{const rows=await readSheet(file);S.impC={file:file.name,...parseColabs(rows)};render()}catch{toast('Não consegui ler esse arquivo. Salve como .xlsx ou .csv.')}});
-  $('#go')&&($('#go').onclick=()=>$('#mode').value==='replace'?confirmBox('Substituir todas as rotas?','Rotas que não estão na planilha serão excluídas e as pessoas alocadas nelas ficam sem rota.','Substituir',async()=>{close();await runImport()}):runImport());
+  const wire=(id,fn)=>{const f=$('#f'+id),d=$('#d'+id);f.onchange=()=>f.files.length&&fn([...f.files]);d.ondragover=e=>{e.preventDefault();d.classList.add('hov')};d.ondragleave=()=>d.classList.remove('hov');d.ondrop=e=>{e.preventDefault();d.classList.remove('hov');e.dataTransfer.files.length&&fn([...e.dataTransfer.files])}};
+  wire('r',readFiles);
+  wire('c',async files=>{try{const f=files[0];const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false,blankrows:false});S.impC={file:f.name,...parseColabs(rows)};render()}catch{toast('Não consegui ler esse arquivo. Salve como .xlsx ou .csv.')}});
+  $('#go')&&($('#go').onclick=()=>$('#mode').value==='replace'?confirmBox('Substituir as lojas dessas rotas?','As lojas atuais das rotas que estão na planilha serão trocadas pelas da planilha. Rotas fora da planilha não mudam.','Substituir',async()=>{close();await runImport()}):runImport());
   $('#cancel')&&($('#cancel').onclick=()=>{S.imp=null;render()});
   $('#cgo')&&($('#cgo').onclick=runColabs);$('#ccancel')&&($('#ccancel').onclick=()=>{S.impC=null;render()});
-  $('#tpl').onclick=()=>{const wb=XLSX.utils.book_new();
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['ROTA','NOME_ROTA','CAPACIDADE','COD_LOJA','LOJA','REDE','ENDERECO','BAIRRO','CIDADE','UF','SUPERVISOR','CELULAR_SUPERVISOR','EMAIL_SUPERVISOR','COORDENADOR','CELULAR_COORDENADOR','EMAIL_COORDENADOR','PADRINHO','CELULAR_PADRINHO','EMAIL_PADRINHO']]),'Rotas');
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['EMAIL','NOME','MATRICULA','FUNCAO','REGIONAL']]),'Colaboradores');XLSX.writeFile(wb,'modelos-rotas-seara.xlsx')};
+  $('#tpl').onclick=()=>xlsxSave('modelos-rotas-seara.xlsx',[['DADOS',[['COORDENADOR','CELULAR','SUPERVISOR','CELULAR','PADRINHO','CELULAR','ROTA','COD LOJA','LOJA','ENDEREÇO','BAIRRO','CIDADE','UF','CAPACIDADE']]],['Colaboradores',[['EMAIL','NOME','MATRICULA','FUNCAO','REGIONAL']]]]);
  }
 };
 
-/* ---------------- início ---------------- */
+/* ================= início ================= */
 async function start(){
  if(!window.supabase||!CFG.SUPABASE_URL||/SEU-PROJETO/.test(CFG.SUPABASE_URL)){$('#root').innerHTML=`<div class="empty" style="padding-top:20vh"><h2>Configuração pendente</h2><p>Preencha <code>config.js</code> com a URL e a chave anon do projeto Supabase.</p></div>`;return}
  S.sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
- if(location.hash.includes('type=recovery'))S.recovery=true;
- const urlErr=new URLSearchParams(location.hash.slice(1)).get('error_description');
- if(urlErr){S.auth.msg='O link expirou ou já foi usado. Peça um novo código em “Esqueci a senha”.';S.auth.kind='err';history.replaceState(null,'',location.pathname)}
  S.sb.auth.onAuthStateChange(async(ev,session)=>{
-  if(ev==='PASSWORD_RECOVERY')S.recovery=true;
   const u=session?.user||null;const changed=u?.id!==S.user?.id;S.user=u;
   if(!u){S.me=null;S.loaded=false;return render()}
-  if(changed||ev==='PASSWORD_RECOVERY'){setTimeout(async()=>{try{await loadMe();if(!S.me){await sleep(800);await loadMe()}}catch(e){S.err=errMsg(e)}render();if(!S.me?.must_change_password&&!S.recovery){refresh(true)}
-   clearInterval(S.poll);S.poll=setInterval(()=>{if(document.visibilityState==='visible'&&S.user&&!S.me?.must_change_password)refresh(Date.now()-(S.lastFull||0)>300000&&(S.lastFull=Date.now()))},30000)},0)}
+  if(changed){setTimeout(async()=>{try{await loadMe();if(!S.me){await sleep(800);await loadMe()}}catch(e){S.err=errMsg(e)}render();if(!S.me?.must_change_password){refresh(true)}
+   clearInterval(S.poll);S.poll=setInterval(()=>{if(document.visibilityState==='visible'&&S.user&&!S.me?.must_change_password)refresh(Date.now()-(S.lastFull||0)>300000)},30000)},0)}
  });
  const {data}=await S.sb.auth.getSession();if(!data.session)render();
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.user&&S.loaded)refresh()});
+ let rw;window.addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if($('#nav'))nav()},200)});
 }
 start();
 }
