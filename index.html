@@ -179,6 +179,7 @@ ol.rank li{padding:6px 0;font-size:13px}.feed li{padding:6px 0;font-size:13px}
 @media(max-width:860px){.nav a{flex:1 1 0;min-width:0;font-size:10.5px;padding:6px 2px;text-align:center}.nav a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 @media(max-width:600px){section.pnl{grid-template-columns:minmax(0,1fr)}section.pnl>.card{grid-column:auto!important}}
 .pkp{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.pkp{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pkp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.filters>label:first-child{grid-column:1/-1}.filters.frot>label:last-child{grid-column:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -392,7 +393,7 @@ function rotas(){
  const banner=myRoute?`<section class="mine"><div class="row"><div><span class="small ok" style="font-weight:800">Você está na rota</span><h2 style="margin-top:2px">${esc(routeLabel(myRoute))} <span class="small">${esc([myRoute.city,myRoute.bairro].filter(Boolean).join(' · '))} · ${myRoute.n}/${myRoute.cap} pessoas</span></h2></div>
   <div class="act"><button class="ghost" data-det="${esc(myRoute.id)}">Ver detalhes da rota</button><button class="btn" id="leave">Sair da rota</button></div></div>${myStores(myRoute)}</section>`
   :`<section class="mine none"><b>Você ainda não escolheu uma rota.</b> <span class="small">Encontre uma rota com vaga e toque em “Escolher”. Você participa de uma rota por vez.</span></section>`;
- return banner+`<section class="card"><div class="filters" style="grid-template-columns:2fr 1fr 1fr 1.3fr 1fr">
+ return banner+`<section class="card"><div class="filters frot" style="grid-template-columns:2fr 1fr 1fr 1.3fr 1fr">
  <label>Buscar<input id="fq" value="${esc(f.q)}" placeholder="Rota, loja, bairro ou supervisor"></label>
  <label>Rede<input id="fr" value="${esc(f.rede)}" placeholder="Ex.: Assaí" list="dl-rede"></label>
  <label>Cidade<input id="fc" value="${esc(f.cidade)}" placeholder="Digite a cidade" list="dl-cid"></label>
@@ -470,7 +471,7 @@ function acomp(){
   const [ic,cls,txt]=e.to_route&&e.from_route?['⇄','mv',`${who} trocou de ${esc(fr?routeLabel(fr):e.from_route)} para ${esc(to?routeLabel(to):e.to_route)}`]:e.to_route?['+','in',`${who} entrou na ${esc(to?routeLabel(to):e.to_route)}`]:['−','out',`${who} saiu da ${esc(fr?routeLabel(fr):e.from_route)}`];
   return`<li><span class="ic ${cls}">${ic}</span><span>${txt}${e.by_admin?' <span class="pill">pela gestão</span>':''}<br><span class="small">${ago(e.at)} · ${fmtD(e.at)}</span></span></li>`}).join('');
  const atencao=list.filter(r=>r.n===0).sort((a,b)=>b.stores.length-a.stores.length).slice(0,8);
- return head('Acompanhamento','Como está a adesão às rotas, com histórico de entradas e saídas.',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill or">Atualizado ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span><button class="ghost danger" id="ac-clear">Zerar histórico</button></span>`)+
+ return head('Acompanhamento','Como está a adesão às rotas, com histórico de entradas e saídas.',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill or">Atualizado ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span><button class="btn" id="ac-empty">Esvaziar rotas</button><button class="ghost danger" id="ac-clear">Zerar histórico</button></span>`)+
  `<section class="card" style="margin-bottom:12px"><div class="filters f4" style="margin:0">
  <label>Coordenador<select id="ac-coord"><option value="">Todos</option>${coords.map(c=>`<option ${c===A.coord?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
  <label>Supervisor<select id="ac-sup"><option value="">Todos</option>${sups.map(c=>`<option ${c===A.sup?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
@@ -600,7 +601,7 @@ function storeForm(id,presetRoute){
   $('#s-save').disabled=true;
   if(route_id==='__new'){const code=v('#nr-code');if(!code){$('#s-save').disabled=false;toast('Informe o código da nova rota.');return $('#nr-code').focus()}
    if(S.routes.some(x=>x.id===code)){$('#s-save').disabled=false;toast(`Já existe a rota ${code}. Use outro código.`);return $('#nr-code').focus()}
-   const coord=v('#nr-coord');const {error:re}=await S.sb.from('routes').insert({id:code,code,name:v('#nr-name')||'Rota '+code,cap:Math.max(1,parseInt(v('#nr-cap'),10)||4),city:row.city,bairro:row.bairro,state:row.state,network:row.network,regional:coord,coord:{name:coord,phone:'',email:''},sup:{name:v('#nr-sup'),phone:v('#nr-supp'),email:''},pad:{name:v('#nr-pad'),phone:v('#nr-padp'),email:''},status:'active',notes:'Criada manualmente'});
+   const coord=v('#nr-coord').toUpperCase();const {error:re}=await S.sb.from('routes').insert({id:code,code,name:v('#nr-name')||'Rota '+code,cap:Math.max(1,parseInt(v('#nr-cap'),10)||4),city:row.city,bairro:row.bairro,state:row.state,network:row.network,regional:coord,coord:{name:coord,phone:'',email:''},sup:{name:v('#nr-sup'),phone:v('#nr-supp'),email:''},pad:{name:v('#nr-pad'),phone:v('#nr-padp'),email:''},status:'active',notes:'Criada manualmente'});
    if(re){$('#s-save').disabled=false;return toast(errMsg(re))}route_id=code;position=1}
   if(!position&&route_id)position=(S.stores.filter(x=>x.route_id===route_id&&x.id!==id).reduce((a,x)=>Math.max(a,x.position),0))+1;
   if(row.code_key&&S.stores.some(x=>x.id!==id&&x.code_key===row.code_key&&x.route_id===route_id)){$('#s-save').disabled=false;toast('Essa loja já está nesta rota.');return}
@@ -635,7 +636,7 @@ function routeForm(id){
  $('#r-save').onclick=async()=>{const code=$('#r-code').value.trim();if(!code){toast('Informe o código da rota.');return $('#r-code').focus()}
   const v=k=>$(k).value.trim();const cap=Math.max(0,parseInt(v('#r-cap'),10)||0);
   if(id&&cap<model().rmap.get(id).n){toast(`A rota já tem ${model().rmap.get(id).n} pessoas. Remova alguém antes de reduzir.`);return}
-  const coord={name:v('#rc-n'),phone:v('#rc-p'),email:v('#rc-e')};
+  const coord={name:v('#rc-n').toUpperCase(),phone:v('#rc-p'),email:v('#rc-e')};
   const row={code,name:v('#r-name')||'Rota '+code,cap,city:v('#r-city'),bairro:v('#r-bai'),state:v('#r-uf').toUpperCase(),regional:coord.name,coord,sup:{name:v('#rs-n'),phone:v('#rs-p'),email:v('#rs-e')},pad:{name:v('#rp-n'),phone:v('#rp-p'),email:v('#rp-e')},status:v('#r-st'),notes:v('#r-notes'),updated_at:new Date().toISOString()};
   if(!id&&S.routes.some(x=>x.id===code)){toast('Já existe uma rota com esse código.');return}
   $('#r-save').disabled=true;const {error}=id?await S.sb.from('routes').update(row).eq('id',id):await S.sb.from('routes').insert({id:code,...row});
@@ -669,6 +670,24 @@ async function saveProfile(){
  if(error){toast(errMsg(error));return false}await loadMe();toast('Perfil salvo');return true;
 }
 function profileForm(next){modal(`<h2>Antes de escolher, complete seu cadastro</h2><p class="small">A gestão precisa saber quem está em cada rota.</p>${pform(S.me)}<div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="pgo">Salvar e continuar</button></div>`);$('#pn').focus();$('#pgo').onclick=async()=>{$('#pgo').disabled=true;if(await saveProfile()){close();next()}else $('#pgo').disabled=false}}
+function emptyRoutesBox(){
+ const {rs,ids}=model();const coords=uniq(rs.map(r=>r.regional)).sort((a,b)=>a.localeCompare(b,'pt'));
+ const count=c=>S.people.filter(p=>ids.has(p.route_id)&&(!c||rs.find(r=>r.id===p.route_id)?.regional===c)).length;
+ const pend=c=>S.colabs.filter(x=>x.route_id&&(!c||rs.find(r=>r.id===x.route_id)?.regional===c)).length;
+ modal(`<h2>Esvaziar rotas</h2><p class="small">Tira as pessoas das rotas de uma vez, para começar um novo período. As contas, as rotas e as lojas continuam iguais: só as vagas ficam livres.</p>
+ <div class="form" style="margin-top:12px"><label class="full">Quais rotas<select id="em-c"><option value="">Todas as rotas (${count('')} pessoas)</option>${coords.map(c=>`<option value="${esc(c)}">Só do coordenador ${esc(c)} (${count(c)} pessoas)</option>`).join('')}</select></label>
+ <label class="chk full"><input type="checkbox" id="em-h">Também zerar o histórico de entradas e saídas</label>
+ <label class="full">Para confirmar, digite <b>ESVAZIAR</b><input id="em-t" autocomplete="off" placeholder="ESVAZIAR"></label></div>
+ <p class="small" id="em-info" style="margin-top:8px"></p>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="em-ok" disabled>Esvaziar rotas</button></div>`);
+ const upd=()=>{const c=$('#em-c').value,n=count(c),k=pend(c);$('#em-info').innerHTML=`${n} ${n===1?'pessoa sai':'pessoas saem'} das rotas${k?` e ${k} pré-alocaç${k===1?'ão é removida':'ões são removidas'}`:''}. Não dá para desfazer.`;$('#em-ok').disabled=$('#em-t').value.trim().toUpperCase()!=='ESVAZIAR'};
+ $('#em-c').onchange=upd;$('#em-t').oninput=upd;upd();$('#cno').onclick=close;$('#em-t').focus();
+ $('#em-ok').onclick=async()=>{const c=$('#em-c').value||null;$('#em-ok').disabled=true;
+  const {data,error}=await S.sb.rpc('admin_clear_all_routes',{p_regional:c});if(error){$('#em-ok').disabled=false;return toast(errMsg(error))}
+  let msg=`Rotas esvaziadas: ${data||0} ${data===1?'pessoa liberada':'pessoas liberadas'}`;
+  if($('#em-h').checked){const r=await S.sb.rpc('admin_clear_events');if(r.error)msg+=' (o histórico não foi zerado: '+errMsg(r.error)+')';else msg+=' e histórico zerado'}
+  close();toast(msg);refresh()};
+}
 function participantes(){
  const {rs,ids,rmap}=model();const f=S.pf,q=fold(f.q);const emails=new Set(S.people.map(p=>p.email));
  const rows=[...S.people.map(p=>({...p,kind:'conta',nome:nameOf(p),r:ids.has(p.route_id)?rmap.get(p.route_id):null})),
@@ -725,7 +744,7 @@ function parse(rows,defCap,file){
  const seen=new Set();
  for(const row of rows.slice(1)){const v=i=>i>=0?String(row[i]??'').trim().replace(/\s+/g,' '):'';const code=v(ix.rota).replace(/\.0$/,'');const sc=v(ix.cl).replace(/\.0$/,''),sn=v(ix.loja);
   if(!code){if(row.some(c=>String(c).trim()))res.ignored++;continue}
-  if(!res.routes.has(code))res.routes.set(code,{id:code,code,name:v(ix.nome)||'Rota '+code,regional:v(ix.coord),city:v(ix.cidade),bairro:v(ix.bairro),state:v(ix.uf).toUpperCase(),cap:ix.cap>=0&&v(ix.cap)?Math.max(0,parseInt(v(ix.cap),10)||defCap):null,
+  if(!res.routes.has(code))res.routes.set(code,{id:code,code,name:v(ix.nome)||'Rota '+code,regional:v(ix.coord).toUpperCase(),city:v(ix.cidade),bairro:v(ix.bairro),state:v(ix.uf).toUpperCase(),cap:ix.cap>=0&&v(ix.cap)?Math.max(0,parseInt(v(ix.cap),10)||defCap):null,
    sup:{name:v(ix.sup),email:v(ix.es),phone:v(ix.ts)},coord:{name:v(ix.coord),email:v(ix.ec),phone:v(ix.tc)},pad:{name:v(ix.pad),email:v(ix.ep),phone:v(ix.tp)},notes:'Base: '+file.replace(/\.(xlsx|xls|csv)$/i,'')});
   if(!sc&&!sn){res.ignored++;continue}const key=digits(sc)||fold(sn);if(seen.has(code+'|'+key))continue;seen.add(code+'|'+key);
   res.stores.push({route_id:code,code:sc,code_key:digits(sc),name:sn||sc,network:(v(ix.rede)||networkOf(sn)).toUpperCase(),address:v(ix.end),bairro:v(ix.bairro),city:v(ix.cidade),state:v(ix.uf).toUpperCase()})}
@@ -797,7 +816,7 @@ const bind={
   sel('#fg',v=>S.f.reg=v);sel('#fs',v=>S.f.sort=v);sel('#fv',v=>S.f.vagas=v);$('#fs')&&($('#fs').value=S.f.sort);
   $('#fx')&&($('#fx').onclick=()=>{S.f={q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'};render()});
   $('#leave')&&($('#leave').onclick=leave);$('#more')&&($('#more').onclick=()=>{S.more+=250;render()})},
- acomp(){$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()});sel('#ac-coord',v=>{S.ac.coord=v;S.ac.sup=''});sel('#ac-sup',v=>S.ac.sup=v);sel('#ac-uf',v=>S.ac.uf=v);sel('#ac-days',v=>S.ac.days=+v);drawEvo()},
+ acomp(){$('#ac-empty').onclick=emptyRoutesBox;$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()});sel('#ac-coord',v=>{S.ac.coord=v;S.ac.sup=''});sel('#ac-sup',v=>S.ac.sup=v);sel('#ac-uf',v=>S.ac.uf=v);sel('#ac-days',v=>S.ac.days=+v);drawEvo()},
  base(){const B=S.base;$$('[data-tab]').forEach(b=>b.onclick=()=>{B.tab=b.dataset.tab;render()});
   const m=model(),iss=storeIssues(m);
   // lojas
