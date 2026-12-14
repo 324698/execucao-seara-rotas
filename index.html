@@ -330,7 +330,11 @@ async function loadLive(){
  {const [fq,qq,pq]=await Promise.all([S.sb.from('forms').select('*').order('position'),S.sb.from('questions').select('*').eq('active',true).order('position'),S.sb.from('periods').select('*').order('id')]);
   S.forms=fq.data||[];S.questions=qq.data||[];S.periods=pq.data||[];
   const mr=S.config.period_id?await S.sb.from('responses').select('id,form_id,store_id,updated_at,answers').eq('user_id',S.user.id).eq('period_id',S.config.period_id):{data:[]};S.myResp=mr.data||[];
-  if(S.admin){if(!S.qper||!S.periods.some(x=>x.id===S.qper))S.qper=S.config.period_id;S.allResp=S.qper?await fetchAll(()=>S.sb.from('responses').select('*').eq('period_id',S.qper).order('updated_at',{ascending:false})):[]}}
+  if(!S.qper||!S.periods.some(x=>x.id===S.qper))S.qper=S.config.period_id;
+  if(['painel','quest'].includes(view())&&(S.qforce||S.qLoadedPer!==S.qper||Date.now()-(S.qAt||0)>120000)){
+   S.allResp=S.qper?await fetchAll(()=>S.sb.from('responses').select('*').eq('period_id',S.qper).order('updated_at',{ascending:false})):[];
+   const qp=await S.sb.rpc('quest_progress',{p_period:S.config.period_id});S.qprog=qp.error?[]:(qp.data||[]);
+   S.qAt=Date.now();S.qLoadedPer=S.qper;S.qforce=false}}
  if(S.admin){const [p,e]=await Promise.all([fetchAll(()=>S.sb.from('profiles').select('*').order('nome')),fetchAll(()=>S.sb.from('route_events').select('*').order('at',{ascending:false}))]);S.people=p;S.events=e;const c=await S.sb.from('colaboradores').select('*');S.colabs=c.data||[]}
 }
 async function refresh(full){try{if(full||!S.routes.length)await loadBase();await Promise.all([loadMe(),loadLive()]);S.loaded=true;S.err='';safeRender()}catch(e){S.err=errMsg(e);safeRender()}}
@@ -345,8 +349,8 @@ function model(){
 
 /* ================= estrutura ================= */
 const IC={quest:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 11l2 2 4-4M9 17h6"/>',painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rotas:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',acomp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',base:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',participantes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 6"/>',importar:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
-const VIEWS={quest:['Questionários','Respostas das lojas e cadastro das perguntas'],painel:['Painel','Visão geral da ocupação das rotas'],rotas:['Minha Rota','Escolha e acompanhe sua rota de visitas'],acomp:['Acompanhamento','Painel avançado da adesão às rotas'],base:['Base de lojas','Pesquise, ajuste, inclua e exclua lojas e rotas'],participantes:['Participantes','Quem acessou e em qual rota está'],importar:['Importar','Carga de planilhas de rotas, lojas e colaboradores'],perfil:['Meu perfil','Seus dados e senha']};
-const ADMIN=['acomp','quest','base','participantes','importar'];const SHORT={quest:'Quest.',painel:'Painel',rotas:'Rota',acomp:'Painel+',base:'Lojas',participantes:'Pessoas',importar:'Importar',perfil:'Perfil'};
+const VIEWS={quest:['Questionários','Cadastro das perguntas e período'],painel:['Painel','Visão geral da ocupação das rotas'],rotas:['Minha Rota','Escolha e acompanhe sua rota de visitas'],base:['Base de lojas','Pesquise, ajuste, inclua e exclua lojas e rotas'],participantes:['Participantes','Quem acessou e em qual rota está'],importar:['Importar','Carga de planilhas de rotas, lojas e colaboradores'],perfil:['Meu perfil','Seus dados e senha']};
+const ADMIN=['quest','base','participantes','importar'];const SHORT={quest:'Quest.',painel:'Painel',rotas:'Rota',acomp:'Painel+',base:'Lojas',participantes:'Pessoas',importar:'Importar',perfil:'Perfil'};
 const view=()=>{const h=location.hash.slice(1);return VIEWS[h]&&(S.admin||!ADMIN.includes(h))?h:'rotas'};
 window.addEventListener('hashchange',()=>{if(S.user&&!S.me?.must_change_password&&!S.recovery){close();render();window.scrollTo(0,0)}});
 function shell(){
@@ -393,7 +397,7 @@ function painel(){
  const q=fold(S.lrq||'');const resv=occ.flatMap(r=>r.stores.map(s=>({s,r}))).filter(x=>!q||fold([x.s.name,x.s.city,x.s.bairro,x.r.code,x.s.network].join(' ')).includes(q)).sort((a,b)=>b.r.n-a.r.n||numCode(a.r.code)-numCode(b.r.code));
  const free=[...list].filter(r=>r.free>0).sort((a,b)=>b.free-a.free||a.p-b.p).slice(0,12);
  const strip=`<div class="toolbar" style="justify-content:space-between">${myRoute?`<span class="pill ok" style="font-size:13px;padding:5px 12px">Sua rota: <button class="lnk" data-det="${esc(myRoute.id)}">${esc(routeLabel(myRoute))}</button> · ${myRoute.n}/${myRoute.cap} pessoas</span>`:`<span class="pill or" style="font-size:13px;padding:5px 12px">Você ainda não escolheu sua rota · <a href="#rotas" style="color:inherit;font-weight:800">escolher agora</a></span>`}
-  <label style="display:flex;gap:8px;align-items:center;min-width:280px">Coordenador<select id="dreg" style="margin:0"><option value="">Todos</option>${coords.map(g=>`<option ${g===S.dreg?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>`;
+  ${S.admin?`<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ac-empty">Esvaziar rotas</button><button class="ghost danger" id="ac-clear">Zerar histórico</button></span>`:''}<label style="display:flex;gap:8px;align-items:center;min-width:280px">Coordenador<select id="dreg" style="margin:0"><option value="">Todos</option>${coords.map(g=>`<option ${g===S.dreg?'selected':''}>${esc(g)}</option>`).join('')}</select></label></div>`;
  return strip+`<section class="kp6">
  <div class="card kpi"><div class="l">Ocupação geral</div><div class="n ${tone(p)}">${p}%</div><div class="track" style="margin-top:6px"><div class="fill or" style="width:${Math.min(p,100)}%"></div></div></div>
  ${kpi('Pessoas alocadas',n,`de ${fmtN(cap)} vagas`)}${kpi('Vagas livres',Math.max(0,cap-n),`${pct(cap-n,cap)}% do total`)}
@@ -402,10 +406,9 @@ function painel(){
  <div class="card"><h3>Pessoas por rede</h3><p class="small" style="margin:2px 0 0">Pessoas nas rotas que visitam a rede · lojas reservadas</p><div class="bars">${nets.map(x=>bar(x.k,x.p/nmax*100,`${x.p}`,`${x.p} pessoas · ${x.res}/${x.l} lojas reservadas · ${x.rot} rotas`,'or')).join('')}</div></div>
  <div class="card"><h3>Pessoas por cidade</h3><p class="small" style="margin:2px 0 0">Pessoas / vagas e ocupação</p><div class="bars">${cits.map(x=>bar(x.k,x.pc,`${x.p}/${x.c}`,`${x.r} rotas · ${x.pc}% ocupado`)).join('')}</div></div>
  <div class="card"><h3>Ocupação por coordenador</h3><p class="small" style="margin:2px 0 0">Pessoas / vagas</p><div class="bars">${agg.map(x=>bar(x.g,x.p,`${x.p}%`,`${x.m}/${x.c} vagas`)).join('')}</div></div>
- <div class="card" style="grid-column:span 2"><div style="display:flex;justify-content:space-between;gap:10px;align-items:end;flex-wrap:wrap"><div><h3>Lojas reservadas</h3><p class="small" style="margin:2px 0 0">Lojas de rotas que já têm alguém (${fmtN(resv.length)})</p></div><input id="lrq" value="${esc(S.lrq||'')}" placeholder="Buscar loja, cidade ou rota" style="max-width:260px"></div>
-  <div class="tbox scroll" style="margin-top:6px">${resv.length?`<table><thead><tr><th>Loja</th><th>Rede</th><th>Cidade</th><th>Rota</th><th class="n">Pessoas</th></tr></thead><tbody>${resv.slice(0,300).map(x=>`<tr><td>${esc(x.s.name)}</td><td>${esc(x.s.network)}</td><td>${esc(x.s.city)}${x.s.state?'/'+esc(x.s.state):''}</td><td><button class="lnk" data-det="${esc(x.r.id)}">Rota ${esc(x.r.code)}</button></td><td class="n">${x.r.n}/${x.r.cap}</td></tr>`).join('')}</tbody></table>`:'<p class="small">Nenhuma loja reservada ainda.</p>'}</div></div>
- <div class="card"><h3>Rotas com mais vagas</h3><p class="small" style="margin:2px 0 0">Onde ainda cabe gente</p><ol class="rank tbox">${free.map(r=>`<li><span><button class="lnk" data-det="${esc(r.id)}">${esc(routeLabel(r))}</button> <span class="small">${esc(r.city)}</span></span><span class="pill">${r.free} vaga${r.free>1?'s':''}</span></li>`).join('')||'<li class="small">Todas as rotas estão lotadas.</li>'}</ol></div>
- </section>`;
+ </section>
+ <div class="qhead" style="margin-top:18px"><h2 class="qsec" style="margin:0">Resultados dos questionários</h2>${curPeriod()?`<span class="pill or">Período atual: ${esc(curPeriod().name)}</span>`:''}</div>
+ ${S.forms.length?(S.qLoadedPer?qRes():'<div class="empty">Carregando respostas…</div>'):'<div class="empty">Nenhum questionário cadastrado.</div>'}`;
 }
 
 /* ================= Minha Rota ================= */
@@ -753,7 +756,7 @@ function qForm(fid,sid){
   $('#qsend').disabled=true;$('#qsend').textContent='Enviando…';
   const {error}=await S.sb.rpc('submit_response',{p_form:fid,p_store:sid,p_answers:answers});
   if(error){$('#qsend').disabled=false;$('#qsend').textContent=prev?'Atualizar respostas':'Enviar respostas';return toast(errMsg(error))}
-  close();toast(prev?'Respostas atualizadas ✓':'Respostas enviadas ✓');refresh()};
+  close();toast(prev?'Respostas atualizadas ✓':'Respostas enviadas ✓');S.qforce=true;refresh()};
 }
 
 /* ---------- gestor: resultados e perguntas ---------- */
@@ -779,19 +782,16 @@ const groupBy=(arr,k)=>{const m=new Map();arr.forEach(x=>{const key=k(x)||'—';
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
 
 function qScope(){
- const {rs,ids,rmap}=model();const f=S.qf;const isCur=S.qper===S.config.period_id;
+ S.qf=S.qf||{form:'',coord:'',net:'',uf:''};const {rs,ids,rmap}=model();const f=S.qf;const isCur=S.qper===S.config.period_id;
  const forms=S.forms.slice().sort((a,b)=>a.position-b.position);
  const coordOf=rid=>rmap.get(rid)?.regional||'';
  const okR=r=>(!f.coord||coordOf(r.route_id)===f.coord)&&(!f.net||(r.store_snapshot?.network||'')===f.net)&&(!f.uf||(r.store_snapshot?.state||'').toUpperCase()===f.uf);
  const allR=S.allResp.filter(okR);
  if(!f.form||!forms.some(x=>x.id===f.form))f.form=(forms.find(x=>allR.some(r=>r.form_id===x.id))||liveForms()[0]||forms[0])?.id||'';
  const resp=allR.filter(r=>r.form_id===f.form);
- const done=new Set(S.allResp.map(r=>r.form_id+'|'+r.store_id+'|'+r.user_id));let exp=[];
- if(isCur){const fs=liveForms();
-  for(const p of S.people){if(!ids.has(p.route_id))continue;const r=rmap.get(p.route_id);if(f.coord&&r.regional!==f.coord)continue;
-   for(const s of r.stores){if(f.net&&(s.network||'')!==f.net)continue;if(f.uf&&(s.state||'').toUpperCase()!==f.uf)continue;
-    for(const fm of fs)exp.push({p,r,s,fm,ok:done.has(fm.id+'|'+s.id+'|'+p.id)})}}}
- return {rs,rmap,forms,allR,resp,exp,isCur,coordOf};
+ const smap=new Map(S.stores.map(s=>[s.id,s]));let prog=[];
+ if(isCur)prog=(S.qprog||[]).map(x=>({...x,r:rmap.get(x.route_id),s:smap.get(x.store_id)})).filter(x=>x.r&&x.s&&(!f.coord||x.r.regional===f.coord)&&(!f.net||(x.s.network||'')===f.net)&&(!f.uf||(x.s.state||'').toUpperCase()===f.uf));
+ return {rs,rmap,ids,forms,allR,resp,prog,isCur,coordOf};
 }
 function qCols(form,resp){const qs=qOf(form?.id);const cols=new Map();
  qs.forEach((q,i)=>cols.set(q.id,{t:q.text,type:q.type,pos:i}));
@@ -821,17 +821,17 @@ function qQuestionCards(form,resp,coordOf){
   return `<div class="card qcard ${wide?'wide':''}"><div class="qst"><b>${i+1}. ${esc(o.t)}</b><span class="small">${esc(QT[o.type]||o.type)} · ${rows.length} respostas</span></div>${body}</div>`}).join('')}</div>`;
 }
 function qTableRows(form,resp,coordOf){const cols=qCols(form,resp);const pmap=new Map(S.people.map(p=>[p.id,p]));
- const head=['Data','Pessoa','Coordenador','Rota','Loja','Rede','Cidade','UF',...cols.map(([,o])=>o.t)];
+ const head=['Data','Pessoa','Coordenador','Rota','Loja','Rede','Cidade','UF',...cols.map(([,o])=>o.t)];if(!S.admin)head[1]='Respondido por';
  const rows=resp.map(r=>{const p=pmap.get(r.user_id),am=new Map((r.answers||[]).map(a=>[a.q,a]));const sn=r.store_snapshot||{};
-  return {r,cells:[fmtD(r.updated_at),p?nameOf(p):'',coordOf(r.route_id),r.route_id||'',sn.name||'',sn.network||'',sn.city||'',(sn.state||'').toUpperCase(),...cols.map(([qid])=>{const a=am.get(qid);return a?a:null})]}});
+  return {r,cells:[fmtD(r.updated_at),p?nameOf(p):(r.user_id===S.user?.id?'Você':'Equipe'),coordOf(r.route_id),r.route_id||'',sn.name||'',sn.network||'',sn.city||'',(sn.state||'').toUpperCase(),...cols.map(([qid])=>{const a=am.get(qid);return a?a:null})]}});
  return {cols,head,rows};
 }
 function qRes(){
- const {rs,rmap,forms,allR,resp,exp,isCur,coordOf}=qScope();const f=S.qf;const form=forms.find(x=>x.id===f.form);
+ const {rs,rmap,forms,allR,resp,prog,isCur,coordOf}=qScope();const f=S.qf;const form=forms.find(x=>x.id===f.form);
  const coords=uniq(rs.map(r=>r.regional)),nets=uniq(S.allResp.map(r=>r.store_snapshot?.network)),ufs=uniq(S.allResp.map(r=>(r.store_snapshot?.state||'').toUpperCase()));
- const expF=exp.filter(e=>e.fm.id===f.form),ok=expF.filter(e=>e.ok).length,pc=pct(ok,expF.length);
+ const expF=prog.filter(e=>e.form_id===f.form),ok=expF.reduce((a,e)=>a+Math.min(e.done,e.expected),0),expN=expF.reduce((a,e)=>a+e.expected,0),pc=pct(ok,expN),pendN=prog.reduce((a,e)=>a+Math.max(0,e.expected-e.done),0);
  const days=[...groupBy(resp,respKey)].sort((a,b)=>a[0]-b[0]).map(([k,a])=>({l:respDay(a[0]),v:a.length}));
- const byCoord=uniq(expF.map(e=>e.r.regional)).map(c=>{const e=expF.filter(x=>x.r.regional===c);const k=e.filter(x=>x.ok).length;return{l:c,v:pct(k,e.length),n:`${k}/${e.length}`}}).sort((a,b)=>b.v-a.v);
+ const byCoord=uniq(expF.map(e=>e.r.regional)).map(c=>{const e=expF.filter(x=>x.r.regional===c);const k=e.reduce((a,x)=>a+Math.min(x.done,x.expected),0),n=e.reduce((a,x)=>a+x.expected,0);return{l:c,v:pct(k,n),n:`${k}/${n}`}}).sort((a,b)=>b.v-a.v);
  const byNet=[...groupBy(resp,r=>r.store_snapshot?.network)].map(([l,a])=>({l,v:a.length})).sort((a,b)=>b.v-a.v).slice(0,10);
  const byForm=forms.map(fm=>({l:fm.name,v:allR.filter(r=>r.form_id===fm.id).length}));
  const T=qTableRows(form,resp,coordOf);const q=fold(S.qtq||'');
@@ -841,13 +841,13 @@ function qRes(){
  <label>Questionário<select id="qff">${forms.map(x=>`<option value="${esc(x.id)}" ${x.id===f.form?'selected':''}>${esc(x.name)} (${allR.filter(r=>r.form_id===x.id).length})</option>`).join('')}</select></label>
  ${fopt('qfc','Coordenador',coords,f.coord)}${fopt('qfn','Rede',nets,f.net)}${fopt('qfu','UF',ufs,f.uf)}</div>
  <section class="grid pkp" style="margin:10px 0">${kpi('Respostas',resp.length,form?esc(form.name):'')}${kpi('Lojas respondidas',new Set(resp.map(r=>r.store_id)).size,'com pelo menos 1 resposta')}${kpi('Pessoas que responderam',new Set(resp.map(r=>r.user_id)).size,`${new Set(resp.map(r=>r.store_snapshot?.network)).size} redes · ${new Set(resp.map(r=>r.store_snapshot?.city)).size} cidades`)}
- ${isCur?kpi('Conclusão',pc+'%',`${ok} de ${expF.length} esperados`,pc<(+S.config.low||70)?'alert':''):kpi('Período encerrado','—','conclusão só no período atual')}</section>
+ ${isCur?kpi('Conclusão',pc+'%',`${ok} de ${expN} esperados`,pc<(+S.config.low||70)?'alert':''):kpi('Período encerrado','—','conclusão só no período atual')}</section>
  <section class="qrow3"><div class="card"><h3>Respostas por dia</h3>${colChart(days)}</div>
  <div class="card"><h3>${isCur?'Conclusão por coordenador':'Respostas por questionário'}</h3>${isCur&&byCoord.length?hbars(byCoord.map(o=>({l:o.l,v:o.v,n:o.n})),v=>v+'%'):hbars(byForm)}</div>
  <div class="card"><h3>Respostas por rede</h3>${hbars(byNet,String,'or')}</div></section>
- ${isCur&&!expF.length?`<div class="note" style="margin:10px 0">${liveForms().length?'Ninguém está alocado em rota agora, então não há questionários pendentes.':'Cadastre as perguntas na aba Perguntas para liberar os questionários nas lojas.'}</div>`:''}
+ ${isCur&&!expN?`<div class="note" style="margin:10px 0">${liveForms().length?'Ninguém está alocado em rota agora, então não há questionários pendentes.':'Cadastre as perguntas na aba Perguntas para liberar os questionários nas lojas.'}</div>`:''}
  <h3 class="qsec">Resultados por pergunta · ${esc(form?.name||'')}</h3>${form?qQuestionCards(form,resp,coordOf):''}
- <section class="card" style="margin-top:12px"><div class="qhead"><h3>Base completa · ${esc(form?.name||'')} (${tRows.length})</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="qtq" value="${esc(S.qtq||'')}" placeholder="Buscar pessoa, loja, rede, resposta…" style="min-width:240px"><button class="btn" id="qexpt">Exportar esta tabela</button><button class="ghost" id="qexp">Exportar todos os questionários</button>${isCur?`<button class="ghost" id="qexpp">Exportar pendências (${exp.filter(e=>!e.ok).length})</button>`:''}</span></div>
+ <section class="card" style="margin-top:12px"><div class="qhead"><h3>Base completa · ${esc(form?.name||'')} (${tRows.length})</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="qtq" value="${esc(S.qtq||'')}" placeholder="Buscar pessoa, loja, rede, resposta…" style="min-width:240px"><button class="btn" id="qexpt">Exportar esta tabela</button>${S.admin?`<button class="ghost" id="qexp">Exportar todos os questionários</button>${isCur?`<button class="ghost" id="qexpp">Exportar pendências (${pendN})</button>`:''}`:''}</span></div>
  ${tRows.length?`<div class="scroll qtab"><table><thead><tr>${T.head.map((h,i)=>`<th class="${i>=8?'qcol':''}">${esc(h)}</th>`).join('')}<th></th></tr></thead><tbody>${tRows.slice(0,lim).map(x=>`<tr>${x.cells.map((c,i)=>i<8?`<td>${esc(c)}</td>`:`<td class="qv ${c&&c.v==='Sim'?'y':c&&c.v==='Não'?'n':''}">${esc(c?showV(c):'')}</td>`).join('')}<td><button class="ghost" data-rv="${esc(x.r.id)}">Ver</button></td></tr>`).join('')}</tbody></table></div>
  ${tRows.length>lim?`<div style="text-align:center;margin-top:10px"><button class="ghost" id="qmore">Mostrar mais (${tRows.length-lim} restantes)</button></div>`:''}`:'<div class="empty">Nenhuma resposta com esses filtros.</div>'}</section>`;
 }
@@ -867,8 +867,12 @@ function qExport(){
  xlsxSave(`respostas-questionarios-${slug(per?.name||'periodo')}.xlsx`,sheets);
 }
 function qExportPend(){
- const {exp}=qScope();const pend=exp.filter(e=>!e.ok);if(!pend.length)return toast('Nenhuma pendência. Tudo respondido!');
- xlsxSave('pendencias-questionarios.xlsx',[['Pendências',[['Pessoa','E-mail','Rota','Coordenador','Supervisor','Loja','Rede','Cidade','UF','Questionário'],...pend.map(e=>[nameOf(e.p),e.p.email,routeLabel(e.r),e.r.regional||'',e.r.sup?.name||'',e.s.name,e.s.network||'',e.s.city||'',(e.s.state||'').toUpperCase(),e.fm.name])]]]);
+ const {ids,rmap}=model();const f=S.qf;const done=new Set(S.allResp.map(r=>r.form_id+'|'+r.store_id+'|'+r.user_id));const out=[];
+ for(const p of S.people){if(!ids.has(p.route_id))continue;const r=rmap.get(p.route_id);if(f.coord&&r.regional!==f.coord)continue;
+  for(const s of r.stores){if(f.net&&(s.network||'')!==f.net)continue;if(f.uf&&(s.state||'').toUpperCase()!==f.uf)continue;
+   for(const fm of liveForms())if(!done.has(fm.id+'|'+s.id+'|'+p.id))out.push([nameOf(p),p.email,routeLabel(r),r.regional||'',r.sup?.name||'',s.name,s.network||'',s.city||'',(s.state||'').toUpperCase(),fm.name])}}
+ if(!out.length)return toast('Nenhuma pendência. Tudo respondido!');
+ xlsxSave('pendencias-questionarios.xlsx',[['Pendências',[['Pessoa','E-mail','Rota','Coordenador','Supervisor','Loja','Rede','Cidade','UF','Questionário'],...out]]]);
 }
 
 function qPerg(){
@@ -881,8 +885,8 @@ function qPerg(){
 }
 function quest(){
  S.qf=S.qf||{form:'',coord:'',net:'',uf:''};S.qtab=S.qtab||'res';const cp=curPeriod();
- return head('Questionários','Respostas das lojas por período e cadastro das perguntas.',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill or">Período atual: ${esc(cp?.name||'—')}</span><button class="ghost" id="qnewp">Iniciar novo período</button></span>`)+
- `<div class="tabs">${[['res','Resultados'],['perg','Perguntas']].map(([k,l])=>`<button data-qtab="${k}" class="${S.qtab===k?'on':''}">${l}</button>`).join('')}</div>`+(S.qtab==='res'?qRes():qPerg());
+ return head('Questionários','Cadastro das perguntas e controle do período.',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill or">Período atual: ${esc(cp?.name||'—')}</span><button class="ghost" id="qnewp">Iniciar novo período</button></span>`)+
+ `<div class="note" style="margin-bottom:10px">Os gráficos e a base completa das respostas ficam no <a href="#painel"><b>Painel</b></a>, visíveis para toda a equipe.</div>`+qPerg();
 }
 function qEdit(fid,qid){
  const q=qid?S.questions.find(x=>x.id===qid):{text:'',type:'sim_nao',options:[],required:true,position:(qOf(fid).reduce((a,x)=>Math.max(a,x.position),0)+1)};const fm=S.forms.find(x=>x.id===(q.form_id||fid));
@@ -939,6 +943,10 @@ function qTemplate(){
   ['Tipos',[['Tipo','Como a pessoa responde','Exemplo'],['Sim/Não','Escolhe Sim ou Não','A loja está abastecida?'],['Número','Digita um número','Quantas frentes?'],['Preço','Digita um valor em R$','Preço do produto X'],['Texto','Escreve livremente','Observações'],['Escolha única','Escolhe 1 das opções (separe as opções com ;)','Posição na gôndola'],['Múltipla escolha','Marca uma ou mais opções (separe com ;)','Produtos em falta']]]]);
 }
 
+function bindQRes(){if(!$('#qper'))return;$('#qper').onchange=e=>{S.qper=+e.target.value;S.qlim=100;S.qforce=true;refresh()};sel('#qff',v=>{S.qf.form=v;S.qlim=100});sel('#qfc',v=>{S.qf.coord=v;S.qlim=100});sel('#qfn',v=>{S.qf.net=v;S.qlim=100});sel('#qfu',v=>{S.qf.uf=v;S.qlim=100});deb('#qtq',v=>{S.qtq=v;S.qlim=100});$('#qmore')&&($('#qmore').onclick=()=>{S.qlim=(S.qlim||100)+200;render()});$('#qexpt').onclick=qExportTable;
+   $('#qexp')&&($('#qexp').onclick=qExport);$('#qexpp')&&($('#qexpp').onclick=qExportPend);
+   $$('[data-rv]').forEach(b=>b.onclick=()=>{const r=S.allResp.find(x=>x.id===b.dataset.rv);if(!r)return;const p=S.people.find(x=>x.id===r.user_id);const fm=S.forms.find(x=>x.id===r.form_id);
+    modal(`<h2>${esc(fm?.name||r.form_id)}</h2><p class="small">${esc(r.store_snapshot?.name||'')} · ${esc(p?nameOf(p):'')} · ${esc(fmtD(r.updated_at))}</p><div class="scroll" style="margin-top:10px"><table class="stack"><tbody>${(r.answers||[]).map((a,i)=>`<tr><td>${i+1}. ${esc(a.t)}</td><td><b>${esc(showV(a))}</b></td></tr>`).join('')}</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Fechar</button></div>`);$('#cno').onclick=close})}
 function emptyRoutesBox(){
  const {rs,ids}=model();const coords=uniq(rs.map(r=>r.regional)).sort((a,b)=>a.localeCompare(b,'pt'));
  const count=c=>S.people.filter(p=>ids.has(p.route_id)&&(!c||rs.find(r=>r.id===p.route_id)?.regional===c)).length;
@@ -1082,14 +1090,8 @@ const deb=(id,fn)=>{const e=$(id);if(!e)return;e.oninput=()=>{clearTimeout(e.t);
 const sel=(id,fn)=>{const e=$(id);if(e)e.onchange=()=>{fn(e.type==='checkbox'?e.checked:e.value);render()}};
 const bind={
  quest(){
-  $$('[data-qtab]').forEach(b=>b.onclick=()=>{S.qtab=b.dataset.qtab;render()});
   $('#qnewp').onclick=()=>confirmBox('Iniciar novo período?','Os questionários voltam a ficar pendentes em todas as lojas. As respostas do período atual continuam guardadas e podem ser vistas escolhendo o período no filtro.','Iniciar novo período',async()=>{const {error}=await S.sb.rpc('admin_new_period',{p_name:null});if(error)return toast(errMsg(error));S.qper=null;close();toast('Novo período iniciado');refresh()});
-  if(S.qtab==='res'){
-   $('#qper').onchange=e=>{S.qper=+e.target.value;S.qlim=100;refresh()};sel('#qff',v=>{S.qf.form=v;S.qlim=100});sel('#qfc',v=>{S.qf.coord=v;S.qlim=100});sel('#qfn',v=>{S.qf.net=v;S.qlim=100});sel('#qfu',v=>{S.qf.uf=v;S.qlim=100});deb('#qtq',v=>{S.qtq=v;S.qlim=100});$('#qmore')&&($('#qmore').onclick=()=>{S.qlim=(S.qlim||100)+200;render()});$('#qexpt').onclick=qExportTable;
-   $('#qexp').onclick=qExport;$('#qexpp')&&($('#qexpp').onclick=qExportPend);
-   $$('[data-rv]').forEach(b=>b.onclick=()=>{const r=S.allResp.find(x=>x.id===b.dataset.rv);if(!r)return;const p=S.people.find(x=>x.id===r.user_id);const fm=S.forms.find(x=>x.id===r.form_id);
-    modal(`<h2>${esc(fm?.name||r.form_id)}</h2><p class="small">${esc(r.store_snapshot?.name||'')} · ${esc(p?nameOf(p):'')} · ${esc(fmtD(r.updated_at))}</p><div class="scroll" style="margin-top:10px"><table class="stack"><tbody>${(r.answers||[]).map((a,i)=>`<tr><td>${i+1}. ${esc(a.t)}</td><td><b>${esc(showV(a))}</b></td></tr>`).join('')}</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Fechar</button></div>`);$('#cno').onclick=close})
-  }else{
+  {
    $('#qtpl').onclick=qTemplate;$('#qimp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)qImport(f)};
    $('#qexq').onclick=()=>xlsxSave('perguntas-questionarios.xlsx',[['Perguntas',[['Questionário','Ordem','Pergunta','Tipo','Opções','Obrigatória'],...S.forms.slice().sort((a,b)=>a.position-b.position).flatMap(fm=>qOf(fm.id).map(q=>[fm.name,q.position,q.text,QT[q.type]||q.type,(q.options||[]).join('; '),q.required?'Sim':'Não']))]]]);
    $('#qnewf').onclick=()=>{modal(`<h2>Novo questionário</h2><div class="form" style="margin-top:10px"><label class="full">Nome<input id="nf-n" placeholder="Ex.: Ruptura"></label></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="nf-ok">Criar</button></div>`);$('#cno').onclick=close;$('#nf-n').focus();
@@ -1106,7 +1108,7 @@ const bind={
     $('#rn-ok').onclick=async()=>{const n=$('#rn-n').value.trim();if(!n)return;const {error}=await S.sb.from('forms').update({name:n}).eq('id',fm.id);if(error)return toast(errMsg(error));close();toast('Questionário renomeado');refresh()}});
   }
  },
- painel(){sel('#dreg',v=>S.dreg=v);deb('#lrq',v=>S.lrq=v)},
+ painel(){sel('#dreg',v=>S.dreg=v);if(S.admin&&$('#ac-empty')){$('#ac-empty').onclick=emptyRoutesBox;$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()})}bindQRes();if(!S.qLoadedPer||Date.now()-(S.qAt||0)>120000)refresh()},
  rotas(){deb('#fq',v=>{S.f.q=v;S.more=250});deb('#fr',v=>S.f.rede=v);deb('#fc',v=>S.f.cidade=v);
   sel('#fg',v=>S.f.reg=v);sel('#fs',v=>S.f.sort=v);sel('#fv',v=>S.f.vagas=v);$('#fs')&&($('#fs').value=S.f.sort);
   $('#fx')&&($('#fx').onclick=()=>{S.f={q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'};render()});
