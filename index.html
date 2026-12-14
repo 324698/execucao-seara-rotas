@@ -206,6 +206,7 @@ ol.rank li{padding:6px 0;font-size:13px}.feed li{padding:6px 0;font-size:13px}
 .qtab{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:12px}.qtab table{min-width:1100px;border-collapse:separate;border-spacing:0}.qtab thead th{position:sticky;top:0;z-index:1;background:#fff7f1}.qtab td{white-space:nowrap;padding:7px 10px;font-size:12.5px}.qtab td:nth-child(5){white-space:normal;min-width:220px;max-width:300px}.qtab td.qv{white-space:normal;min-width:140px}.qtab th.qcol{min-width:160px;max-width:260px;white-space:normal;background:#fff1e7}.qtab td.qv{font-weight:600}.qtab td.qv.y{color:#17673d}.qtab td.qv.n{color:#b42318}
 @media(max-width:1100px){.qrow3{grid-template-columns:1fr 1fr}.qrow3>:first-child{grid-column:1/-1}.qf5{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:800px){.qgrid,.qsplit,.qsplit2,.qrow3{grid-template-columns:minmax(0,1fr)}.qstats.q4{grid-template-columns:1fr 1fr}.qf5{grid-template-columns:1fr 1fr}}
+.money{flex-wrap:wrap}.ndc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;background:#fff}.ndc:has(input:checked){border-color:#e8580c;background:#fff5ee}.ndc input{accent-color:#e8580c;width:18px;height:18px;margin:0}.money input:disabled{background:#f6f1ed;color:#b0a69e}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -709,7 +710,7 @@ const curPeriod=()=>S.periods.find(p=>p.id===S.config.period_id);
 const brl=n=>(+n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const numBR=n=>(+n).toLocaleString('pt-BR',{maximumFractionDigits:2});
 const parseNum=s=>{s=String(s??'').trim().replace(/R\$\s?/i,'').replace(/\s/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return isFinite(n)?n:NaN};
-const showV=(a)=>a.v==null?'—':Array.isArray(a.v)?a.v.join(', '):a.type==='preco'?brl(a.v):a.type==='numero'?numBR(a.v):String(a.v);
+const showV=(a)=>a.v==null?'—':Array.isArray(a.v)?a.v.join(', '):typeof a.v==='number'&&a.type==='preco'?brl(a.v):typeof a.v==='number'?numBR(a.v):String(a.v);
 const slug=s=>fold(s).replace(/[^a-z0-9]+/g,'');
 
 const storeQ=s=>{const fs=liveForms();if(!fs.length)return'';
@@ -723,8 +724,8 @@ function qForm(fid,sid){
  const prev=myResp(fid,sid);const pv=new Map((prev?.answers||[]).map(a=>[a.q,a.v]));
  const field=(q,i)=>{const id='qa-'+i,v=pv.get(q.id);const opts=Array.isArray(q.options)?q.options:[];let inp='';
   if(q.type==='sim_nao')inp=`<div class="seg">${['Sim','Não'].map(o=>`<label><input type="radio" name="${id}" value="${o}" ${v===o?'checked':''}><span>${o}</span></label>`).join('')}</div>`;
-  else if(q.type==='numero')inp=`<input id="${id}" inputmode="decimal" value="${v!=null?esc(String(v).replace('.',',')):''}" placeholder="Digite um número">`;
-  else if(q.type==='preco')inp=`<div class="money"><span>R$</span><input id="${id}" inputmode="decimal" value="${v!=null?esc((+v).toFixed(2).replace('.',',')):''}" placeholder="0,00"></div>`;
+  else if(q.type==='numero'||q.type==='preco'){const isN=typeof v==='number',nd=opts[0]||'',ndOn=nd&&typeof v==='string';
+   inp=`<div class="money">${q.type==='preco'?'<span>R$</span>':''}<input id="${id}" inputmode="decimal" value="${isN?esc(q.type==='preco'?v.toFixed(2).replace('.',','):String(v).replace('.',',')):''}" placeholder="${q.type==='preco'?'0,00':'Digite um número'}" ${ndOn?'disabled':''}>${nd?`<label class="ndc"><input type="checkbox" id="${id}-nd" ${ndOn?'checked':''}>${esc(nd)}</label>`:''}</div>`}
   else if(q.type==='texto')inp=`<textarea id="${id}" rows="2" placeholder="Escreva aqui">${esc(v||'')}</textarea>`;
   else if(q.type==='escolha')inp=`<div class="opts">${opts.map(o=>`<label><input type="radio" name="${id}" value="${esc(o)}" ${v===o?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>`;
   else inp=`<div class="opts">${opts.map(o=>`<label><input type="checkbox" name="${id}" value="${esc(o)}" ${(Array.isArray(v)?v:[]).includes(o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>`;
@@ -736,14 +737,16 @@ function qForm(fid,sid){
  <div class="qfoot"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="qsend">${prev?'Atualizar respostas':'Enviar respostas'}</button></div>`);
  $('#cno').onclick=close;
  $$('.qq input,.qq textarea').forEach(el=>el.addEventListener('input',()=>{const b=el.closest('.qq');b.classList.remove('bad');b.querySelector('.qerr').textContent=''}));
+ $$('.qq input[id$="-nd"]').forEach(c=>c.addEventListener('change',()=>{const inp=$('#'+c.id.slice(0,-3));inp.disabled=c.checked;if(c.checked)inp.value='';else inp.focus()}));
  $$('.qq input[type=radio],.qq input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{const b=el.closest('.qq');b.classList.remove('bad');b.querySelector('.qerr').textContent=''}));
  $('#qsend').onclick=async()=>{const answers=[];let bad=null,nbad=0;
   qs.forEach((q,i)=>{const id='qa-'+i,box=$(`.qq[data-i="${i}"]`);let v=null,err='';
    if(q.type==='sim_nao'||q.type==='escolha')v=$(`input[name="${id}"]:checked`)?.value??null;
    else if(q.type==='multipla'){v=$$(`input[name="${id}"]:checked`).map(x=>x.value);if(!v.length)v=null}
    else if(q.type==='texto')v=$('#'+id).value.trim()||null;
+   else if($('#'+id+'-nd')?.checked)v=(q.options||[])[0];
    else{const raw=$('#'+id).value;const n=parseNum(raw);if(raw.trim()&&(isNaN(n)||n<0))err='Digite um valor válido (ex.: 12,90).';v=raw.trim()&&!err?n:null}
-   if(!err&&v==null&&q.required)err='Pergunta obrigatória.';
+   if(!err&&v==null&&q.required)err=(q.options||[]).length&&(q.type==='preco'||q.type==='numero')?`Informe o valor ou marque “${q.options[0]}”.`:'Pergunta obrigatória.';
    box.classList.toggle('bad',!!err);box.querySelector('.qerr').textContent=err;if(err){nbad++;if(!bad)bad=box}
    answers.push({q:q.id,v})});
   if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(nbad===1?'Falta responder 1 pergunta.':`Faltam ${nbad} perguntas.`);return}
@@ -807,7 +810,8 @@ function qQuestionCards(form,resp,coordOf){
    const med=vs.length%2?vs[(vs.length-1)/2]:(vs[vs.length/2-1]+vs[vs.length/2])/2;
    const byNet=[...groupBy(ns,z=>net(z.x))].map(([l,a])=>({l,v:avg(a.map(z=>z.v)),n:a.length})).sort((a,b)=>b.n-a.n).slice(0,12).sort((a,b)=>b.v-a.v);
    const byUf=[...groupBy(ns,z=>(z.x.r.store_snapshot?.state||'—').toUpperCase())].map(([l,a])=>({l,v:avg(a.map(z=>z.v)),n:a.length})).sort((a,b)=>b.v-a.v);
-   body=`<div class="qstats q4"><div><span>Média</span><b>${fm(avg(vs))}</b></div><div><span>Mediana</span><b>${fm(med)}</b></div><div><span>Mínimo</span><b>${fm(vs[0])}</b></div><div><span>Máximo</span><b>${fm(vs[vs.length-1])}</b></div></div>
+   const ndN=rows.length-ns.length;if(!vs.length){body=`<p class="small">Todas as ${rows.length} respostas marcaram “Não disponível”.</p>`}else
+   body=`${ndN?`<div class="note" style="margin-bottom:8px"><b>${ndN}</b> loja${ndN===1?'':'s'} (${pct(ndN,rows.length)}%) marcaram “Não disponível”. Média, mediana e gráficos consideram só os ${vs.length} preços informados.</div>`:''}<div class="qstats q4"><div><span>Média</span><b>${fm(avg(vs))}</b></div><div><span>Mediana</span><b>${fm(med)}</b></div><div><span>Mínimo</span><b>${fm(vs[0])}</b></div><div><span>Máximo</span><b>${fm(vs[vs.length-1])}</b></div></div>
    <div class="qsplit2"><div><h4>${o.type==='preco'?'Preço médio':'Média'} por rede <span class="small">(redes com mais respostas · nº de lojas à direita)</span></h4>${hbars(byNet,fm)}</div><div><h4>${o.type==='preco'?'Preço médio':'Média'} por UF</h4>${hbars(byUf.slice(0,12),fm)}</div></div>`}
   else if(o.type==='escolha'||o.type==='multipla'){const c=new Map();rows.forEach(x=>(Array.isArray(x.a.v)?x.a.v:[x.a.v]).forEach(k=>c.set(k,(c.get(k)||0)+1)));
    const items=[...c.entries()].sort((a,b)=>b[1]-a[1]);
@@ -887,10 +891,11 @@ function qEdit(fid,qid){
  <label>Tipo de resposta<select id="qe-ty">${Object.entries(QT).map(([k,l])=>`<option value="${k}" ${k===q.type?'selected':''}>${l}</option>`).join('')}</select></label>
  <label>Ordem<input id="qe-p" type="number" min="1" value="${+q.position||1}"></label>
  <label class="full" id="qe-ow">Opções (uma por linha)<textarea id="qe-o" rows="4">${esc((q.options||[]).join('\n'))}</textarea></label>
+ <label class="chk full" id="qe-ndw"><input type="checkbox" id="qe-nd" ${['numero','preco'].includes(q.type)&&(q.options||[]).length?'checked':''}>Permitir marcar “Não disponível”</label>
  <label class="chk full"><input type="checkbox" id="qe-r" ${q.required?'checked':''}>Resposta obrigatória</label></div>
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="ghost" id="cno">Cancelar</button><button class="btn" id="qe-ok">Salvar</button></div>`);
- const tg=()=>$('#qe-ow').style.display=['escolha','multipla'].includes($('#qe-ty').value)?'':'none';$('#qe-ty').onchange=tg;tg();$('#cno').onclick=close;
- $('#qe-ok').onclick=async()=>{const text=$('#qe-t').value.trim(),type=$('#qe-ty').value;const options=['escolha','multipla'].includes(type)?[...new Set($('#qe-o').value.split('\n').map(x=>x.trim()).filter(Boolean))]:[];
+ const tg=()=>{$('#qe-ow').style.display=['escolha','multipla'].includes($('#qe-ty').value)?'':'none';$('#qe-ndw').style.display=['numero','preco'].includes($('#qe-ty').value)?'':'none'};$('#qe-ty').onchange=tg;tg();$('#cno').onclick=close;
+ $('#qe-ok').onclick=async()=>{const text=$('#qe-t').value.trim(),type=$('#qe-ty').value;const options=['escolha','multipla'].includes(type)?[...new Set($('#qe-o').value.split('\n').map(x=>x.trim()).filter(Boolean))]:['numero','preco'].includes(type)&&$('#qe-nd').checked?['Não disponível']:[];
   if(!text)return toast('Escreva a pergunta.');if(['escolha','multipla'].includes(type)&&options.length<2)return toast('Coloque pelo menos 2 opções.');
   const row={text,type,options,required:$('#qe-r').checked,position:parseInt($('#qe-p').value,10)||1};
   const {error}=qid?await S.sb.from('questions').update(row).eq('id',qid):await S.sb.from('questions').insert({...row,form_id:fid});
@@ -910,7 +915,7 @@ async function qImport(file){
    if(!type){errs.push(`Linha ${hi+k+2}: tipo "${v(ix.type)}" não reconhecido`);return}
    if(['escolha','multipla'].includes(type)&&opts.length<2){errs.push(`Linha ${hi+k+2}: "${text.slice(0,40)}" precisa de 2 ou mais opções`);return}
    const rq=fold(v(ix.req));const key=slug(form);if(!g.has(key))g.set(key,{name:form,qs:[]});const o=g.get(key);
-   o.qs.push({position:parseInt(v(ix.pos),10)||o.qs.length+1,text,type,options:['escolha','multipla'].includes(type)?opts:[],required:!(rq==='nao'||rq==='n'||rq==='false'||rq==='0')})});
+   o.qs.push({position:parseInt(v(ix.pos),10)||o.qs.length+1,text,type,options:['escolha','multipla'].includes(type)?opts:['numero','preco'].includes(type)&&opts.length?[opts[0]]:[],required:!(rq==='nao'||rq==='n'||rq==='false'||rq==='0')})});
   if(!g.size)throw new Error('Nenhuma pergunta encontrada na planilha.');
   const ex=new Map(S.forms.map(f=>[slug(f.name),f]));
   modal(`<h2>Importar perguntas</h2><p class="small">Confira antes de confirmar. As perguntas atuais destes questionários serão substituídas.</p>
