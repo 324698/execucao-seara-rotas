@@ -191,6 +191,21 @@ ol.rank li{padding:6px 0;font-size:13px}.feed li{padding:6px 0;font-size:13px}
 .qstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.qstats div{background:var(--soft);border-radius:10px;padding:8px 10px}.qstats span{display:block;font-size:11.5px;color:var(--mute)}.qstats b{font-size:17px}
 .qtxt{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
 @media(max-width:600px){.seg label{padding:12px}.qsum{grid-template-columns:minmax(0,1fr)}}
+.qf5{grid-template-columns:1.2fr 1.2fr 1fr 1fr .6fr}
+.qrow3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:10px}.qrow3 h3,.qcard h4{margin:0 0 8px}.qcard h4{font-size:13px;color:var(--mute)}
+.qsec{margin:16px 0 8px;font-size:17px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qcard.wide{grid-column:1/-1}
+.qsplit{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.qsplit2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:12px}
+.qstats.q4{grid-template-columns:repeat(4,1fr)}
+.donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.donut svg{width:150px;height:150px;flex:none}.donut .dv{font-size:26px;font-weight:800;fill:#2a2522}.donut .dl{font-size:12px;fill:#7c726b}
+.leg{display:grid;gap:6px;font-size:13px;min-width:140px}.leg div{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center}.leg i{width:12px;height:12px;border-radius:3px;display:block}.leg em{font-style:normal;color:var(--mute);font-size:12px}
+.colc{width:100%;height:auto;display:block}.colc .cv{font-size:12px;font-weight:700;fill:#2a2522}.colc .cl{font-size:11px;fill:#7c726b}
+.hb{display:grid;gap:7px}.hbr{display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:12.5px}.hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht{height:12px;background:#f4ece6;border-radius:6px;overflow:hidden;display:flex}.hf{display:block;height:100%;background:linear-gradient(90deg,#e8580c,#f7941d)}.hf.ok{background:#1f9d5b}.hf.low{background:#e8857d}.hf.or{background:linear-gradient(90deg,#e8580c,#f7941d)}.ht.yn .hf{border-radius:0}
+.hbr b{font-size:12.5px;white-space:nowrap}.hbr em{font-style:normal;color:var(--mute);font-size:11.5px;min-width:26px;text-align:right}
+.qtab{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:12px}.qtab table{min-width:1100px;border-collapse:separate;border-spacing:0}.qtab thead th{position:sticky;top:0;z-index:1;background:#fff7f1}.qtab td{white-space:nowrap;padding:7px 10px;font-size:12.5px}.qtab td:nth-child(5){white-space:normal;min-width:220px;max-width:300px}.qtab td.qv{white-space:normal;min-width:140px}.qtab th.qcol{min-width:160px;max-width:260px;white-space:normal;background:#fff1e7}.qtab td.qv{font-weight:600}.qtab td.qv.y{color:#17673d}.qtab td.qv.n{color:#b42318}
+@media(max-width:1100px){.qrow3{grid-template-columns:1fr 1fr}.qrow3>:first-child{grid-column:1/-1}.qf5{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:800px){.qgrid,.qsplit,.qsplit2,.qrow3{grid-template-columns:minmax(0,1fr)}.qstats.q4{grid-template-columns:1fr 1fr}.qf5{grid-template-columns:1fr 1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -739,52 +754,119 @@ function qForm(fid,sid){
 }
 
 /* ---------- gestor: resultados e perguntas ---------- */
+/* ---------- gestor: painel de resultados ---------- */
+const QC=['#e8580c','#1f9d5b','#f7941d','#d63a2f','#e0a100','#3b82f6','#8b5cf6','#7c726b','#0ea5a4','#c2410c'];
+const respDay=r=>{const d=new Date(r.updated_at);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+const respKey=r=>{const d=new Date(r.updated_at);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function donut(parts,center){const ps=parts.filter(p=>p.v>0);const tot=parts.reduce((a,p)=>a+p.v,0);const r=58,cx=75,cy=75,C=2*Math.PI*r;let off=0;
+ const segs=ps.map(p=>{const len=p.v/tot*C;const s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=len;return s}).join('');
+ const main=center||parts[0];
+ return `<div class="donut"><svg viewBox="0 0 150 150"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1e8e1" stroke-width="22"/>${tot?segs:''}<text x="75" y="76" text-anchor="middle" class="dv">${tot?pct(main.v,tot)+'%':'—'}</text><text x="75" y="96" text-anchor="middle" class="dl">${esc(main.l.length>14?main.l.slice(0,13)+'…':main.l)}</text></svg>
+ <div class="leg">${parts.map(p=>`<div><i style="background:${p.c}"></i><span>${esc(p.l)}</span><b>${p.v}</b><em>${pct(p.v,tot)}%</em></div>`).join('')}</div></div>`}
+function colChart(items,fmt=String){if(!items.length)return'<p class="small">Sem dados.</p>';
+ const W=640,H=200,pb=30,pt=22,n=items.length,gap=(W-16)/n,bw=Math.max(8,Math.min(48,gap*.62)),mx=Math.max(...items.map(i=>i.v))||1;const lbEvery=Math.ceil(n/16);
+ return `<svg viewBox="0 0 ${W} ${H}" class="colc"><defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#e8580c"/></linearGradient></defs>
+ <line x1="8" y1="${H-pb}" x2="${W-8}" y2="${H-pb}" stroke="#efe6df"/>${items.map((it,i)=>{const h=Math.max(2,(H-pb-pt)*it.v/mx),x=8+gap*i+(gap-bw)/2,y=H-pb-h;
+  return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="url(#gq)"><title>${esc(it.l)}: ${esc(fmt(it.v))}</title></rect>${n<=24?`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" class="cv">${esc(fmt(it.v))}</text>`:''}${i%lbEvery===0?`<text x="${x+bw/2}" y="${H-pb+16}" text-anchor="middle" class="cl">${esc(it.l)}</text>`:''}`}).join('')}</svg>`}
+function hbars(items,fmt=String,cls=''){if(!items.length)return'<p class="small">Sem dados.</p>';const mx=Math.max(...items.map(i=>i.v))||1;
+ return `<div class="hb">${items.map(it=>`<div class="hbr"><span class="hl" title="${esc(it.l)}">${esc(it.l)}</span><span class="ht"><span class="hf ${cls}" style="width:${Math.max(2,it.v/mx*100)}%"></span></span><b>${esc(fmt(it.v))}</b>${it.n!=null?`<em>${it.n}</em>`:''}</div>`).join('')}</div>`}
+function yesBars(groups){if(!groups.length)return'<p class="small">Sem dados.</p>';
+ return `<div class="hb">${groups.map(g=>{const p=pct(g.y,g.n);return `<div class="hbr"><span class="hl" title="${esc(g.l)}">${esc(g.l)}</span><span class="ht yn"><span class="hf ok" style="width:${p}%"></span><span class="hf low" style="width:${100-p}%"></span></span><b>${p}% Sim</b><em>${g.n}</em></div>`}).join('')}</div>`}
+const groupBy=(arr,k)=>{const m=new Map();arr.forEach(x=>{const key=k(x)||'—';if(!m.has(key))m.set(key,[]);m.get(key).push(x)});return m};
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+
 function qScope(){
  const {rs,ids,rmap}=model();const f=S.qf;const isCur=S.qper===S.config.period_id;
  const forms=S.forms.slice().sort((a,b)=>a.position-b.position);
- const inCoord=rid=>!f.coord||rmap.get(rid)?.regional===f.coord;
- const resp=S.allResp.filter(r=>(!f.form||r.form_id===f.form)&&inCoord(r.route_id));
- let exp=[],done=new Set(resp.map(r=>r.form_id+'|'+r.store_id+'|'+r.user_id));
- if(isCur){const fs=liveForms().filter(x=>!f.form||x.id===f.form);
-  for(const p of S.people){if(!ids.has(p.route_id)||!inCoord(p.route_id))continue;const r=rmap.get(p.route_id);
-   for(const s of r.stores)for(const fm of fs)exp.push({p,r,s,fm,ok:done.has(fm.id+'|'+s.id+'|'+p.id)})}}
- return {rs,rmap,forms,resp,exp,isCur};
+ const coordOf=rid=>rmap.get(rid)?.regional||'';
+ const okR=r=>(!f.coord||coordOf(r.route_id)===f.coord)&&(!f.net||(r.store_snapshot?.network||'')===f.net)&&(!f.uf||(r.store_snapshot?.state||'').toUpperCase()===f.uf);
+ const allR=S.allResp.filter(okR);
+ if(!f.form||!forms.some(x=>x.id===f.form))f.form=(forms.find(x=>allR.some(r=>r.form_id===x.id))||liveForms()[0]||forms[0])?.id||'';
+ const resp=allR.filter(r=>r.form_id===f.form);
+ const done=new Set(S.allResp.map(r=>r.form_id+'|'+r.store_id+'|'+r.user_id));let exp=[];
+ if(isCur){const fs=liveForms();
+  for(const p of S.people){if(!ids.has(p.route_id))continue;const r=rmap.get(p.route_id);if(f.coord&&r.regional!==f.coord)continue;
+   for(const s of r.stores){if(f.net&&(s.network||'')!==f.net)continue;if(f.uf&&(s.state||'').toUpperCase()!==f.uf)continue;
+    for(const fm of fs)exp.push({p,r,s,fm,ok:done.has(fm.id+'|'+s.id+'|'+p.id)})}}}
+ return {rs,rmap,forms,allR,resp,exp,isCur,coordOf};
 }
-function qSummary(form,resp){
- const qs=qOf(form.id);const byQ=new Map();
- for(const r of resp)for(const a of (r.answers||[])){if(!byQ.has(a.q))byQ.set(a.q,{t:a.t,type:a.type,pos:a.pos??999,vals:[]});byQ.get(a.q).vals.push(a.v)}
- const order=[...byQ.entries()].sort((a,b)=>{const ia=qs.findIndex(q=>q.id===a[0]),ib=qs.findIndex(q=>q.id===b[0]);return (ia<0?999+a[1].pos:ia)-(ib<0?999+b[1].pos:ib)});
- if(!order.length)return '<div class="empty">Nenhuma resposta deste questionário com os filtros escolhidos.</div>';
- return `<div class="qsum">${order.map(([qid,o],i)=>{const vals=o.vals.filter(v=>v!=null&&!(Array.isArray(v)&&!v.length));let body='';
-  if(o.type==='sim_nao'){const y=vals.filter(v=>v==='Sim').length,n=vals.length;body=bar('Sim',pct(y,n),`${y} (${pct(y,n)}%)`,'','ok')+bar('Não',pct(n-y,n),`${n-y} (${pct(n-y,n)}%)`,'','low')}
-  else if(o.type==='numero'||o.type==='preco'){const ns=vals.map(Number).filter(x=>isFinite(x));const fm=o.type==='preco'?brl:numBR;
-   if(ns.length){const avg=ns.reduce((a,b)=>a+b,0)/ns.length,sorted=ns.slice().sort((a,b)=>a-b),med=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
-    body=`<div class="qstats"><div><span>Média</span><b>${fm(avg)}</b></div><div><span>Mediana</span><b>${fm(med)}</b></div><div><span>Mínimo</span><b>${fm(sorted[0])}</b></div><div><span>Máximo</span><b>${fm(sorted[sorted.length-1])}</b></div></div>`}}
-  else if(o.type==='escolha'||o.type==='multipla'){const c=new Map();vals.forEach(v=>(Array.isArray(v)?v:[v]).forEach(x=>c.set(x,(c.get(x)||0)+1)));const n=vals.length;
-   body=[...c.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>bar(k,pct(v,n),`${v} (${pct(v,n)}%)`,'','mid')).join('')}
-  else body=`<ul class="qtxt">${vals.slice(0,6).map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${vals.length>6?`<p class="small">+${vals.length-6} respostas no Excel</p>`:''}`;
-  return `<div class="card"><div class="qst"><b>${i+1}. ${esc(o.t)}</b><span class="small">${esc(QT[o.type]||o.type)} · ${vals.length} resp.</span></div>${body||'<p class="small">Sem respostas.</p>'}</div>`}).join('')}</div>`;
+function qCols(form,resp){const qs=qOf(form?.id);const cols=new Map();
+ qs.forEach((q,i)=>cols.set(q.id,{t:q.text,type:q.type,pos:i}));
+ resp.forEach(r=>(r.answers||[]).forEach(a=>{if(!cols.has(a.q))cols.set(a.q,{t:a.t,type:a.type,pos:900+(a.pos??0)})}));
+ return [...cols.entries()].sort((a,b)=>a[1].pos-b[1].pos)}
+function qQuestionCards(form,resp,coordOf){
+ const cols=qCols(form,resp);if(!resp.length)return'<div class="empty">Nenhuma resposta deste questionário com os filtros escolhidos.</div>';
+ return `<div class="qgrid">${cols.map(([qid,o],i)=>{const rows=resp.map(r=>({r,a:(r.answers||[]).find(a=>a.q===qid)})).filter(x=>x.a&&x.a.v!=null&&!(Array.isArray(x.a.v)&&!x.a.v.length));
+  const net=x=>x.r.store_snapshot?.network||'—';let body='',wide=false;
+  if(!rows.length)body='<p class="small">Sem respostas.</p>';
+  else if(o.type==='sim_nao'){const y=rows.filter(x=>x.a.v==='Sim').length;wide=true;
+   const g=[...groupBy(rows,net)].map(([l,a])=>({l,n:a.length,y:a.filter(x=>x.a.v==='Sim').length})).sort((a,b)=>b.n-a.n).slice(0,8);
+   const gc=[...groupBy(rows,x=>coordOf(x.r.route_id))].map(([l,a])=>({l,n:a.length,y:a.filter(x=>x.a.v==='Sim').length})).sort((a,b)=>pct(a.y,a.n)-pct(b.y,b.n));
+   body=`<div class="qsplit">${donut([{l:'Sim',v:y,c:'#1f9d5b'},{l:'Não',v:rows.length-y,c:'#d63a2f'}])}<div><h4>% Sim por rede</h4>${yesBars(g)}<h4 style="margin-top:12px">% Sim por coordenador</h4>${yesBars(gc)}</div></div>`}
+  else if(o.type==='numero'||o.type==='preco'){wide=true;const fm=o.type==='preco'?brl:numBR;const ns=rows.map(x=>({x,v:Number(x.a.v)})).filter(z=>isFinite(z.v));const vs=ns.map(z=>z.v).sort((a,b)=>a-b);
+   const med=vs.length%2?vs[(vs.length-1)/2]:(vs[vs.length/2-1]+vs[vs.length/2])/2;
+   const byNet=[...groupBy(ns,z=>net(z.x))].map(([l,a])=>({l,v:avg(a.map(z=>z.v)),n:a.length})).sort((a,b)=>b.n-a.n).slice(0,12).sort((a,b)=>b.v-a.v);
+   const byUf=[...groupBy(ns,z=>(z.x.r.store_snapshot?.state||'—').toUpperCase())].map(([l,a])=>({l,v:avg(a.map(z=>z.v)),n:a.length})).sort((a,b)=>b.v-a.v);
+   body=`<div class="qstats q4"><div><span>Média</span><b>${fm(avg(vs))}</b></div><div><span>Mediana</span><b>${fm(med)}</b></div><div><span>Mínimo</span><b>${fm(vs[0])}</b></div><div><span>Máximo</span><b>${fm(vs[vs.length-1])}</b></div></div>
+   <div class="qsplit2"><div><h4>${o.type==='preco'?'Preço médio':'Média'} por rede <span class="small">(redes com mais respostas · nº de lojas à direita)</span></h4>${hbars(byNet,fm)}</div><div><h4>${o.type==='preco'?'Preço médio':'Média'} por UF</h4>${hbars(byUf.slice(0,12),fm)}</div></div>`}
+  else if(o.type==='escolha'||o.type==='multipla'){const c=new Map();rows.forEach(x=>(Array.isArray(x.a.v)?x.a.v:[x.a.v]).forEach(k=>c.set(k,(c.get(k)||0)+1)));
+   const items=[...c.entries()].sort((a,b)=>b[1]-a[1]);
+   if(o.type==='escolha'&&items.length<=6)body=donut(items.map(([l,v],k)=>({l,v,c:QC[k%QC.length]})));
+   else body=`${hbars(items.map(([l,v])=>({l,v})),v=>`${v} (${pct(v,rows.length)}%)`,'or')}${o.type==='multipla'?'<p class="small" style="margin-top:6px">% sobre as respostas; cada pessoa pode marcar mais de uma opção.</p>':''}`}
+  else body=`<ul class="qtxt">${rows.slice(0,8).map(x=>`<li>${esc(x.a.v)} <span class="small">· ${esc(x.r.store_snapshot?.name||'')}</span></li>`).join('')}</ul>${rows.length>8?`<p class="small">+${rows.length-8} na tabela abaixo</p>`:''}`;
+  return `<div class="card qcard ${wide?'wide':''}"><div class="qst"><b>${i+1}. ${esc(o.t)}</b><span class="small">${esc(QT[o.type]||o.type)} · ${rows.length} respostas</span></div>${body}</div>`}).join('')}</div>`;
+}
+function qTableRows(form,resp,coordOf){const cols=qCols(form,resp);const pmap=new Map(S.people.map(p=>[p.id,p]));
+ const head=['Data','Pessoa','Coordenador','Rota','Loja','Rede','Cidade','UF',...cols.map(([,o])=>o.t)];
+ const rows=resp.map(r=>{const p=pmap.get(r.user_id),am=new Map((r.answers||[]).map(a=>[a.q,a]));const sn=r.store_snapshot||{};
+  return {r,cells:[fmtD(r.updated_at),p?nameOf(p):'',coordOf(r.route_id),r.route_id||'',sn.name||'',sn.network||'',sn.city||'',(sn.state||'').toUpperCase(),...cols.map(([qid])=>{const a=am.get(qid);return a?a:null})]}});
+ return {cols,head,rows};
 }
 function qRes(){
- const {rs,rmap,forms,resp,exp,isCur}=qScope();const f=S.qf;
- const coords=uniq(rs.map(r=>r.regional));const pmap=new Map(S.people.map(p=>[p.id,p]));
- const ok=exp.filter(e=>e.ok).length,pc=pct(ok,exp.length);
- const sForm=f.form?forms.find(x=>x.id===f.form):(forms.find(x=>resp.some(r=>r.form_id===x.id))||forms[0]);
- const byForm=liveForms().filter(x=>!f.form||x.id===f.form).map(fm=>{const e=exp.filter(x=>x.fm.id===fm.id);const k=e.filter(x=>x.ok).length;return bar(fm.name,pct(k,e.length),`${k}/${e.length}`)}).join('');
- const byCoord=uniq(exp.map(e=>e.r.regional)).map(c=>{const e=exp.filter(x=>x.r.regional===c);const k=e.filter(x=>x.ok).length;return{c,k,n:e.length,p:pct(k,e.length)}}).sort((a,b)=>a.p-b.p).map(o=>bar(o.c,o.p,`${o.k}/${o.n}`)).join('');
- const pend=exp.filter(e=>!e.ok);
- return `<div class="filters" style="grid-template-columns:1.3fr 1fr 1.3fr"><label>Período<select id="qper">${S.periods.slice().reverse().map(p=>`<option value="${p.id}" ${p.id===S.qper?'selected':''}>${esc(p.name)}${p.id===S.config.period_id?' (atual)':''}</option>`).join('')}</select></label>
- <label>Questionário<select id="qff"><option value="">Todos</option>${forms.map(x=>`<option value="${esc(x.id)}" ${x.id===f.form?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
- <label>Coordenador<select id="qfc"><option value="">Todos</option>${coords.map(c=>`<option ${c===f.coord?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
- <section class="grid pkp" style="margin:10px 0">${kpi('Respostas enviadas',resp.length,'no período')}${kpi('Lojas respondidas',new Set(resp.map(r=>r.store_id)).size,'com pelo menos 1 resposta')}${kpi('Pessoas que responderam',new Set(resp.map(r=>r.user_id)).size,'')}
- ${isCur?kpi('Conclusão',pc+'%',`${ok} de ${exp.length} questionários esperados`,pc<(+S.config.low||70)?'alert':''):kpi('Período encerrado','—','a conclusão é medida só no período atual')}</section>
- ${isCur&&exp.length?`<section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px"><div class="card"><h3>Conclusão por questionário</h3>${byForm||'<p class="small">—</p>'}</div><div class="card"><h3>Conclusão por coordenador</h3>${byCoord||'<p class="small">—</p>'}</div></section>`:''}
- ${isCur&&!exp.length?`<div class="note" style="margin-bottom:10px">${liveForms().length?'Ninguém está alocado em rota agora, então não há questionários pendentes.':'Cadastre as perguntas na aba Perguntas para liberar os questionários nas lojas.'}</div>`:''}
- <section class="card" style="margin-bottom:10px"><div class="qhead"><h3>Resultados por pergunta${sForm?': '+esc(sForm.name):''}</h3>${!f.form&&forms.length>1?'<span class="small">Escolha um questionário no filtro para ver outro.</span>':''}</div>${sForm?qSummary(sForm,resp.filter(r=>r.form_id===sForm.id)):''}</section>
- <section class="card"><div class="qhead"><h3>Respostas recebidas (${resp.length})</h3><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="qexp">Exportar respostas (Excel)</button>${isCur?`<button class="ghost" id="qexpp">Exportar pendências (${pend.length})</button>`:''}</span></div>
- ${resp.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Pessoa</th><th>Rota</th><th>Loja</th><th>Questionário</th><th></th></tr></thead><tbody>${resp.slice(0,300).map(r=>{const p=pmap.get(r.user_id),ro=rmap.get(r.route_id),fm=forms.find(x=>x.id===r.form_id);
-  return `<tr><td>${esc(fmtD(r.updated_at))}</td><td>${esc(p?nameOf(p):'—')}</td><td>${ro?esc(routeLabel(ro)):esc(r.route_id||'—')}</td><td>${esc(r.store_snapshot?.name||'')}<div class="small">${esc(r.store_snapshot?.city||'')}</div></td><td>${esc(fm?.name||r.form_id)}</td><td><button class="ghost" data-rv="${esc(r.id)}">Ver</button></td></tr>`}).join('')}</tbody></table></div>${resp.length>300?'<p class="small">Mostrando as 300 mais recentes. O Excel traz todas.</p>':''}`:'<div class="empty">Nenhuma resposta ainda.</div>'}</section>`;
+ const {rs,rmap,forms,allR,resp,exp,isCur,coordOf}=qScope();const f=S.qf;const form=forms.find(x=>x.id===f.form);
+ const coords=uniq(rs.map(r=>r.regional)),nets=uniq(S.allResp.map(r=>r.store_snapshot?.network)),ufs=uniq(S.allResp.map(r=>(r.store_snapshot?.state||'').toUpperCase()));
+ const expF=exp.filter(e=>e.fm.id===f.form),ok=expF.filter(e=>e.ok).length,pc=pct(ok,expF.length);
+ const days=[...groupBy(resp,respKey)].sort((a,b)=>a[0]-b[0]).map(([k,a])=>({l:respDay(a[0]),v:a.length}));
+ const byCoord=uniq(expF.map(e=>e.r.regional)).map(c=>{const e=expF.filter(x=>x.r.regional===c);const k=e.filter(x=>x.ok).length;return{l:c,v:pct(k,e.length),n:`${k}/${e.length}`}}).sort((a,b)=>b.v-a.v);
+ const byNet=[...groupBy(resp,r=>r.store_snapshot?.network)].map(([l,a])=>({l,v:a.length})).sort((a,b)=>b.v-a.v).slice(0,10);
+ const byForm=forms.map(fm=>({l:fm.name,v:allR.filter(r=>r.form_id===fm.id).length}));
+ const T=qTableRows(form,resp,coordOf);const q=fold(S.qtq||'');
+ const tRows=T.rows.filter(x=>!q||fold(x.cells.map(c=>c&&c.q!==undefined?showV(c):c).join(' ')).includes(q));const lim=S.qlim||100;/*tabela*/
+ const fopt=(id,label,list,val)=>`<label>${label}<select id="${id}"><option value="">Todos</option>${list.map(c=>`<option ${c===val?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`;
+ return `<div class="filters qf5"><label>Período<select id="qper">${S.periods.slice().reverse().map(p=>`<option value="${p.id}" ${p.id===S.qper?'selected':''}>${esc(p.name)}${p.id===S.config.period_id?' (atual)':''}</option>`).join('')}</select></label>
+ <label>Questionário<select id="qff">${forms.map(x=>`<option value="${esc(x.id)}" ${x.id===f.form?'selected':''}>${esc(x.name)} (${allR.filter(r=>r.form_id===x.id).length})</option>`).join('')}</select></label>
+ ${fopt('qfc','Coordenador',coords,f.coord)}${fopt('qfn','Rede',nets,f.net)}${fopt('qfu','UF',ufs,f.uf)}</div>
+ <section class="grid pkp" style="margin:10px 0">${kpi('Respostas',resp.length,form?esc(form.name):'')}${kpi('Lojas respondidas',new Set(resp.map(r=>r.store_id)).size,'com pelo menos 1 resposta')}${kpi('Pessoas que responderam',new Set(resp.map(r=>r.user_id)).size,`${new Set(resp.map(r=>r.store_snapshot?.network)).size} redes · ${new Set(resp.map(r=>r.store_snapshot?.city)).size} cidades`)}
+ ${isCur?kpi('Conclusão',pc+'%',`${ok} de ${expF.length} esperados`,pc<(+S.config.low||70)?'alert':''):kpi('Período encerrado','—','conclusão só no período atual')}</section>
+ <section class="qrow3"><div class="card"><h3>Respostas por dia</h3>${colChart(days)}</div>
+ <div class="card"><h3>${isCur?'Conclusão por coordenador':'Respostas por questionário'}</h3>${isCur&&byCoord.length?hbars(byCoord.map(o=>({l:o.l,v:o.v,n:o.n})),v=>v+'%'):hbars(byForm)}</div>
+ <div class="card"><h3>Respostas por rede</h3>${hbars(byNet,String,'or')}</div></section>
+ ${isCur&&!expF.length?`<div class="note" style="margin:10px 0">${liveForms().length?'Ninguém está alocado em rota agora, então não há questionários pendentes.':'Cadastre as perguntas na aba Perguntas para liberar os questionários nas lojas.'}</div>`:''}
+ <h3 class="qsec">Resultados por pergunta · ${esc(form?.name||'')}</h3>${form?qQuestionCards(form,resp,coordOf):''}
+ <section class="card" style="margin-top:12px"><div class="qhead"><h3>Base completa · ${esc(form?.name||'')} (${tRows.length})</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="qtq" value="${esc(S.qtq||'')}" placeholder="Buscar pessoa, loja, rede, resposta…" style="min-width:240px"><button class="btn" id="qexpt">Exportar esta tabela</button><button class="ghost" id="qexp">Exportar todos os questionários</button>${isCur?`<button class="ghost" id="qexpp">Exportar pendências (${exp.filter(e=>!e.ok).length})</button>`:''}</span></div>
+ ${tRows.length?`<div class="scroll qtab"><table><thead><tr>${T.head.map((h,i)=>`<th class="${i>=8?'qcol':''}">${esc(h)}</th>`).join('')}<th></th></tr></thead><tbody>${tRows.slice(0,lim).map(x=>`<tr>${x.cells.map((c,i)=>i<8?`<td>${esc(c)}</td>`:`<td class="qv ${c&&c.v==='Sim'?'y':c&&c.v==='Não'?'n':''}">${esc(c?showV(c):'')}</td>`).join('')}<td><button class="ghost" data-rv="${esc(x.r.id)}">Ver</button></td></tr>`).join('')}</tbody></table></div>
+ ${tRows.length>lim?`<div style="text-align:center;margin-top:10px"><button class="ghost" id="qmore">Mostrar mais (${tRows.length-lim} restantes)</button></div>`:''}`:'<div class="empty">Nenhuma resposta com esses filtros.</div>'}</section>`;
 }
+function qExportTable(){
+ const {forms,resp,coordOf}=qScope();const form=forms.find(x=>x.id===S.qf.form);const T=qTableRows(form,resp,coordOf);const q=fold(S.qtq||'');
+ const rows=T.rows.filter(x=>!q||fold(x.cells.map(c=>c&&c.q!==undefined?showV(c):c).join(' ')).includes(q));
+ if(!rows.length)return toast('Nenhuma linha para exportar.');
+ const val=c=>c==null?'':c.q!==undefined?(c.v==null?'':Array.isArray(c.v)?c.v.join('; '):c.v):c;
+ const per=S.periods.find(p=>p.id===S.qper);
+ xlsxSave(`${slug(form?.name||'questionario')}-${slug(per?.name||'periodo')}.xlsx`,[[(form?.name||'Respostas').slice(0,31),[T.head,...rows.map(x=>x.cells.map(val))]]]);
+}
+function qExport(){
+ const {rmap,forms,allR,coordOf}=qScope();const per=S.periods.find(p=>p.id===S.qper);
+ const sheets=forms.filter(fm=>allR.some(r=>r.form_id===fm.id)).map(fm=>{const T=qTableRows(fm,allR.filter(r=>r.form_id===fm.id),coordOf);
+  return [fm.name.slice(0,31),[T.head,...T.rows.map(x=>x.cells.map(c=>c==null?'':c.q!==undefined?(c.v==null?'':Array.isArray(c.v)?c.v.join('; '):c.v):c))]]});
+ if(!sheets.length)return toast('Nenhuma resposta para exportar.');
+ xlsxSave(`respostas-questionarios-${slug(per?.name||'periodo')}.xlsx`,sheets);
+}
+function qExportPend(){
+ const {exp}=qScope();const pend=exp.filter(e=>!e.ok);if(!pend.length)return toast('Nenhuma pendência. Tudo respondido!');
+ xlsxSave('pendencias-questionarios.xlsx',[['Pendências',[['Pessoa','E-mail','Rota','Coordenador','Supervisor','Loja','Rede','Cidade','UF','Questionário'],...pend.map(e=>[nameOf(e.p),e.p.email,routeLabel(e.r),e.r.regional||'',e.r.sup?.name||'',e.s.name,e.s.network||'',e.s.city||'',(e.s.state||'').toUpperCase(),e.fm.name])]]]);
+}
+
 function qPerg(){
  const forms=S.forms.slice().sort((a,b)=>a.position-b.position);
  return `<div class="toolbar" style="margin-bottom:10px"><button class="ghost" id="qtpl">Baixar modelo de perguntas</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Importar perguntas (Excel)<input type="file" id="qimp" accept=".xlsx,.xls,.csv" hidden></label><button class="ghost" id="qexq">Exportar perguntas</button><button class="ghost" id="qnewf">+ Novo questionário</button></div>
@@ -794,7 +876,7 @@ function qPerg(){
  ${qs.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Pergunta</th><th>Tipo</th><th>Opções</th><th>Obrigatória</th><th></th></tr></thead><tbody>${qs.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.text)}</td><td>${esc(QT[q.type]||q.type)}</td><td class="small">${esc((q.options||[]).join(' · '))}</td><td>${q.required?'Sim':'Não'}</td><td><div class="acts"><button class="ghost" data-qed="${esc(q.id)}">Editar</button><button class="ghost danger" data-qdel="${esc(q.id)}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="small">Nenhuma pergunta ainda. Importe a planilha ou clique em “+ Pergunta”.</p>'}</section>`}).join('')}`;
 }
 function quest(){
- S.qf=S.qf||{form:'',coord:''};S.qtab=S.qtab||'res';const cp=curPeriod();
+ S.qf=S.qf||{form:'',coord:'',net:'',uf:''};S.qtab=S.qtab||'res';const cp=curPeriod();
  return head('Questionários','Respostas das lojas por período e cadastro das perguntas.',`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill or">Período atual: ${esc(cp?.name||'—')}</span><button class="ghost" id="qnewp">Iniciar novo período</button></span>`)+
  `<div class="tabs">${[['res','Resultados'],['perg','Perguntas']].map(([k,l])=>`<button data-qtab="${k}" class="${S.qtab===k?'on':''}">${l}</button>`).join('')}</div>`+(S.qtab==='res'?qRes():qPerg());
 }
@@ -840,21 +922,6 @@ async function qImport(file){
    for(const [k,o] of g){const id=ex.get(k)?.id||k;const {data,error}=await S.sb.rpc('admin_replace_questions',{p_form:id,p_name:o.name,p_questions:o.qs.sort((a,b)=>a.position-b.position)});if(error){$('#qi-ok').disabled=false;return toast(errMsg(error))}n+=data||0}
    close();toast(`${n} perguntas importadas em ${g.size} questionário(s)`);refresh()};
  }catch(e){toast(errMsg(e))}
-}
-function qExport(){
- const {rmap,forms,resp}=qScope();const pmap=new Map(S.people.map(p=>[p.id,p]));const per=S.periods.find(p=>p.id===S.qper);
- const sheets=forms.filter(fm=>resp.some(r=>r.form_id===fm.id)).map(fm=>{const rr=resp.filter(r=>r.form_id===fm.id);const cols=new Map();
-  rr.forEach(r=>(r.answers||[]).forEach(a=>{if(!cols.has(a.q))cols.set(a.q,{t:a.t,pos:a.pos??999})}));const qs=[...cols.entries()].sort((a,b)=>a[1].pos-b[1].pos);
-  return [fm.name.slice(0,31),[['Data','Pessoa','E-mail','Rota','Coordenador','Loja','Código da loja','Rede','Cidade','UF',...qs.map(([,o])=>o.t)],
-   ...rr.map(r=>{const p=pmap.get(r.user_id),ro=rmap.get(r.route_id),am=new Map((r.answers||[]).map(a=>[a.q,a]));
-    return [fmtD(r.updated_at),p?nameOf(p):'',p?.email||'',r.route_id||'',ro?.regional||'',r.store_snapshot?.name||'',r.store_snapshot?.code||'',r.store_snapshot?.network||'',r.store_snapshot?.city||'',r.store_snapshot?.state||'',
-     ...qs.map(([qid])=>{const a=am.get(qid);return a==null||a.v==null?'':Array.isArray(a.v)?a.v.join('; '):a.v})]})]]});
- if(!sheets.length)return toast('Nenhuma resposta para exportar.');
- xlsxSave(`respostas-questionarios-${slug(per?.name||'periodo')}.xlsx`,sheets);
-}
-function qExportPend(){
- const {exp}=qScope();const pend=exp.filter(e=>!e.ok);if(!pend.length)return toast('Nenhuma pendência. Tudo respondido!');
- xlsxSave('pendencias-questionarios.xlsx',[['Pendências',[['Pessoa','E-mail','Rota','Coordenador','Supervisor','Loja','Cidade','Questionário'],...pend.map(e=>[nameOf(e.p),e.p.email,routeLabel(e.r),e.r.regional||'',e.r.sup?.name||'',e.s.name,e.s.city||'',e.fm.name])]]]);
 }
 function qTemplate(){
  xlsxSave('modelo-perguntas-questionarios.xlsx',[['Perguntas',[['Questionário','Ordem','Pergunta','Tipo','Opções','Obrigatória'],
@@ -1013,7 +1080,7 @@ const bind={
   $$('[data-qtab]').forEach(b=>b.onclick=()=>{S.qtab=b.dataset.qtab;render()});
   $('#qnewp').onclick=()=>confirmBox('Iniciar novo período?','Os questionários voltam a ficar pendentes em todas as lojas. As respostas do período atual continuam guardadas e podem ser vistas escolhendo o período no filtro.','Iniciar novo período',async()=>{const {error}=await S.sb.rpc('admin_new_period',{p_name:null});if(error)return toast(errMsg(error));S.qper=null;close();toast('Novo período iniciado');refresh()});
   if(S.qtab==='res'){
-   $('#qper').onchange=e=>{S.qper=+e.target.value;refresh()};sel('#qff',v=>S.qf.form=v);sel('#qfc',v=>S.qf.coord=v);
+   $('#qper').onchange=e=>{S.qper=+e.target.value;S.qlim=100;refresh()};sel('#qff',v=>{S.qf.form=v;S.qlim=100});sel('#qfc',v=>{S.qf.coord=v;S.qlim=100});sel('#qfn',v=>{S.qf.net=v;S.qlim=100});sel('#qfu',v=>{S.qf.uf=v;S.qlim=100});deb('#qtq',v=>{S.qtq=v;S.qlim=100});$('#qmore')&&($('#qmore').onclick=()=>{S.qlim=(S.qlim||100)+200;render()});$('#qexpt').onclick=qExportTable;
    $('#qexp').onclick=qExport;$('#qexpp')&&($('#qexpp').onclick=qExportPend);
    $$('[data-rv]').forEach(b=>b.onclick=()=>{const r=S.allResp.find(x=>x.id===b.dataset.rv);if(!r)return;const p=S.people.find(x=>x.id===r.user_id);const fm=S.forms.find(x=>x.id===r.form_id);
     modal(`<h2>${esc(fm?.name||r.form_id)}</h2><p class="small">${esc(r.store_snapshot?.name||'')} · ${esc(p?nameOf(p):'')} · ${esc(fmtD(r.updated_at))}</p><div class="scroll" style="margin-top:10px"><table class="stack"><tbody>${(r.answers||[]).map((a,i)=>`<tr><td>${i+1}. ${esc(a.t)}</td><td><b>${esc(showV(a))}</b></td></tr>`).join('')}</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Fechar</button></div>`);$('#cno').onclick=close})
