@@ -207,6 +207,8 @@ ol.rank li{padding:6px 0;font-size:13px}.feed li{padding:6px 0;font-size:13px}
 @media(max-width:1100px){.qrow3{grid-template-columns:1fr 1fr}.qrow3>:first-child{grid-column:1/-1}.qf5{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:800px){.qgrid,.qsplit,.qsplit2,.qrow3{grid-template-columns:minmax(0,1fr)}.qstats.q4{grid-template-columns:1fr 1fr}.qf5{grid-template-columns:1fr 1fr}}
 .money{flex-wrap:wrap}.ndc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;background:#fff}.ndc:has(input:checked){border-color:#e8580c;background:#fff5ee}.ndc input{accent-color:#e8580c;width:18px;height:18px;margin:0}.money input:disabled{background:#f6f1ed;color:#b0a69e}
+.xbox{margin-bottom:10px;border-style:dashed}.xlist{display:grid;gap:6px;max-height:320px;overflow:auto;margin-top:8px}.xrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;color:inherit;min-height:auto}.xrow:hover{border-color:#e8580c;background:#fff5ee}.xnew summary{cursor:pointer;color:#c2410c}
+.locbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;background:#fff5ee;border:1px solid #f3c8ab;border-radius:12px;padding:10px 12px}.locbox .small{flex:1;min-width:200px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -329,7 +331,7 @@ async function loadLive(){
  if(o.error)throw o.error;S.occ=new Map((o.data||[]).map(r=>[r.route_id,r.n]));S.sum=s.data||{};S.config=c.data||{};
  {const [fq,qq,pq]=await Promise.all([S.sb.from('forms').select('*').order('position'),S.sb.from('questions').select('*').eq('active',true).order('position'),S.sb.from('periods').select('*').order('id')]);
   S.forms=fq.data||[];S.questions=qq.data||[];S.periods=pq.data||[];
-  const mr=S.config.period_id?await S.sb.from('responses').select('id,form_id,store_id,updated_at,answers').eq('user_id',S.user.id).eq('period_id',S.config.period_id):{data:[]};S.myResp=mr.data||[];
+  const mr=S.config.period_id?await S.sb.from('responses').select('id,form_id,store_id,updated_at,answers,extra,store_snapshot').eq('user_id',S.user.id).eq('period_id',S.config.period_id):{data:[]};S.myResp=mr.data||[];
   if(!S.qper||!S.periods.some(x=>x.id===S.qper))S.qper=S.config.period_id;
   if(['painel','quest'].includes(view())&&(S.qforce||S.qLoadedPer!==S.qper||Date.now()-(S.qAt||0)>120000)){
    S.allResp=S.qper?await fetchAll(()=>S.sb.from('responses').select('*').eq('period_id',S.qper).order('updated_at',{ascending:false})):[];
@@ -427,7 +429,7 @@ function rotas(){
  const banner=myRoute?`<section class="mine"><div class="row"><div><span class="small ok" style="font-weight:800">Você está na rota</span><h2 style="margin-top:2px">${esc(routeLabel(myRoute))} <span class="small">${esc([myRoute.city,myRoute.bairro].filter(Boolean).join(' · '))} · ${myRoute.n}/${myRoute.cap} pessoas</span></h2></div>
   <div class="act"><button class="ghost" data-det="${esc(myRoute.id)}">Ver detalhes da rota</button><button class="btn" id="leave">Sair da rota</button></div></div>${myStores(myRoute)}</section>`
   :`<section class="mine none"><b>Você ainda não escolheu uma rota.</b> <span class="small">Encontre uma rota com vaga e toque em “Escolher”. Você participa de uma rota por vez.</span></section>`;
- return banner+`<section class="card"><div class="filters frot" style="grid-template-columns:2fr 1fr 1fr 1.3fr 1fr">
+ return banner+extraBox()+`<section class="card"><div class="filters frot" style="grid-template-columns:2fr 1fr 1fr 1.3fr 1fr">
  <label>Buscar<input id="fq" value="${esc(f.q)}" placeholder="Rota, loja, bairro ou supervisor"></label>
  <label>Rede<input id="fr" value="${esc(f.rede)}" placeholder="Ex.: Assaí" list="dl-rede"></label>
  <label>Cidade<input id="fc" value="${esc(f.cidade)}" placeholder="Digite a cidade" list="dl-cid"></label>
@@ -722,9 +724,9 @@ const myQProgress=r=>{const fs=liveForms();if(!fs.length||!r.stores.length)retur
  const done=r.stores.reduce((a,s)=>a+fs.filter(f=>myResp(f.id,s.id)).length,0);
  return ` <span class="qprog ${done===tot?'ok':''}">Questionários: ${done} de ${tot} respondidos</span>`};
 
-function qForm(fid,sid){
- const f=S.forms.find(x=>x.id===fid),s=S.stores.find(x=>x.id===sid);const qs=qOf(fid);if(!f||!s||!qs.length)return;
- const prev=myResp(fid,sid);const pv=new Map((prev?.answers||[]).map(a=>[a.q,a.v]));
+function qForm(fid,sid,opt){opt=opt||{};
+ const f=S.forms.find(x=>x.id===fid);const s=sid?S.stores.find(x=>x.id===sid):opt.info;const qs=qOf(fid);if(!f||!s||!qs.length)return;
+ const prev=opt.respId?S.myResp.find(r=>r.id===opt.respId):sid?myResp(fid,sid):null;const pv=new Map((prev?.answers||[]).map(a=>[a.q,a.v]));
  const field=(q,i)=>{const id='qa-'+i,v=pv.get(q.id);const opts=Array.isArray(q.options)?q.options:[];let inp='';
   if(q.type==='sim_nao')inp=`<div class="seg">${['Sim','Não'].map(o=>`<label><input type="radio" name="${id}" value="${o}" ${v===o?'checked':''}><span>${o}</span></label>`).join('')}</div>`;
   else if(q.type==='numero'||q.type==='preco'){const isN=typeof v==='number',nd=opts[0]||'',ndOn=nd&&typeof v==='string';
@@ -733,7 +735,7 @@ function qForm(fid,sid){
   else if(q.type==='escolha')inp=`<div class="opts">${opts.map(o=>`<label><input type="radio" name="${id}" value="${esc(o)}" ${v===o?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>`;
   else inp=`<div class="opts">${opts.map(o=>`<label><input type="checkbox" name="${id}" value="${esc(o)}" ${(Array.isArray(v)?v:[]).includes(o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div>`;
   return `<div class="qq" data-i="${i}"><div class="qt"><b>${i+1}.</b> ${esc(q.text)}${q.required?' <span class="req">*</span>':''}${q.type==='multipla'?' <span class="small">(pode marcar mais de uma)</span>':''}</div>${inp}<div class="qerr"></div></div>`};
- modal(`<h2>${esc(f.name)}</h2><p class="small" style="margin-top:4px"><b>${esc(s.name)}</b>${s.city?' · '+esc(s.city):''}</p>
+ modal(`<h2>${esc(f.name)}</h2><p class="small" style="margin-top:4px"><b>${esc(s.name)}</b>${s.city?' · '+esc(s.city):''}${s.state?'/'+esc(s.state):''}${opt.extra?' <span class="pill or">Fora da rota</span>':''}</p>
  ${prev?`<div class="note" style="margin:10px 0">Você já respondeu em ${esc(fmtD(prev.updated_at))}. Enviar de novo substitui a resposta.</div>`:''}
  <p class="small" style="margin:8px 0 12px">Responda todas as perguntas marcadas com <span class="req">*</span>.</p>
  <div class="qform">${qs.map(field).join('')}</div>
@@ -754,12 +756,61 @@ function qForm(fid,sid){
    answers.push({q:q.id,v})});
   if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(nbad===1?'Falta responder 1 pergunta.':`Faltam ${nbad} perguntas.`);return}
   $('#qsend').disabled=true;$('#qsend').textContent='Enviando…';
-  const {error}=await S.sb.rpc('submit_response',{p_form:fid,p_store:sid,p_answers:answers});
+  const {error}=!opt.extra?await S.sb.rpc('submit_response',{p_form:fid,p_store:sid,p_answers:answers})
+   :opt.respId&&!sid?await S.sb.rpc('update_extra_response',{p_id:opt.respId,p_answers:answers})
+   :await S.sb.rpc('submit_extra_response',{p_form:fid,p_store:sid||null,p_info:sid?null:opt.info,p_answers:answers});
   if(error){$('#qsend').disabled=false;$('#qsend').textContent=prev?'Atualizar respostas':'Enviar respostas';return toast(errMsg(error))}
-  close();toast(prev?'Respostas atualizadas ✓':'Respostas enviadas ✓');S.qforce=true;refresh()};
+  close();toast(prev?'Respostas atualizadas ✓':'Respostas enviadas ✓');S.qforce=true;if(opt.after)opt.after();refresh()};
 }
 
 /* ---------- gestor: resultados e perguntas ---------- */
+
+/* ---------- lojas fora da rota ---------- */
+const extraKey=r=>r.store_id||('n:'+fold(r.store_snapshot?.name)+'|'+fold(r.store_snapshot?.city));
+function extraBox(){const fs=liveForms();if(!fs.length)return'';
+ const mine=S.myResp.filter(r=>r.extra);const g=new Map();mine.forEach(r=>{const k=extraKey(r);if(!g.has(k))g.set(k,{snap:r.store_snapshot||{},sid:r.store_id,rs:[]});g.get(k).rs.push(r)});
+ return `<section class="card xbox"><div class="qhead"><div><h3 style="margin:0">Visitou uma loja fora da rota?</h3><p class="small" style="margin:2px 0 0">Responda os questionários de lojas que não estão na sua rota ou que não têm promotor. Todas as visitas precisam ser respondidas.</p></div><button class="btn" id="xnew">+ Responder loja fora da rota</button></div>
+ ${g.size?`<div class="mystores" style="margin-top:6px">${[...g.values()].map(x=>`<div class="mst"><span class="n" style="background:#7c726b">+</span><div><b>${esc(x.snap.name||'')}</b><div class="small">${esc([x.snap.network,[x.snap.city,x.snap.state].filter(Boolean).join('/')].filter(Boolean).join(' · '))}${x.snap.nova?' · loja nova':''}</div>
+  <div class="qbtns">${fs.map(f=>{const r=x.rs.find(y=>y.form_id===f.id);return `<button class="qb ${r?'done':''}" data-xf="${esc(f.id)}" data-xk="${esc(r?r.id:'')}" data-xs="${esc(x.sid||'')}" data-xi="${esc(JSON.stringify(x.snap))}">${r?'✓ ':'✎ '}${esc(f.name)}</button>`}).join('')}</div></div></div>`).join('')}</div>`:''}</section>`}
+function extraPickForm(sid,info){const fs=liveForms();
+ const done=fid=>S.myResp.find(r=>r.extra&&r.form_id===fid&&(sid?r.store_id===sid:false));
+ modal(`<h2>Qual questionário?</h2><p class="small" style="margin-top:4px"><b>${esc(info.name)}</b>${info.city?' · '+esc(info.city):''}${info.state?'/'+esc(info.state):''}</p>
+ <div style="display:grid;gap:8px;margin-top:12px">${fs.map(f=>`<button class="${done(f.id)?'ghost':'btn'}" data-pf="${esc(f.id)}" style="justify-content:flex-start">${done(f.id)?'✓ ':''}${esc(f.name)}</button>`).join('')}</div>
+ <p class="small" style="margin-top:10px">Responda todos os questionários dessa loja, um de cada vez.</p><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Fechar</button></div>`);
+ $('#cno').onclick=close;$$('[data-pf]').forEach(b=>b.onclick=()=>qForm(b.dataset.pf,sid,{extra:true,info,after:()=>setTimeout(()=>{if(liveForms().some(f=>!S.myResp.find(r=>r.extra&&r.form_id===f.id&&(sid?r.store_id===sid:fold(r.store_snapshot?.name)===fold(info.name)&&fold(r.store_snapshot?.city)===fold(info.city)))))toast('Lembre de responder os outros questionários dessa loja.')},2500)}))}
+function extraNew(){
+ const draw=q=>{const k=fold(q).trim();const mineR=S.me?.route_id;
+  const list=k.length<2?[]:S.stores.filter(s=>s.route_id!==mineR&&fold([s.name,s.code,s.city,s.network,s.bairro].join(' ')).includes(k)).slice(0,30);
+  $('#xl').innerHTML=k.length<2?'<p class="small">Digite pelo menos 2 letras: nome da loja, rede, código ou cidade.</p>':list.length?list.map(s=>`<button class="xrow" data-xp="${esc(s.id)}"><b>${esc(s.name)}</b><span class="small">${esc([s.network,[s.city,s.state].filter(Boolean).join('/'),s.route_id?'Rota '+s.route_id:'sem rota'].filter(Boolean).join(' · '))}</span></button>`).join(''):'<p class="small">Nenhuma loja encontrada na base. Cadastre abaixo.</p>';if(k.length>=2&&!list.length)$('.xnew').open=true;
+  $$('[data-xp]').forEach(b=>b.onclick=()=>{const s=S.stores.find(x=>x.id===b.dataset.xp);extraPickForm(s.id,{name:s.name,city:s.city,state:s.state,network:s.network})})};
+ modal(`<h2>Loja fora da rota</h2><p class="small" style="margin-top:4px">Procure a loja na base. Se ela não estiver, cadastre logo abaixo.</p>
+ <div class="form" style="margin-top:10px"><label class="full">Procurar loja<input id="xq" placeholder="Ex.: Assaí Pistão Sul, Atacadão, 6057223, Brasília" autocomplete="off"></label></div>
+ <div id="xl" class="xlist"></div>
+ <details class="xnew" style="margin-top:12px"><summary><b>A loja não está na lista? Cadastrar loja</b></summary>
+ <div class="locbox"><button type="button" class="btn" id="xloc">📍 Usar minha localização</button><span class="small" id="xlocs">Preenche endereço, bairro, cidade e UF de onde você está. Confira e corrija se precisar.</span></div>
+ <div class="form" style="margin-top:10px"><label class="full">Nome da loja *<input id="xn" placeholder="Ex.: SUPERMERCADO BOM PREÇO CENTRO"></label><label>Rede<input id="xr" placeholder="Ex.: BOM PREÇO"></label><label>Código da loja<input id="xc" placeholder="Se souber"></label>
+ <label>Cidade *<input id="xci" list="dl-xc"></label><label>UF *<input id="xuf" maxlength="2" placeholder="SP"></label><label class="full">Endereço<input id="xa" placeholder="Rua e número"></label><label>Bairro<input id="xb"></label><label>CEP<input id="xcep" inputmode="numeric"></label><input type="hidden" id="xlat"><input type="hidden" id="xlng"></div>
+ <datalist id="dl-xc">${uniq(S.stores.map(s=>s.city)).map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" id="xgo">Continuar</button></div></details>
+ <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="ghost" id="cno">Fechar</button></div>`);
+ $('#cno').onclick=close;let t;$('#xq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>draw(e.target.value),200)};draw('');$('#xq').focus();
+ $('#xloc').onclick=()=>{const st=$('#xlocs'),bt=$('#xloc');if(!navigator.geolocation){st.textContent='Este aparelho não permite pegar a localização. Preencha o endereço manualmente.';return}
+  bt.disabled=true;bt.textContent='📍 Buscando localização…';st.textContent='Se o celular perguntar, toque em “Permitir”.';
+  navigator.geolocation.getCurrentPosition(async pos=>{const {latitude:la,longitude:lo,accuracy:ac}=pos.coords;$('#xlat').value=la.toFixed(6);$('#xlng').value=lo.toFixed(6);
+   try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=pt-BR&lat=${la}&lon=${lo}`,{headers:{'Accept':'application/json'}});const j=await r.json();const a=j.address||{};
+    const UF={'acre':'AC','alagoas':'AL','amapa':'AP','amazonas':'AM','bahia':'BA','ceara':'CE','distrito federal':'DF','espirito santo':'ES','goias':'GO','maranhao':'MA','mato grosso':'MT','mato grosso do sul':'MS','minas gerais':'MG','para':'PA','paraiba':'PB','parana':'PR','pernambuco':'PE','piaui':'PI','rio de janeiro':'RJ','rio grande do norte':'RN','rio grande do sul':'RS','rondonia':'RO','roraima':'RR','santa catarina':'SC','sao paulo':'SP','sergipe':'SE','tocantins':'TO'};
+    const uf=(a['ISO3166-2-lvl4']||'').split('-')[1]||UF[fold(a.state||'')]||'';const rua=[a.road||a.pedestrian||a.street,a.house_number].filter(Boolean).join(', ');
+    const set=(id,val)=>{if(val&&!$(id).value.trim())$(id).value=val};
+    set('#xa',rua);set('#xb',a.suburb||a.neighbourhood||a.quarter||a.city_district||'');set('#xci',a.city||a.town||a.municipality||a.village||'');set('#xuf',uf);set('#xcep',a.postcode||'');
+    if(!$('#xn').value.trim()&&j.name&&(a.shop||a.supermarket||j.category==='shop'))$('#xn').value=j.name.toUpperCase();
+    st.innerHTML=`Localização encontrada (precisão de ~${Math.round(ac)} m). Confira os campos abaixo. <a href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">Ver no mapa ↗</a>`}
+   catch(e){st.textContent='Pegamos as coordenadas, mas não foi possível descobrir o endereço agora. Preencha o endereço manualmente.'}
+   bt.disabled=false;bt.textContent='📍 Atualizar localização'},
+  err=>{bt.disabled=false;bt.textContent='📍 Usar minha localização';st.textContent=err.code===1?'A localização foi bloqueada. Libere o acesso à localização no navegador ou preencha o endereço manualmente.':'Não foi possível pegar a localização agora. Tente de novo ou preencha manualmente.'},
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+ $('#xgo').onclick=()=>{const v=k=>$(k).value.trim();const info={name:v('#xn').toUpperCase(),network:v('#xr').toUpperCase()||networkOf(v('#xn')),code:v('#xc'),city:v('#xci'),state:v('#xuf').toUpperCase(),address:v('#xa'),bairro:v('#xb'),cep:v('#xcep'),lat:v('#xlat'),lng:v('#xlng')};
+  if(!info.name)return toast('Informe o nome da loja.');if(!info.address&&!info.lat)return toast('Informe o endereço ou use sua localização.');if(!info.city)return toast('Informe a cidade.');if(info.state.length!==2)return toast('Informe a UF com 2 letras.');extraPickForm(null,info)};
+}
 /* ---------- gestor: painel de resultados ---------- */
 const QC=['#e8580c','#1f9d5b','#f7941d','#d63a2f','#e0a100','#3b82f6','#8b5cf6','#7c726b','#0ea5a4','#c2410c'];
 const respDay=r=>{const d=new Date(r.updated_at);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
@@ -821,9 +872,9 @@ function qQuestionCards(form,resp,coordOf){
   return `<div class="card qcard ${wide?'wide':''}"><div class="qst"><b>${i+1}. ${esc(o.t)}</b><span class="small">${esc(QT[o.type]||o.type)} · ${rows.length} respostas</span></div>${body}</div>`}).join('')}</div>`;
 }
 function qTableRows(form,resp,coordOf){const cols=qCols(form,resp);const pmap=new Map(S.people.map(p=>[p.id,p]));
- const head=['Data','Pessoa','Coordenador','Rota','Loja','Rede','Cidade','UF',...cols.map(([,o])=>o.t)];if(!S.admin)head[1]='Respondido por';
+ const head=['Data','Pessoa','Coordenador','Rota','Loja','Rede','Cidade','UF','Origem',...cols.map(([,o])=>o.t)];if(!S.admin)head[1]='Respondido por';
  const rows=resp.map(r=>{const p=pmap.get(r.user_id),am=new Map((r.answers||[]).map(a=>[a.q,a]));const sn=r.store_snapshot||{};
-  return {r,cells:[fmtD(r.updated_at),p?nameOf(p):(r.user_id===S.user?.id?'Você':'Equipe'),coordOf(r.route_id),r.route_id||'',sn.name||'',sn.network||'',sn.city||'',(sn.state||'').toUpperCase(),...cols.map(([qid])=>{const a=am.get(qid);return a?a:null})]}});
+  return {r,cells:[fmtD(r.updated_at),p?nameOf(p):(r.user_id===S.user?.id?'Você':'Equipe'),coordOf(r.route_id),r.route_id||'',sn.name||'',sn.network||'',sn.city||'',(sn.state||'').toUpperCase(),r.extra?(sn.nova?'Fora da rota (loja nova)':'Fora da rota'):'Rota',...cols.map(([qid])=>{const a=am.get(qid);return a?a:null})]}});
  return {cols,head,rows};
 }
 function qRes(){
@@ -840,7 +891,7 @@ function qRes(){
  return `<div class="filters qf5"><label>Período<select id="qper">${S.periods.slice().reverse().map(p=>`<option value="${p.id}" ${p.id===S.qper?'selected':''}>${esc(p.name)}${p.id===S.config.period_id?' (atual)':''}</option>`).join('')}</select></label>
  <label>Questionário<select id="qff">${forms.map(x=>`<option value="${esc(x.id)}" ${x.id===f.form?'selected':''}>${esc(x.name)} (${allR.filter(r=>r.form_id===x.id).length})</option>`).join('')}</select></label>
  ${fopt('qfc','Coordenador',coords,f.coord)}${fopt('qfn','Rede',nets,f.net)}${fopt('qfu','UF',ufs,f.uf)}</div>
- <section class="grid pkp" style="margin:10px 0">${kpi('Respostas',resp.length,form?esc(form.name):'')}${kpi('Lojas respondidas',new Set(resp.map(r=>r.store_id)).size,'com pelo menos 1 resposta')}${kpi('Pessoas que responderam',new Set(resp.map(r=>r.user_id)).size,`${new Set(resp.map(r=>r.store_snapshot?.network)).size} redes · ${new Set(resp.map(r=>r.store_snapshot?.city)).size} cidades`)}
+ <section class="grid pkp" style="margin:10px 0">${kpi('Respostas',resp.length,`${form?esc(form.name):''}${resp.some(r=>r.extra)?` · ${resp.filter(r=>r.extra).length} fora da rota`:''}`)}${kpi('Lojas respondidas',new Set(resp.map(r=>r.store_id)).size,'com pelo menos 1 resposta')}${kpi('Pessoas que responderam',new Set(resp.map(r=>r.user_id)).size,`${new Set(resp.map(r=>r.store_snapshot?.network)).size} redes · ${new Set(resp.map(r=>r.store_snapshot?.city)).size} cidades`)}
  ${isCur?kpi('Conclusão',pc+'%',`${ok} de ${expN} esperados`,pc<(+S.config.low||70)?'alert':''):kpi('Período encerrado','—','conclusão só no período atual')}</section>
  <section class="qrow3"><div class="card"><h3>Respostas por dia</h3>${colChart(days)}</div>
  <div class="card"><h3>${isCur?'Conclusão por coordenador':'Respostas por questionário'}</h3>${isCur&&byCoord.length?hbars(byCoord.map(o=>({l:o.l,v:o.v,n:o.n})),v=>v+'%'):hbars(byForm)}</div>
@@ -848,7 +899,7 @@ function qRes(){
  ${isCur&&!expN?`<div class="note" style="margin:10px 0">${liveForms().length?'Ninguém está alocado em rota agora, então não há questionários pendentes.':'Cadastre as perguntas na aba Perguntas para liberar os questionários nas lojas.'}</div>`:''}
  <h3 class="qsec">Resultados por pergunta · ${esc(form?.name||'')}</h3>${form?qQuestionCards(form,resp,coordOf):''}
  <section class="card" style="margin-top:12px"><div class="qhead"><h3>Base completa · ${esc(form?.name||'')} (${tRows.length})</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="qtq" value="${esc(S.qtq||'')}" placeholder="Buscar pessoa, loja, rede, resposta…" style="min-width:240px"><button class="btn" id="qexpt">Exportar esta tabela</button>${S.admin?`<button class="ghost" id="qexp">Exportar todos os questionários</button>${isCur?`<button class="ghost" id="qexpp">Exportar pendências (${pendN})</button>`:''}`:''}</span></div>
- ${tRows.length?`<div class="scroll qtab"><table><thead><tr>${T.head.map((h,i)=>`<th class="${i>=8?'qcol':''}">${esc(h)}</th>`).join('')}<th></th></tr></thead><tbody>${tRows.slice(0,lim).map(x=>`<tr>${x.cells.map((c,i)=>i<8?`<td>${esc(c)}</td>`:`<td class="qv ${c&&c.v==='Sim'?'y':c&&c.v==='Não'?'n':''}">${esc(c?showV(c):'')}</td>`).join('')}<td><button class="ghost" data-rv="${esc(x.r.id)}">Ver</button></td></tr>`).join('')}</tbody></table></div>
+ ${tRows.length?`<div class="scroll qtab"><table><thead><tr>${T.head.map((h,i)=>`<th class="${i>=9?'qcol':''}">${esc(h)}</th>`).join('')}<th></th></tr></thead><tbody>${tRows.slice(0,lim).map(x=>`<tr>${x.cells.map((c,i)=>i<9?`<td>${esc(c)}</td>`:`<td class="qv ${c&&c.v==='Sim'?'y':c&&c.v==='Não'?'n':''}">${esc(c?showV(c):'')}</td>`).join('')}<td><button class="ghost" data-rv="${esc(x.r.id)}">Ver</button></td></tr>`).join('')}</tbody></table></div>
  ${tRows.length>lim?`<div style="text-align:center;margin-top:10px"><button class="ghost" id="qmore">Mostrar mais (${tRows.length-lim} restantes)</button></div>`:''}`:'<div class="empty">Nenhuma resposta com esses filtros.</div>'}</section>`;
 }
 function qExportTable(){
@@ -946,7 +997,7 @@ function qTemplate(){
 function bindQRes(){if(!$('#qper'))return;$('#qper').onchange=e=>{S.qper=+e.target.value;S.qlim=100;S.qforce=true;refresh()};sel('#qff',v=>{S.qf.form=v;S.qlim=100});sel('#qfc',v=>{S.qf.coord=v;S.qlim=100});sel('#qfn',v=>{S.qf.net=v;S.qlim=100});sel('#qfu',v=>{S.qf.uf=v;S.qlim=100});deb('#qtq',v=>{S.qtq=v;S.qlim=100});$('#qmore')&&($('#qmore').onclick=()=>{S.qlim=(S.qlim||100)+200;render()});$('#qexpt').onclick=qExportTable;
    $('#qexp')&&($('#qexp').onclick=qExport);$('#qexpp')&&($('#qexpp').onclick=qExportPend);
    $$('[data-rv]').forEach(b=>b.onclick=()=>{const r=S.allResp.find(x=>x.id===b.dataset.rv);if(!r)return;const p=S.people.find(x=>x.id===r.user_id);const fm=S.forms.find(x=>x.id===r.form_id);
-    modal(`<h2>${esc(fm?.name||r.form_id)}</h2><p class="small">${esc(r.store_snapshot?.name||'')} · ${esc(p?nameOf(p):'')} · ${esc(fmtD(r.updated_at))}</p><div class="scroll" style="margin-top:10px"><table class="stack"><tbody>${(r.answers||[]).map((a,i)=>`<tr><td>${i+1}. ${esc(a.t)}</td><td><b>${esc(showV(a))}</b></td></tr>`).join('')}</tbody></table></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px">${S.admin?'<button class="ghost danger" id="rv-del">Excluir resposta</button>':'<span></span>'}<button class="ghost" id="cno">Fechar</button></div>`);$('#cno').onclick=close;
+    const sn=r.store_snapshot||{};modal(`<h2>${esc(fm?.name||r.form_id)}</h2><p class="small">${esc(sn.name||'')} · ${esc(p?nameOf(p):'')} · ${esc(fmtD(r.updated_at))}${r.extra?' · <span class="pill or">Fora da rota</span>':''}</p>${sn.nova?`<p class="small">Loja nova: ${esc([sn.address,sn.bairro,[sn.city,sn.state].filter(Boolean).join('/'),sn.cep].filter(Boolean).join(' · '))}${sn.lat?` · <a href="https://www.google.com/maps?q=${sn.lat},${sn.lng}" target="_blank" rel="noopener">📍 ver no mapa</a>`:''}</p>`:''}<div class="scroll" style="margin-top:10px"><table class="stack"><tbody>${(r.answers||[]).map((a,i)=>`<tr><td>${i+1}. ${esc(a.t)}</td><td><b>${esc(showV(a))}</b></td></tr>`).join('')}</tbody></table></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px">${S.admin?'<button class="ghost danger" id="rv-del">Excluir resposta</button>':'<span></span>'}<button class="ghost" id="cno">Fechar</button></div>`);$('#cno').onclick=close;
     $('#rv-del')&&($('#rv-del').onclick=()=>confirmBox('Excluir esta resposta?',`A resposta de <b>${esc(fm?.name||r.form_id)}</b> na loja <b>${esc(r.store_snapshot?.name||'')}</b>${p?` enviada por ${esc(nameOf(p))}`:''} será apagada e some dos gráficos e da tabela. A loja volta a ficar pendente para essa pessoa. Não dá para desfazer.`,'Excluir resposta',async()=>{const {error}=await S.sb.from('responses').delete().eq('id',r.id);if(error)return toast(errMsg(error));S.allResp=S.allResp.filter(x=>x.id!==r.id);close();toast('Resposta excluída');S.qforce=true;refresh()},true))})}
 function emptyRoutesBox(){
  const {rs,ids}=model();const coords=uniq(rs.map(r=>r.regional)).sort((a,b)=>a.localeCompare(b,'pt'));
@@ -1110,7 +1161,7 @@ const bind={
   }
  },
  painel(){sel('#dreg',v=>S.dreg=v);if(S.admin&&$('#ac-empty')){$('#ac-empty').onclick=emptyRoutesBox;$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()})}bindQRes();if(!S.qLoadedPer||Date.now()-(S.qAt||0)>120000)refresh()},
- rotas(){deb('#fq',v=>{S.f.q=v;S.more=250});deb('#fr',v=>S.f.rede=v);deb('#fc',v=>S.f.cidade=v);
+ rotas(){$('#xnew')&&($('#xnew').onclick=extraNew);$$('[data-xf]').forEach(b=>b.onclick=()=>{const info=JSON.parse(b.dataset.xi||'{}');qForm(b.dataset.xf,b.dataset.xs||null,{extra:true,info,respId:b.dataset.xk||null})});deb('#fq',v=>{S.f.q=v;S.more=250});deb('#fr',v=>S.f.rede=v);deb('#fc',v=>S.f.cidade=v);
   sel('#fg',v=>S.f.reg=v);sel('#fs',v=>S.f.sort=v);sel('#fv',v=>S.f.vagas=v);$('#fs')&&($('#fs').value=S.f.sort);
   $('#fx')&&($('#fx').onclick=()=>{S.f={q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'};render()});
   $('#leave')&&($('#leave').onclick=leave);$('#more')&&($('#more').onclick=()=>{S.more+=250;render()})},
