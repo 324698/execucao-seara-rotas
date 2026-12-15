@@ -255,7 +255,7 @@ const S={sb:null,user:null,me:null,admin:false,routes:[],stores:[],occ:new Map()
  auth:{mode:'login',email:'',msg:'',kind:''},recovery:false,
  f:{q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'},pf:{q:'',st:''},dreg:'',imp:null,impC:null,busy:false,more:250,
  base:{tab:'lojas',q:'',coord:'',uf:'',city:'',route:'',prob:'',page:0,sel:new Set(),rq:'',rcoord:'',rsel:new Set(),rpage:0},
- ac:{coord:'',sup:'',uf:'',days:14}};
+ ac:{coord:'',sup:'',uf:'',days:14},mv:{q:'',tipo:'',coord:'',days:7,lim:50}};
 
 /* ================= autenticação ================= */
 const pwField=(id,label,ac)=>`<label>${label}<span class="pw"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" data-eye="${id}">Mostrar</button></span></label>`;
@@ -410,8 +410,35 @@ function painel(){
  <div class="card"><h3>Ocupação por coordenador</h3><p class="small" style="margin:2px 0 0">Pessoas / vagas</p><div class="bars">${agg.map(x=>bar(x.g,x.p,`${x.p}%`,`${x.m}/${x.c} vagas`)).join('')}</div></div>
  </section>
  <div class="qhead" style="margin-top:18px"><h2 class="qsec" style="margin:0">Resultados dos questionários</h2>${curPeriod()?`<span class="pill or">Período atual: ${esc(curPeriod().name)}</span>`:''}</div>
- ${S.forms.length?(S.qLoadedPer?qRes():'<div class="empty">Carregando respostas…</div>'):'<div class="empty">Nenhum questionário cadastrado.</div>'}`;
+ ${S.forms.length?(S.qLoadedPer?qRes():'<div class="empty">Carregando respostas…</div>'):'<div class="empty">Nenhum questionário cadastrado.</div>'}`+(S.admin?movSection():'');
 }
+/* ===== Movimentações (só gestor) ===== */
+function movRows(){
+ const {rmap}=model();const pmap=new Map(S.people.map(x=>[x.id,x]));const M=S.mv;
+ const since=M.days===1?new Date(new Date().setHours(0,0,0,0)).getTime():M.days?Date.now()-M.days*864e5:0;const q=fold(M.q||'');
+ return S.events.filter(e=>!since||new Date(e.at)>=since).map(e=>{const p=pmap.get(e.user_id);const to=rmap.get(e.to_route),fr=rmap.get(e.from_route);
+  const tipo=e.to_route&&e.from_route?'Trocou':e.to_route?'Entrou':'Saiu';const rr=to||fr;
+  return{e,tipo,quem:p?nameOf(p):'Usuário excluído',email:p?.email||'',coord:(rr?.regional||'').toUpperCase(),de:fr?routeLabel(fr):(e.from_route||''),para:to?routeLabel(to):(e.to_route||''),por:e.by_admin?'Gestão':'Própria pessoa'}})
+  .filter(x=>(!M.tipo||x.tipo===M.tipo)&&(!M.coord||x.coord===M.coord)&&(!q||fold([x.quem,x.email,x.de,x.para,x.coord].join(' ')).includes(q)));
+}
+function movSection(){
+ const M=S.mv;const rows=movRows();const lim=M.lim||50;
+ const coords=uniq(model().rs.map(r=>(r.regional||'').toUpperCase()));
+ const nIn=rows.filter(x=>x.tipo==='Entrou').length,nOut=rows.filter(x=>x.tipo==='Saiu').length,nMv=rows.filter(x=>x.tipo==='Trocou').length;
+ const cls={Entrou:'ok',Saiu:'low',Trocou:'or'};
+ return `<section class="card" style="margin-top:18px"><div class="qhead"><h3>Entradas e saídas nas rotas <span class="pill">só você vê</span></h3><button class="btn" id="mvexp">Exportar Excel</button></div>
+ <p class="small" style="margin:2px 0 10px">Cada vez que alguém escolhe, troca ou sai de uma rota. ${rows.length} movimentações · <b style="color:#17673d">${nIn} entradas</b> · <b style="color:#c0392b">${nOut} saídas</b> · <b style="color:#c2410c">${nMv} trocas</b></p>
+ <div class="filters f4" style="margin:0 0 10px">
+ <label>Buscar<input id="mvq" value="${esc(M.q||'')}" placeholder="Pessoa, e-mail ou rota"></label>
+ <label>Movimento<select id="mvt"><option value="">Todos</option>${['Entrou','Saiu','Trocou'].map(t=>`<option ${t===M.tipo?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Coordenador<select id="mvc"><option value="">Todos</option>${coords.map(c=>`<option ${c===M.coord?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>Período<select id="mvd">${[[1,'Hoje'],[7,'Últimos 7 dias'],[30,'Últimos 30 dias'],[0,'Tudo']].map(([v,l])=>`<option value="${v}" ${v===M.days?'selected':''}>${l}</option>`).join('')}</select></label></div>
+ ${rows.length?`<div class="scroll qtab"><table><thead><tr><th>Data e hora</th><th>Pessoa</th><th>E-mail</th><th>Movimento</th><th>Saiu da rota</th><th>Entrou na rota</th><th>Coordenador</th><th>Feito por</th></tr></thead><tbody>${rows.slice(0,lim).map(x=>`<tr><td style="white-space:nowrap">${esc(fmtDT(x.e.at))}</td><td><b>${esc(x.quem)}</b></td><td>${esc(x.email)}</td><td><span class="pill ${cls[x.tipo]}">${x.tipo}</span></td><td>${esc(x.de)}</td><td>${esc(x.para)}</td><td>${esc(x.coord)}</td><td>${x.por==='Gestão'?'<span class="pill">Gestão</span>':'Própria pessoa'}</td></tr>`).join('')}</tbody></table></div>
+ ${rows.length>lim?`<div style="text-align:center;margin-top:10px"><button class="ghost" id="mvmore">Mostrar mais (${rows.length-lim} restantes)</button></div>`:''}`:'<div class="empty">Nenhuma movimentação com esses filtros.</div>'}</section>`;
+}
+function movExport(){const rows=movRows();if(!rows.length)return toast('Nenhuma linha para exportar.');
+ xlsxSave(`movimentacoes-rotas-${dayKey(new Date())}.xlsx`,[['Movimentações',[['Data e hora','Pessoa','E-mail','Movimento','Saiu da rota','Entrou na rota','Coordenador','Feito por'],...rows.map(x=>[fmtDT(x.e.at),x.quem,x.email,x.tipo,x.de,x.para,x.coord,x.por])]]]);}
+const fmtDT=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 
 /* ================= Minha Rota ================= */
 const mapUrl=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.address,s.bairro,s.city,s.state].filter(Boolean).join(', '));
@@ -1160,7 +1187,7 @@ const bind={
     $('#rn-ok').onclick=async()=>{const n=$('#rn-n').value.trim();if(!n)return;const {error}=await S.sb.from('forms').update({name:n}).eq('id',fm.id);if(error)return toast(errMsg(error));close();toast('Questionário renomeado');refresh()}});
   }
  },
- painel(){sel('#dreg',v=>S.dreg=v);if(S.admin&&$('#ac-empty')){$('#ac-empty').onclick=emptyRoutesBox;$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()})}bindQRes();if(!S.qLoadedPer||Date.now()-(S.qAt||0)>120000)refresh()},
+ painel(){sel('#dreg',v=>S.dreg=v);if(S.admin&&$('#ac-empty')){$('#ac-empty').onclick=emptyRoutesBox;$('#ac-clear').onclick=()=>confirmBox('Zerar o histórico?',`Apaga as ${S.events.length} entradas e saídas registradas (atividade recente e evolução). As pessoas continuam nas rotas em que estão. Não dá para desfazer.`,'Zerar histórico',async()=>{const {data,error}=await S.sb.rpc('admin_clear_events');if(error)return toast(errMsg(error));close();toast(`Histórico zerado (${data||0} registros apagados)`);refresh()})}if(S.admin&&$('#mvexp')){$('#mvexp').onclick=movExport;deb('#mvq',v=>{S.mv.q=v;S.mv.lim=50});sel('#mvt',v=>{S.mv.tipo=v;S.mv.lim=50});sel('#mvc',v=>{S.mv.coord=v;S.mv.lim=50});sel('#mvd',v=>{S.mv.days=+v;S.mv.lim=50});$('#mvmore')&&($('#mvmore').onclick=()=>{S.mv.lim+=100;render()})}bindQRes();if(!S.qLoadedPer||Date.now()-(S.qAt||0)>120000)refresh()},
  rotas(){$('#xnew')&&($('#xnew').onclick=extraNew);$$('[data-xf]').forEach(b=>b.onclick=()=>{const info=JSON.parse(b.dataset.xi||'{}');qForm(b.dataset.xf,b.dataset.xs||null,{extra:true,info,respId:b.dataset.xk||null})});deb('#fq',v=>{S.f.q=v;S.more=250});deb('#fr',v=>S.f.rede=v);deb('#fc',v=>S.f.cidade=v);
   sel('#fg',v=>S.f.reg=v);sel('#fs',v=>S.f.sort=v);sel('#fv',v=>S.f.vagas=v);$('#fs')&&($('#fs').value=S.f.sort);
   $('#fx')&&($('#fx').onclick=()=>{S.f={q:'',rede:'',cidade:'',bairro:'',reg:'',vagas:false,sort:'code'};render()});
